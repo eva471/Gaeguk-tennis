@@ -215,8 +215,8 @@
                         <label class="cursor-pointer block">
                             <input type="radio" name="matchMode" value="arrival" class="peer sr-only">
                             <div class="p-3.5 rounded-xl border-2 border-slate-200 peer-checked:border-court peer-checked:bg-pink-50/70 transition">
-                                <div class="font-extrabold text-base text-slate-900">⏱️ 코트 도착(터치) 순서대로 우선 배정</div>
-                                <p class="text-xs text-slate-600 mt-1">1단계에서 터치한 번호(1번, 2번...) 순서대로 1라운드를 먼저 편성하고, 2라운드부터는 휴식자를 우선으로 공정 로테이션합니다.</p>
+                                <div class="font-extrabold text-base text-slate-900">⏱️ 1R 도착순 배정 → 2R부터 같은 조(A/B) 우선</div>
+                                <p class="text-xs text-slate-600 mt-1">1라운드는 도착(터치) 순번(1번, 2번...)대로 먼저 편성하고, 2라운드부터는 휴식자를 우선으로 같은 조(A/B)끼리 나누어 배정합니다.</p>
                             </div>
                         </label>
                     </div>
@@ -1151,12 +1151,14 @@
                 restingPlayers.forEach(name => { lastRestRound[name] = r; });
 
                 let orderedPool = [];
-                if (mode === 'separate') {
+                if (mode === 'separate' || (mode === 'arrival' && r >= 1)) {
                     const groupA = shuffle(activePlayers.filter(p => p.group === 'A'));
                     const groupB = shuffle(activePlayers.filter(p => p.group === 'B'));
                     while (groupA.length >= 4) orderedPool.push(...groupA.splice(0, 4));
                     while (groupB.length >= 4) orderedPool.push(...groupB.splice(0, 4));
                     orderedPool.push(...shuffle([...groupA, ...groupB]));
+                } else if (mode === 'arrival' && r === 0) {
+                    orderedPool = [...activePlayers];
                 } else {
                     orderedPool = shuffle(activePlayers);
                 }
