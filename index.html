@@ -261,43 +261,45 @@
                     <!-- 스마트 자동 전진 보기 전환 바 -->
                     <div id="round-page-bar" class="flex flex-wrap items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-xl p-2 mb-3.5">
                         <div id="round-page-buttons" class="flex flex-wrap items-center gap-1.5"></div>
-                        <span class="text-[11px] font-bold text-slate-500 px-1">종료 터치 시 요약 접기 & 다음 R 자동 전진</span>
+                        <button type="button" id="main-edit-name-btn" onclick="toggleNameEditMode()" class="text-xs font-extrabold bg-white hover:bg-amber-50 text-slate-800 border border-slate-300 px-2.5 py-1 rounded-lg transition btn-press">
+                            ✏️ 이름 직접수정
+                        </button>
                     </div>
 
-                    <!-- 완료된 라운드 1줄 요약 바 목록 -->
+                    <!-- 종료된 라운드 1줄 압축 요약 영역 -->
                     <div id="completed-rounds-summary-list" class="hidden space-y-1.5 mb-3.5"></div>
 
                     <!-- 라운드별 대진표 카드 -->
-                    <div id="rounds-container" class="grid grid-cols-1 gap-4"></div>
+                    <div id="rounds-container" class="grid grid-cols-1 gap-3.5"></div>
                 </div>
             </section>
         </div>
 
-        <!-- 탭 2: 회원관리 -->
+        <!-- 탭 2: 회원관리 (출석 체크 + 명단 관리 통합) -->
         <div id="view-members" class="hidden space-y-4">
-            <section class="bg-white rounded-2xl shadow-xs border border-slate-200 p-4 sm:p-5 space-y-3">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                    <div>
-                        <h2 class="text-base sm:text-lg font-black text-slate-900 flex items-center gap-1.5">
-                            <span>✅ 오늘 선택된 참석자</span>
-                            <span class="bg-court text-white text-xs font-black px-2 py-0.5 rounded-full"><span id="selected-summary-count">0</span>명</span>
-                        </h2>
-                        <p class="text-xs text-slate-500 mt-0.5">아래에서 회원을 터치하면 이곳에 바로 모입니다 (칩 터치 시 해제)</p>
-                    </div>
-                    <div class="flex items-center gap-1.5">
-                        <button type="button" onclick="toggleAllAttendance(true)" class="text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 px-2.5 py-1.5 rounded-lg transition btn-press">전체선택</button>
-                        <button type="button" onclick="toggleAllAttendance(false)" class="text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 px-2.5 py-1.5 rounded-lg transition btn-press">전체해제</button>
-                        <button type="button" onclick="switchTab('match')" class="text-xs font-black bg-court hover:bg-court-dark text-white px-3 py-1.5 rounded-lg transition btn-press">대진표로 →</button>
-                    </div>
+            <!-- 현재 선택된 참석자 요약 바 -->
+            <section class="bg-white rounded-2xl shadow-xs border border-slate-200 p-4 sm:p-5">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                    <h2 class="text-base sm:text-lg font-extrabold text-slate-900">✅ 오늘 참석자 선택 (<span id="selected-summary-count">0</span>명)</h2>
+                    <button type="button" onclick="switchTab('match')" class="bg-court hover:bg-court-dark text-white text-xs sm:text-sm font-black px-3.5 py-2 rounded-xl shadow-2xs transition btn-press">
+                        🎾 선택 완료 · 대진표로 이동 →
+                    </button>
                 </div>
-                <div id="selected-members-chips" class="flex flex-wrap gap-1.5 min-h-[38px] items-center bg-slate-50 border border-slate-200 rounded-xl p-2.5"></div>
+                <div id="selected-members-chips" class="flex flex-wrap gap-1.5 min-h-[32px] p-2 bg-slate-50 rounded-xl border border-slate-200 mb-3"></div>
+                <div class="flex flex-wrap gap-1.5">
+                    <button type="button" onclick="toggleAllAttendance(true)" class="text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded-lg transition btn-press">전체 선택</button>
+                    <button type="button" onclick="selectMembersByGroup('A')" class="text-xs font-bold bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 px-3 py-1.5 rounded-lg transition btn-press">🔵 A조 전원</button>
+                    <button type="button" onclick="selectMembersByGroup('B')" class="text-xs font-bold bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 px-3 py-1.5 rounded-lg transition btn-press">🟡 B조 전원</button>
+                    <button type="button" onclick="toggleAllAttendance(false)" class="text-xs font-bold bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 px-3 py-1.5 rounded-lg transition btn-press">전체 해제</button>
+                </div>
             </section>
 
+            <!-- 새 회원 개별 등록 -->
             <section class="bg-white rounded-2xl shadow-xs border border-slate-200 p-4 sm:p-5">
                 <h2 class="text-lg font-extrabold text-slate-900 mb-3">➕ 새 회원 개별 등록</h2>
                 <div class="flex gap-2">
-                    <input type="text" id="new-member-name" placeholder="성함 입력 (예: 김영희)" class="flex-1 text-base border border-slate-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-court" onkeydown="if(event.key==='Enter') addSingleMember()">
-                    <select id="new-member-tier" class="text-base font-bold border border-slate-300 rounded-xl px-3 py-2.5 bg-white focus:outline-none focus:border-court">
+                    <input type="text" id="new-member-name" placeholder="성함 입력 (예: 김영희)" class="flex-1 text-base border-2 border-slate-200 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-court" onkeydown="if(event.key==='Enter') addSingleMember()">
+                    <select id="new-member-tier" class="text-base font-bold border-2 border-slate-200 rounded-xl px-3 py-2.5 bg-white focus:outline-none focus:border-court">
                         <option value="A">🔵 A조</option>
                         <option value="B">🟡 B조</option>
                     </select>
@@ -307,33 +309,30 @@
                 </div>
             </section>
 
+            <!-- 명단 일괄 등록 -->
             <section class="bg-white rounded-2xl shadow-xs border border-slate-200 p-4 sm:p-5">
                 <h2 class="text-lg font-extrabold text-slate-900 mb-1">📋 명단 한 번에 붙여넣기 (일괄 등록)</h2>
                 <p class="text-xs text-slate-500 mb-2.5">
-                    예시: <code class="bg-slate-100 px-1.5 py-0.5 rounded font-bold text-slate-700">홍진경(A), 조화숙(A), 황선정(B)</code> 형태로 여러 명을 한 번에 등록할 수 있습니다.
+                    예시: <code class="bg-slate-100 px-1.5 py-0.5 rounded font-bold text-slate-700">홍진경(A), 황선정(B)</code> 형태로 여러 명을 한 번에 등록할 수 있습니다.
                 </p>
-                <textarea id="bulk-member-input" rows="3" placeholder="여기에 명단을 붙여넣으세요..." class="w-full text-sm border border-slate-300 rounded-xl p-3 focus:outline-none focus:border-court mb-2.5"></textarea>
-                <button type="button" onclick="bulkImportMembers()" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 font-extrabold text-sm py-3 rounded-xl transition btn-press">
+                <textarea id="bulk-member-input" rows="3" placeholder="여기에 명단을 붙여넣으세요..." class="w-full text-sm border-2 border-slate-200 rounded-xl p-3 focus:outline-none focus:border-court mb-2.5"></textarea>
+                <button type="button" onclick="bulkImportMembers()" class="w-full bg-slate-100 hover:bg-slate-200 text-court border border-slate-300 font-extrabold text-sm py-3 rounded-xl transition btn-press">
                     일괄 등록하기
                 </button>
             </section>
 
+            <!-- 전체 회원 명단 -->
             <section class="bg-white rounded-2xl shadow-xs border border-slate-200 p-4 sm:p-5">
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                     <h2 class="text-lg font-extrabold text-slate-900">개국공신 회원 명단</h2>
-                    <div class="flex flex-wrap items-center gap-1.5">
-                        <button type="button" onclick="toggleAllAttendance(true)" class="text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 px-2.5 py-1.5 rounded-lg transition btn-press">전체선택</button>
-                        <button type="button" onclick="selectMembersByGroup('A')" class="text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 px-2.5 py-1.5 rounded-lg transition btn-press">🔵 A조만</button>
-                        <button type="button" onclick="selectMembersByGroup('B')" class="text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 px-2.5 py-1.5 rounded-lg transition btn-press">🟡 B조만</button>
-                        <button type="button" onclick="toggleAllAttendance(false)" class="text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-600 px-2.5 py-1.5 rounded-lg transition btn-press">전체해제</button>
-                        <button type="button" onclick="switchTab('match')" class="text-xs font-black bg-court hover:bg-court-dark text-white px-3 py-1.5 rounded-lg transition btn-press">대진표로 →</button>
-                        <button type="button" onclick="loadSampleMembers()" class="text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 px-2.5 py-1.5 rounded-lg transition btn-press">
+                    <div class="flex flex-wrap gap-1.5">
+                        <button type="button" onclick="loadSampleMembers()" class="text-xs font-bold bg-slate-100 hover:bg-slate-200 text-court border border-slate-300 px-3 py-1.5 rounded-lg transition btn-press">
                             🔄 기본 16명 복원
                         </button>
-                        <button type="button" onclick="exportMemberList()" class="text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 px-2.5 py-1.5 rounded-lg transition btn-press">
+                        <button type="button" onclick="exportMemberList()" class="text-xs font-bold bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 px-3 py-1.5 rounded-lg transition btn-press">
                             📤 명단 복사
                         </button>
-                        <button type="button" onclick="confirmClearAllMembers()" class="text-xs font-bold bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 px-2.5 py-1.5 rounded-lg transition btn-press">
+                        <button type="button" onclick="confirmClearAllMembers()" class="text-xs font-bold bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 px-3 py-1.5 rounded-lg transition btn-press">
                             전체 비우기
                         </button>
                     </div>
@@ -385,6 +384,9 @@
                     <button type="button" id="board-zoom-large" onclick="setBoardZoomLevel('large')" class="px-2 sm:px-2.5 py-1 rounded-lg text-[11px] sm:text-sm font-black bg-white text-court transition">크게</button>
                     <button type="button" id="board-zoom-xlarge" onclick="setBoardZoomLevel('xlarge')" class="px-2 sm:px-2.5 py-1 rounded-lg text-[11px] sm:text-sm font-bold text-white/80 hover:text-white transition">특대</button>
                 </div>
+                <button type="button" id="board-edit-swap-btn" onclick="toggleNameEditMode()" class="bg-amber-300 hover:bg-amber-400 text-slate-950 text-xs sm:text-sm font-black px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl shadow-xs transition btn-press whitespace-nowrap">
+                    ✏️ 이름수정
+                </button>
                 <button type="button" onclick="toggleBrowserFullscreen()" class="hidden sm:inline-flex bg-white/15 hover:bg-white/25 text-white border border-white/25 text-xs sm:text-sm font-black px-3 py-2 rounded-xl transition btn-press">
                     ⛶ 꽉찬화면
                 </button>
@@ -399,7 +401,7 @@
             <span class="hidden sm:inline text-xs font-bold text-slate-500">✅ 경기종료 터치 시 요약 접기 & 다음 R 자동 표시</span>
         </div>
         <div id="board-completed-summary-list" class="hidden bg-slate-100 border-b border-slate-300 px-3 sm:px-6 py-2 space-y-1.5 shrink-0 max-h-28 overflow-y-auto"></div>
-        <div id="ipad-board-grid" class="flex-1 overflow-y-auto p-3 sm:p-5 grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 content-start"></div>
+        <div id="ipad-board-grid" class="flex-1 overflow-y-auto p-2.5 sm:p-5"></div>
         <div id="board-resting-footer" class="hidden bg-slate-800 border-t border-slate-700 px-3 sm:px-6 py-2 text-xs sm:text-lg font-black text-white flex flex-wrap items-center justify-center gap-2 shrink-0"></div>
     </div>
 
@@ -731,6 +733,28 @@
 
             <!-- 저장된 날짜별 리스트 -->
             <div id="date-archive-list" class="p-3.5 overflow-y-auto space-y-2 flex-1 bg-slate-50"></div>
+        </div>
+    </div>
+
+    <!-- 선수 이름 직접 수정 모달 (연필 기능) -->
+    <div id="player-name-edit-modal" class="hidden fixed inset-0 bg-slate-900/75 backdrop-blur-xs z-50 flex justify-center items-center p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl border border-slate-200 space-y-3.5">
+            <div class="flex items-center justify-between">
+                <h3 class="text-base sm:text-lg font-black text-slate-900">✏️ 선수 이름 수정</h3>
+                <button type="button" onclick="closePlayerNameEditModal()" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-black">✕</button>
+            </div>
+            <p id="name-edit-target-desc" class="text-xs text-slate-500 font-bold">현재 선수: 홍진경</p>
+            <div class="flex gap-1.5">
+                <input type="text" id="name-edit-input" placeholder="바꿀 이름 직접 입력" class="flex-1 text-base font-bold border-2 border-slate-300 rounded-xl px-3 py-2 focus:outline-none focus:border-court" onkeydown="if(event.key==='Enter') applyEditedPlayerName('single')">
+            </div>
+            <div>
+                <div class="text-[11px] font-extrabold text-slate-500 mb-1">또는 등록 회원 터치로 바로 선택:</div>
+                <div id="name-edit-member-chips" class="flex flex-wrap gap-1 max-h-32 overflow-y-auto p-2 bg-slate-50 rounded-xl border border-slate-200"></div>
+            </div>
+            <div class="grid grid-cols-2 gap-2 pt-1">
+                <button type="button" onclick="applyEditedPlayerName('single')" class="py-2.5 rounded-xl bg-court hover:bg-court-dark text-white font-black text-xs sm:text-sm btn-press">이 자리만 변경</button>
+                <button type="button" onclick="applyEditedPlayerName('all')" class="py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-black text-xs sm:text-sm btn-press">전체 R 일괄 변경</button>
+            </div>
         </div>
     </div>
 
@@ -2021,18 +2045,21 @@
                                     <span class="pointer-events-none select-none absolute right-2.5 -bottom-3 text-5xl font-black ${cTheme.watermark}">${ct.courtNum}</span>
                                     <div class="relative flex items-center justify-between mb-2">
                                         <span class="${cTheme.badge} text-xs font-black px-2.5 py-0.5 rounded-md shadow-2xs">🎾 ${ct.courtNum}코트</span>
-                                        <button type="button" onclick="openQuickScoreModal(${rIdx}, ${cIdx}, 'regular')" class="text-[11px] font-bold text-slate-600 hover:text-slate-900 bg-white/80 px-2 py-0.5 rounded-md">
-                                            ${hasScore ? '점수 수정' : '+ 점수입력'}
-                                        </button>
+                                        <div class="flex items-center gap-1">
+                                            <button type="button" onclick="toggleNameEditMode()" title="이름 직접 수정" class="text-[11px] font-bold ${nameEditMode ? 'bg-amber-300 text-slate-950' : 'text-slate-500 hover:text-slate-900 bg-white/80'} px-1.5 py-0.5 rounded-md">✏️</button>
+                                            <button type="button" onclick="openQuickScoreModal(${rIdx}, ${cIdx}, 'regular')" class="text-[11px] font-bold text-slate-600 hover:text-slate-900 bg-white/80 px-2 py-0.5 rounded-md">
+                                                ${hasScore ? '점수 수정' : '+ 점수입력'}
+                                            </button>
+                                        </div>
                                     </div>
                                     <div class="relative flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-1.5">
-                                        <div class="flex-1 min-w-0 bg-white/95 border border-slate-200 rounded-xl py-2 px-2 flex items-center justify-center gap-1 whitespace-nowrap shadow-2xs">
+                                        <div class="flex-1 min-w-0 bg-white/95 border border-slate-200 rounded-xl py-1.5 px-2 flex items-center justify-center gap-0.5 flex-nowrap">
                                             ${renderSwappablePlayer(rIdx, cIdx, 1, 0, ct.team1[0])}
                                             <span class="text-slate-400 font-bold text-xs">·</span>
                                             ${renderSwappablePlayer(rIdx, cIdx, 1, 1, ct.team1[1])}
                                         </div>
                                         ${centerScoreBtn}
-                                        <div class="flex-1 min-w-0 bg-white/95 border border-slate-200 rounded-xl py-2 px-2 flex items-center justify-center gap-1 whitespace-nowrap shadow-2xs">
+                                        <div class="flex-1 min-w-0 bg-white/95 border border-slate-200 rounded-xl py-1.5 px-2 flex items-center justify-center gap-0.5 flex-nowrap">
                                             ${renderSwappablePlayer(rIdx, cIdx, 2, 0, ct.team2[0])}
                                             <span class="text-slate-400 font-bold text-xs">·</span>
                                             ${renderSwappablePlayer(rIdx, cIdx, 2, 1, ct.team2[1])}
@@ -2111,9 +2138,10 @@
                 swapSelection.pIdx === pIdx &&
                 Boolean(swapSelection.isResting) === isResting;
 
+            const editHintCls = nameEditMode ? 'bg-amber-50 border border-dashed border-amber-500 text-slate-950' : '';
             const baseStyle = isResting
-                ? (isSelected ? 'bg-amber-400 text-slate-950 ring-2 ring-amber-600' : 'bg-white/90 border border-amber-200/90 text-amber-950 hover:bg-amber-100')
-                : (isSelected ? 'bg-amber-300 text-slate-950 ring-2 ring-amber-500' : 'text-slate-900 hover:bg-slate-100');
+                ? (isSelected ? 'bg-amber-400 text-slate-950 ring-2 ring-amber-600' : (nameEditMode ? editHintCls : 'bg-white/90 border border-amber-200/90 text-amber-950 hover:bg-amber-100'))
+                : (isSelected ? 'bg-amber-300 text-slate-950 ring-2 ring-amber-500' : (nameEditMode ? editHintCls : 'text-slate-900 hover:bg-slate-100'));
 
             if (compact) {
                 return `<button type="button" onclick="handlePlayerSwap(${rIdx}, ${cIdx}, ${teamNum}, ${pIdx}, ${isResting})" class="inline-flex items-center px-0.5 py-0.5 rounded text-[11px] font-extrabold whitespace-nowrap transition ${baseStyle}">${name}</button>`;
@@ -2122,6 +2150,10 @@
         }
 
         function handlePlayerSwap(rIdx, cIdx, teamNum, pIdx, isResting = false) {
+            if (nameEditMode) {
+                openPlayerNameEditModal(rIdx, cIdx, teamNum, pIdx, isResting);
+                return;
+            }
             if (!swapSelection) {
                 swapSelection = { rIdx, cIdx, teamNum, pIdx, isResting };
                 renderScheduleResult(getSummaryNamesFromSchedule());
@@ -3172,6 +3204,89 @@
 
         // 아이패드·태블릿 전광판 전체화면 모드 로직
         let boardZoomLevel = 'large';
+        let nameEditMode = false;
+        let editingNameTarget = null;
+
+        function toggleNameEditMode() {
+            nameEditMode = !nameEditMode;
+            swapSelection = null;
+            const boardBtn = document.getElementById('board-edit-swap-btn');
+            const mainBtn = document.getElementById('main-edit-name-btn');
+            if (boardBtn) {
+                boardBtn.className = nameEditMode
+                    ? 'bg-emerald-400 hover:bg-emerald-500 text-slate-950 ring-2 ring-white text-xs sm:text-sm font-black px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl shadow-xs transition btn-press whitespace-nowrap'
+                    : 'bg-amber-300 hover:bg-amber-400 text-slate-950 text-xs sm:text-sm font-black px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl shadow-xs transition btn-press whitespace-nowrap';
+                boardBtn.textContent = nameEditMode ? '✏️ 이름수정 ON' : '✏️ 이름수정';
+            }
+            if (mainBtn) {
+                mainBtn.className = nameEditMode
+                    ? 'text-xs font-black bg-amber-300 text-slate-950 border border-amber-500 px-2.5 py-1 rounded-lg transition btn-press'
+                    : 'text-xs font-extrabold bg-white hover:bg-amber-50 text-slate-800 border border-slate-300 px-2.5 py-1 rounded-lg transition btn-press';
+                mainBtn.textContent = nameEditMode ? '✏️ 이름수정 중 (터치)' : '✏️ 이름 직접수정';
+            }
+            renderScheduleResult(getSummaryNamesFromSchedule());
+            renderBoardFullscreenGrid();
+            if (nameEditMode) {
+                showToast('✏️ 수정할 선수 이름을 터치하면 이름을 직접 바꿀 수 있습니다!');
+            }
+        }
+
+        function openPlayerNameEditModal(rIdx, cIdx, teamNum, pIdx, isResting = false) {
+            const rd = currentSchedule[rIdx];
+            if (!rd) return;
+            const curName = isResting
+                ? rd.resting[pIdx]
+                : (teamNum === 1 ? rd.courts[cIdx].team1[pIdx] : rd.courts[cIdx].team2[pIdx]);
+            editingNameTarget = { rIdx, cIdx, teamNum, pIdx, isResting, oldName: curName };
+
+            document.getElementById('name-edit-target-desc').textContent = `제 ${rIdx + 1} 라운드 · 현재 선수: [${curName}]`;
+            const input = document.getElementById('name-edit-input');
+            input.value = curName || '';
+
+            const chips = document.getElementById('name-edit-member-chips');
+            chips.innerHTML = members.map(m =>
+                `<button type="button" onclick="document.getElementById('name-edit-input').value='${m.name}'" class="px-2 py-1 rounded-lg bg-white hover:bg-amber-100 border border-slate-300 text-xs font-extrabold text-slate-800 transition">${m.name}(${m.group})</button>`
+            ).join('');
+
+            document.getElementById('player-name-edit-modal').classList.remove('hidden');
+            setTimeout(() => { input.focus(); input.select(); }, 50);
+        }
+
+        function closePlayerNameEditModal() {
+            document.getElementById('player-name-edit-modal').classList.add('hidden');
+            editingNameTarget = null;
+        }
+
+        function applyEditedPlayerName(scope = 'single') {
+            if (!editingNameTarget) return;
+            const newName = document.getElementById('name-edit-input').value.trim();
+            if (!newName) {
+                showToast('변경할 이름을 입력해 주세요.');
+                return;
+            }
+            const { rIdx, cIdx, teamNum, pIdx, isResting, oldName } = editingNameTarget;
+
+            if (scope === 'all') {
+                currentSchedule.forEach(rd => {
+                    rd.courts.forEach(ct => {
+                        ct.team1 = ct.team1.map(n => n === oldName ? newName : n);
+                        ct.team2 = ct.team2.map(n => n === oldName ? newName : n);
+                    });
+                    rd.resting = rd.resting.map(n => n === oldName ? newName : n);
+                });
+            } else {
+                const rd = currentSchedule[rIdx];
+                if (isResting) rd.resting[pIdx] = newName;
+                else if (teamNum === 1) rd.courts[cIdx].team1[pIdx] = newName;
+                else rd.courts[cIdx].team2[pIdx] = newName;
+            }
+
+            closePlayerNameEditModal();
+            renderScheduleResult(getSummaryNamesFromSchedule());
+            renderBoardFullscreenGrid();
+            saveSessionSnapshot();
+            showToast(scope === 'all' ? `✏️ [${oldName}] → [${newName}] 전체 라운드 변경 완료!` : `✏️ [${oldName}] → [${newName}] 이름 수정 완료!`);
+        }
 
         function openBoardFullscreenMode() {
             if (!currentSchedule || currentSchedule.length === 0) {
@@ -3243,21 +3358,24 @@
                     boardSummaryEl.innerHTML = '';
                 }
             }
+
+            // [이미지 보기 스타일 + 터치 인터랙티브 시트] 아이폰~아이패드 비율 그대로 안 잘리게 1열 시트 배치
             const isBoardAllCompact = roundViewMode === 'all';
             const nameSizeCls = isBoardAllCompact
-                ? 'text-xs sm:text-base'
+                ? 'text-[13px] sm:text-lg'
                 : (boardZoomLevel === 'xlarge'
-                    ? 'text-lg sm:text-3xl'
-                    : (boardZoomLevel === 'large' ? 'text-base sm:text-2xl' : 'text-sm sm:text-lg'));
+                    ? 'text-[16px] sm:text-3xl'
+                    : (boardZoomLevel === 'large' ? 'text-[15px] sm:text-2xl' : 'text-[13px] sm:text-xl'));
             const headerSizeCls = isBoardAllCompact
                 ? 'text-sm sm:text-lg'
-                : (boardZoomLevel === 'xlarge' ? 'text-base sm:text-2xl' : 'text-base sm:text-xl');
-            const gridColsCls = isBoardAllCompact
-                ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4'
-                : 'grid-cols-1 md:grid-cols-2';
+                : (boardZoomLevel === 'xlarge' ? 'text-base sm:text-2xl' : 'text-sm sm:text-xl');
+            const sheetMaxW = boardZoomLevel === 'xlarge' ? 'max-w-4xl' : 'max-w-3xl';
 
-            grid.className = `flex-1 overflow-y-auto ${isBoardAllCompact ? 'p-2.5 sm:p-4 gap-2.5 sm:gap-3' : 'p-2.5 sm:p-5 gap-3 sm:gap-5'} grid ${gridColsCls} content-start`;
+            grid.className = 'flex-1 overflow-y-auto p-2.5 sm:p-5 bg-slate-100';
             grid.innerHTML = '';
+
+            const sheetWrap = document.createElement('div');
+            sheetWrap.className = `${sheetMaxW} mx-auto ${isBoardAllCompact ? 'space-y-2.5 sm:space-y-3' : 'space-y-3 sm:space-y-4'} pb-6`;
 
             const activeWaitingIndices = currentSchedule
                 .map((rd, idx) => ({ rd, idx }))
@@ -3274,61 +3392,62 @@
                 const isLocked = lockedRoundsSet.has(rIdx);
 
                 const card = document.createElement('div');
-                card.className = `rounded-2xl overflow-hidden flex flex-col transition-all ${
+                card.className = `rounded-2xl overflow-hidden transition-all ${
                     isLive
-                        ? 'border-4 border-rose-500 bg-white shadow-xl ring-4 ring-rose-200/80'
+                        ? 'border-2 sm:border-4 border-rose-500 bg-white shadow-lg ring-2 sm:ring-4 ring-rose-200/80'
                         : (isDone
-                            ? 'border-2 border-slate-300 bg-slate-100 opacity-75'
+                            ? 'border border-slate-300 bg-slate-100 opacity-75'
                             : (isNextUp
-                                ? 'border-3 border-sky-500 bg-white shadow-md'
-                                : 'border-2 border-slate-300 bg-white shadow-md'))
+                                ? 'border-2 border-sky-500 bg-white shadow-md'
+                                : 'border border-slate-300 bg-white shadow-sm'))
                 }`;
 
                 const courtsHtml = rd.courts.map((ct, cIdx) => {
                     const hasScore = ct.score1 !== '' && ct.score2 !== '' && ct.score1 !== undefined && ct.score2 !== null;
                     const cTheme = getCourtColorTheme(ct.courtNum);
                     const midBtn = hasScore
-                        ? `<button type="button" onclick="openQuickScoreModal(${rIdx}, ${cIdx}, 'regular')" class="px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-xl bg-slate-800 text-white text-xs sm:text-base font-black shrink-0 self-center btn-press">${ct.score1} : ${ct.score2}</button>`
-                        : `<button type="button" onclick="openQuickScoreModal(${rIdx}, ${cIdx}, 'regular')" class="px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-xl ${cTheme.vsBg} text-[11px] sm:text-sm font-black shrink-0 self-center btn-press">VS</button>`;
+                        ? `<button type="button" onclick="openQuickScoreModal(${rIdx}, ${cIdx}, 'regular')" class="px-2 sm:px-3 py-1 rounded-full bg-slate-800 text-white text-[11px] sm:text-base font-black shrink-0 btn-press">${ct.score1}:${ct.score2}</button>`
+                        : `<button type="button" onclick="openQuickScoreModal(${rIdx}, ${cIdx}, 'regular')" class="px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded-full ${cTheme.vsBg} text-[10px] sm:text-sm font-black shrink-0 btn-press">VS</button>`;
 
-                    const renderBigPlayer = (teamNum, pIdx, pName) => {
+                    const renderSheetPlayer = (teamNum, pIdx, pName) => {
                         const isSel = swapSelection && swapSelection.rIdx === rIdx && swapSelection.cIdx === cIdx &&
                             swapSelection.teamNum === teamNum && swapSelection.pIdx === pIdx && !swapSelection.isResting;
-                        return `<button type="button" onclick="handlePlayerSwap(${rIdx}, ${cIdx}, ${teamNum}, ${pIdx}, false)" class="px-1.5 sm:px-2 py-0.5 sm:py-1 rounded-xl font-black ${nameSizeCls} transition whitespace-nowrap ${
-                            isSel ? 'bg-amber-300 text-slate-950 ring-2 ring-amber-500' : 'text-slate-900 hover:bg-slate-100'
+                        const editRing = nameEditMode && !isSel ? 'bg-amber-50/90 border border-dashed border-amber-500' : '';
+                        return `<button type="button" onclick="handlePlayerSwap(${rIdx}, ${cIdx}, ${teamNum}, ${pIdx}, false)" class="px-1 sm:px-2 py-0.5 rounded-lg font-black ${nameSizeCls} transition whitespace-nowrap ${
+                            isSel ? 'bg-amber-300 text-slate-950 ring-2 ring-amber-500' : `${editRing} text-slate-900 hover:bg-slate-100`
                         }">${pName}</button>`;
                     };
 
                     return `
-                        <div class="relative overflow-hidden ${cTheme.box} ${isBoardAllCompact ? 'rounded-xl p-2 space-y-1' : 'rounded-2xl p-2.5 sm:p-3.5 space-y-1.5 sm:space-y-2'} border">
-                            <span class="pointer-events-none select-none absolute right-3 -bottom-4 ${isBoardAllCompact ? 'text-4xl' : 'text-5xl sm:text-6xl'} font-black ${cTheme.watermark}">${ct.courtNum}</span>
-                            <div class="relative flex items-center justify-between">
-                                <span class="${cTheme.badge} ${isBoardAllCompact ? 'text-[11px] px-2 py-0.5' : 'text-xs sm:text-sm px-2.5 py-0.5 sm:py-1'} font-black rounded-lg shadow-2xs">🎾 ${ct.courtNum}코트</span>
-                                ${isBoardAllCompact ? '' : '<span class="hidden sm:inline text-[11px] font-bold text-slate-500">터치하여 자리 교체</span>'}
-                            </div>
-                            <div class="relative flex flex-col sm:flex-row items-stretch sm:items-center justify-between ${isBoardAllCompact ? 'gap-1' : 'gap-1.5 sm:gap-2'}">
-                                <div class="flex-1 bg-white/95 border border-slate-200 rounded-xl ${isBoardAllCompact ? 'py-1 px-1' : 'py-1.5 sm:py-2 px-2 sm:border-2'} flex items-center justify-center gap-0.5 whitespace-nowrap shadow-2xs">
-                                    ${renderBigPlayer(1, 0, ct.team1[0])}
-                                    <span class="text-slate-400 font-black">·</span>
-                                    ${renderBigPlayer(1, 1, ct.team1[1])}
+                        <div class="relative overflow-hidden ${cTheme.box} ${isBoardAllCompact ? 'rounded-xl px-2 py-1.5' : 'rounded-xl px-2.5 sm:px-4 py-2 sm:py-3'} border flex items-center gap-1.5 sm:gap-3">
+                            <span class="pointer-events-none select-none absolute right-2 -bottom-3 text-4xl sm:text-5xl font-black ${cTheme.watermark}">${ct.courtNum}</span>
+                            <span class="${cTheme.badge} ${isBoardAllCompact ? 'text-[11px] sm:text-sm px-2 py-1' : 'text-xs sm:text-base px-2 sm:px-3 py-1 sm:py-1.5'} font-black rounded-lg shrink-0 shadow-2xs">
+                                ${ct.courtNum}코트
+                            </span>
+                            <div class="relative flex-1 min-w-0 flex items-center justify-between gap-1 sm:gap-2">
+                                <div class="flex-1 min-w-0 flex items-center justify-center gap-0.5 whitespace-nowrap">
+                                    ${renderSheetPlayer(1, 0, ct.team1[0])}
+                                    <span class="text-slate-400 font-black text-xs sm:text-base">·</span>
+                                    ${renderSheetPlayer(1, 1, ct.team1[1])}
                                 </div>
                                 ${midBtn}
-                                <div class="flex-1 bg-white/95 border border-slate-200 rounded-xl ${isBoardAllCompact ? 'py-1 px-1' : 'py-1.5 sm:py-2 px-2 sm:border-2'} flex items-center justify-center gap-0.5 whitespace-nowrap shadow-2xs">
-                                    ${renderBigPlayer(2, 0, ct.team2[0])}
-                                    <span class="text-slate-400 font-black">·</span>
-                                    ${renderBigPlayer(2, 1, ct.team2[1])}
+                                <div class="flex-1 min-w-0 flex items-center justify-center gap-0.5 whitespace-nowrap">
+                                    ${renderSheetPlayer(2, 0, ct.team2[0])}
+                                    <span class="text-slate-400 font-black text-xs sm:text-base">·</span>
+                                    ${renderSheetPlayer(2, 1, ct.team2[1])}
                                 </div>
                             </div>
+                            <button type="button" onclick="toggleNameEditMode()" title="이름 직접 수정" class="relative text-xs sm:text-sm ${nameEditMode ? 'text-amber-600' : 'text-slate-400 hover:text-slate-700'} shrink-0 px-1">✏️</button>
                         </div>
                     `;
                 }).join('');
 
                 const restHtml = rd.resting.length > 0
-                    ? `<div class="bg-amber-50 border border-amber-200 rounded-xl ${isBoardAllCompact ? 'px-2.5 py-1.5 gap-1' : 'px-3.5 py-2.5 border-2 gap-2'} flex flex-wrap items-center">
-                        <span class="${isBoardAllCompact ? 'text-xs' : 'text-sm sm:text-base'} font-black text-amber-900">☕ 휴식:</span>
+                    ? `<div class="bg-amber-50 border border-amber-200 rounded-xl ${isBoardAllCompact ? 'px-2.5 py-1.5 gap-1' : 'px-3 sm:px-4 py-2 gap-1.5 sm:gap-2'} flex flex-wrap items-center">
+                        <span class="${isBoardAllCompact ? 'text-xs' : 'text-xs sm:text-base'} font-black text-amber-900">☕ 휴식 :</span>
                         ${rd.resting.map((n, restIdx) => {
                             const isSel = swapSelection && swapSelection.rIdx === rIdx && swapSelection.isResting && swapSelection.pIdx === restIdx;
-                            return `<button type="button" onclick="handlePlayerSwap(${rIdx}, -1, 0, ${restIdx}, true)" class="${isBoardAllCompact ? 'px-1.5 py-0.5 text-xs' : 'px-2.5 py-1 text-base sm:text-lg'} rounded-lg font-extrabold transition ${
+                            return `<button type="button" onclick="handlePlayerSwap(${rIdx}, -1, 0, ${restIdx}, true)" class="${isBoardAllCompact ? 'px-1.5 py-0.5 text-xs' : 'px-2 sm:px-2.5 py-0.5 sm:py-1 text-xs sm:text-base'} rounded-lg font-extrabold transition ${
                                 isSel ? 'bg-amber-400 text-slate-950 ring-2 ring-amber-600' : 'bg-white border border-amber-300 text-amber-950 hover:bg-amber-100'
                             }">${n}</button>`;
                         }).join('')}
@@ -3339,27 +3458,35 @@
                     ? 'bg-rose-600 text-white'
                     : (isDone
                         ? 'bg-slate-600 text-slate-100'
-                        : (isNextUp ? 'bg-sky-700 text-white' : (isLocked ? 'bg-amber-100 text-slate-950' : 'bg-court text-white')));
+                        : (isNextUp ? 'bg-sky-700 text-white' : (isLocked ? 'bg-amber-100 text-slate-950' : 'bg-slate-50 text-slate-900 border-b border-slate-200')));
                 const statusBadgeLabel = isLive ? '🔴 진행중 (터치시 종료)' : (isDone ? '✅ 경기 종료' : (isNextUp ? '⏳ 다음 차례 (터치)' : '⏳ 대기중'));
+                const statusBtnStyle = isLive
+                    ? 'bg-white text-rose-700 shadow-xs'
+                    : (isDone
+                        ? 'bg-slate-800 text-white'
+                        : (isNextUp ? 'bg-white/20 hover:bg-white/30 text-white border border-white/30' : 'bg-court text-white hover:bg-court-dark'));
 
                 card.innerHTML = `
-                    <div class="${boardHdrCls} ${isBoardAllCompact ? 'px-3 py-2' : 'px-4 py-3'} flex items-center justify-between gap-2">
-                        <span class="${headerSizeCls} font-black">제 ${rd.roundNum} 라운드</span>
-                        <button type="button" onclick="cycleRoundStatus(${rIdx})" class="${isBoardAllCompact ? 'px-2 py-0.5 text-[11px]' : 'px-3 py-1 text-xs sm:text-sm'} rounded-xl font-black transition btn-press ${
-                            isLive ? 'bg-white text-rose-700 shadow-xs' : (isDone ? 'bg-slate-800 text-white' : 'bg-white/20 hover:bg-white/30 text-white border border-white/30')
-                        }">${statusBadgeLabel}</button>
+                    <div class="${boardHdrCls} ${isBoardAllCompact ? 'px-3 py-1.5' : 'px-3.5 sm:px-5 py-2 sm:py-2.5'} flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <span class="${headerSizeCls} font-black">제 ${rd.roundNum} 라운드</span>
+                            <span class="hidden sm:inline text-xs font-bold opacity-75">${rd.courts.length}개 코트 진행</span>
+                        </div>
+                        <button type="button" onclick="cycleRoundStatus(${rIdx})" class="${isBoardAllCompact ? 'px-2 py-0.5 text-[11px]' : 'px-2.5 sm:px-3 py-1 text-xs sm:text-sm'} rounded-xl font-black transition btn-press ${statusBtnStyle}">${statusBadgeLabel}</button>
                     </div>
-                    <div class="${isBoardAllCompact ? 'p-2 space-y-2' : 'p-3.5 space-y-3'} flex-1">${courtsHtml}${restHtml}</div>
+                    <div class="${isBoardAllCompact ? 'p-2 space-y-1.5' : 'p-2.5 sm:p-4 space-y-2 sm:space-y-2.5'}">${courtsHtml}${restHtml}</div>
                 `;
-                grid.appendChild(card);
+                sheetWrap.appendChild(card);
             });
+
+            grid.appendChild(sheetWrap);
 
             const restFooter = document.getElementById('board-resting-footer');
             if (restFooter) {
                 const liveEntry = visibleCards.find(e => (roundStatusMap[e.rIdx] || 'waiting') === 'live') || visibleCards[0];
                 if (liveEntry && liveEntry.rd.resting && liveEntry.rd.resting.length > 0) {
                     restFooter.classList.remove('hidden');
-                    restFooter.innerHTML = `<span>☕ 현재 제 ${liveEntry.rd.roundNum} 라운드 휴식 대기 :</span> <span class="underline decoration-amber-500">${liveEntry.rd.resting.join('  ·  ')}</span>`;
+                    restFooter.innerHTML = `<span>☕ 현재 제 ${liveEntry.rd.roundNum} 라운드 휴식 대기 :</span> <span class="underline decoration-amber-400">${liveEntry.rd.resting.join('  ·  ')}</span>`;
                 } else {
                     restFooter.classList.add('hidden');
                     restFooter.innerHTML = '';
