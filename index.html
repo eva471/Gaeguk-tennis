@@ -87,7 +87,7 @@
                 🎾 대진표 짜기
             </button>
             <button id="tab-btn-members" onclick="switchTab('members')" class="py-3 text-sm sm:text-base font-bold text-center border-b-4 border-transparent text-rose-100/80 hover:text-white transition flex items-center justify-center">
-                👥 회원관리 (<span id="header-total-members">17</span>명)
+                👥 회원관리 (<span id="header-total-members">18</span>명)
             </button>
         </nav>
     </header>
@@ -365,7 +365,7 @@
                     </div>
                     <div class="flex flex-wrap gap-1.5">
                         <button type="button" onclick="loadSampleMembers()" class="text-xs font-bold bg-slate-100 hover:bg-slate-200 text-court border border-slate-300 px-3 py-1.5 rounded-lg transition btn-press">
-                            🔄 기본 17명 복원
+                            🔄 기본 18명 복원
                         </button>
                         <button type="button" onclick="exportMemberList()" class="text-xs font-bold bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 px-3 py-1.5 rounded-lg transition btn-press">
                             📤 명단 복사
@@ -819,10 +819,10 @@
 
     <script>
         // ==========================================
-        // 1. 개국공신 기본 명단 (17명: A조 10명, B조 7명) 및 전역 상태
+        // 1. 개국공신 기본 명단 (18명: A조 10명, B조 8명) 및 전역 상태
         // ==========================================
         const CLUB_NAME = '개국공신';
-        const STORAGE_KEY = 'gaeguk_tennis_members_v4';
+        const STORAGE_KEY = 'gaeguk_tennis_members_v5';
         const SESSION_SNAPSHOT_KEY = STORAGE_KEY + '_session_snapshot_v1';
         const SLOT_ARCHIVE_KEY = STORAGE_KEY + '_unlimited_records_v1';
         const SAVED_TOURNAMENTS_KEY = STORAGE_KEY + '_tournaments_v1';
@@ -842,6 +842,7 @@
             { name: '박성혜', group: 'B' },
             { name: '송지아', group: 'B' },
             { name: '전명화', group: 'B' },
+            { name: '진미정', group: 'B' },
             { name: '최은숙', group: 'B' },
             { name: '최은영', group: 'B' },
             { name: '황선정', group: 'B' }
@@ -973,7 +974,7 @@
             attendanceScheduleMap = {};
             saveMembers(true);
             saveSessionSnapshot();
-            showToast('✅ 개국공신 기본 명단 17명(A조 10명, B조 7명)을 복원했습니다. 회원관리에서 참석자를 선택해 주세요.');
+            showToast('✅ 개국공신 기본 명단 18명(A조 10명, B조 8명)을 복원했습니다. 회원관리에서 참석자를 선택해 주세요.');
         }
 
         function switchTab(tab) {
