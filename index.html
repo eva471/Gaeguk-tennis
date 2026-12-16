@@ -977,33 +977,51 @@
 
     <!-- 대진표 저장 / 불러오기 모달 -->
     <div id="save-load-modal" class="hidden fixed inset-0 bg-slate-900/80 backdrop-blur-xs z-50 flex justify-center items-center p-4">
-        <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl border border-slate-200 space-y-4">
-            <div class="flex items-center justify-between">
+        <div class="bg-white rounded-2xl max-w-sm w-full max-h-[88vh] flex flex-col overflow-hidden shadow-2xl border border-slate-200">
+            <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between shrink-0">
                 <div>
-                    <h3 class="text-lg font-black text-slate-900">💾 대진표 저장 · 불러오기</h3>
-                    <p id="saveload-status-label" class="text-xs text-slate-500 mt-0.5">저장된 기록 확인 중...</p>
+                    <h3 class="text-lg font-black text-slate-900">💾 모임 기록 저장 · 히스토리</h3>
+                    <p id="saveload-status-label" class="text-xs text-slate-500 mt-0.5">최근 10개 모임 기록 보관 및 멤버 불러오기</p>
                 </div>
-                <button type="button" onclick="closeSaveLoadModal()" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 font-black">✕</button>
+                <button type="button" onclick="closeSaveLoadModal()" class="w-8 h-8 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-600 font-black">✕</button>
             </div>
 
-            <div class="grid grid-cols-2 gap-2">
-                <button type="button" onclick="manualSaveCurrentSession()" class="bg-court hover:bg-court-dark text-white text-xs sm:text-sm font-black py-3 rounded-xl shadow-xs transition btn-press">
-                    💾 지금 상태 저장
-                </button>
-                <button type="button" onclick="manualLoadSavedSession()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-black py-3 rounded-xl shadow-xs transition btn-press">
-                    📂 직전 저장 불러오기
-                </button>
-            </div>
-
-            <div class="border-t border-slate-200 pt-3 space-y-2">
-                <div class="flex items-center justify-between">
-                    <span class="text-xs font-extrabold text-slate-700">📋 카톡·다른 브라우저 이동용 백업 코드</span>
-                    <button type="button" onclick="copySessionBackupCode()" class="text-[11px] font-black bg-[#FEE500] hover:bg-[#FDD835] text-[#191919] px-2.5 py-1 rounded-lg btn-press">코드 복사</button>
+            <div class="p-4 overflow-y-auto space-y-4 flex-1">
+                <!-- 새 히스토리 슬롯으로 저장 -->
+                <div class="bg-pink-50/70 border border-pink-200 rounded-xl p-3 space-y-2">
+                    <div class="text-xs font-extrabold text-court">📌 현재 모임 기록을 목록에 추가 저장</div>
+                    <div class="flex gap-1.5">
+                        <input type="text" id="history-memo-input" placeholder="메모 입력 (예: 수요 정기모임, 월례대회)" class="flex-1 text-xs font-bold border border-slate-300 rounded-lg px-2.5 py-2 bg-white focus:outline-none focus:border-court">
+                        <button type="button" onclick="saveNewHistorySlot()" class="bg-court hover:bg-court-dark text-white text-xs font-black px-3.5 py-2 rounded-lg whitespace-nowrap shadow-2xs transition btn-press">
+                            💾 목록에 저장
+                        </button>
+                    </div>
                 </div>
-                <textarea id="session-backup-code-input" rows="2" placeholder="카톡에 저장해 둔 백업 코드를 여기에 붙여넣고 아래 버튼을 누르세요..." class="w-full text-xs border-2 border-slate-200 rounded-xl p-2.5 focus:outline-none focus:border-court"></textarea>
-                <button type="button" onclick="importSessionBackupCode()" class="w-full bg-slate-800 hover:bg-slate-900 text-white text-xs font-black py-2.5 rounded-xl transition btn-press">
-                    📥 붙여넣은 백업 코드로 불러오기
-                </button>
+
+                <!-- 저장된 모임 히스토리 목록 -->
+                <div class="space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-extrabold text-slate-700">📅 저장된 모임 기록 (최근 10개)</span>
+                        <span id="history-count-badge" class="text-[11px] font-bold text-slate-500">0 / 10개</span>
+                    </div>
+                    <div id="saved-history-list" class="space-y-2 max-h-60 overflow-y-auto pr-0.5">
+                        <!-- JS 동적 렌더링 -->
+                    </div>
+                </div>
+
+                <!-- 백업 파일 내보내기 / 가져오기 -->
+                <div class="border-t border-slate-200 pt-3 space-y-2">
+                    <div class="text-xs font-extrabold text-slate-700">📄 카톡·폰 교체용 백업 파일 (.json)</div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button type="button" onclick="exportSessionJsonFile()" class="bg-slate-800 hover:bg-slate-900 text-white text-xs font-black py-2.5 rounded-xl transition btn-press">
+                            📥 백업 파일 저장
+                        </button>
+                        <label class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black py-2.5 rounded-xl transition btn-press text-center cursor-pointer flex items-center justify-center">
+                            <span>📤 파일 불러오기</span>
+                            <input type="file" id="session-json-file-input" accept=".json,application/json" class="hidden" onchange="importSessionJsonFile(event)">
+                        </label>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
@@ -1173,24 +1191,276 @@
             return `${MULTI_CLUB_STORAGE_KEY}_session_${appState.activeClubId}`;
         }
 
-        function buildSessionPayload() {
+        function getHistoryStorageKey() {
+            return `${MULTI_CLUB_STORAGE_KEY}_history_${appState.activeClubId}`;
+        }
+
+        function loadHistoryList() {
+            try {
+                const raw = localStorage.getItem(getHistoryStorageKey());
+                const arr = raw ? JSON.parse(raw) : [];
+                return Array.isArray(arr) ? arr : [];
+            } catch (e) {
+                return window._memoryHistoryList || [];
+            }
+        }
+
+        function persistHistoryList(list) {
+            window._memoryHistoryList = list;
+            try {
+                localStorage.setItem(getHistoryStorageKey(), JSON.stringify(list));
+            } catch (e) {}
+        }
+
+        function buildSessionPayload(customMemo = '') {
+            const now = new Date();
+            const days = ['일', '월', '화', '수', '목', '금', '토'];
+            const dateStr = `${now.getMonth() + 1}/${now.getDate()}(${days[now.getDay()]})`;
+            const hh = String(now.getHours()).padStart(2, '0');
+            const mm = String(now.getMinutes()).padStart(2, '0');
             return {
+                id: 'hist_' + Date.now(),
                 savedAt: Date.now(),
-                checkedAttendees,
-                arrivalOrderList,
-                todayGuests,
+                dateLabel: `${dateStr} ${hh}:${mm}`,
+                memo: customMemo,
+                checkedAttendees: [...checkedAttendees],
+                arrivalOrderList: [...arrivalOrderList],
+                todayGuests: JSON.parse(JSON.stringify(todayGuests)),
                 injuredAttendees: Array.from(injuredAttendees),
-                attendanceScheduleMap,
+                attendanceScheduleMap: JSON.parse(JSON.stringify(attendanceScheduleMap)),
                 courtCount: document.getElementById('court-count')?.value || '2',
                 roundCount: document.getElementById('round-count')?.value || '4',
                 matchMode: document.querySelector('input[name="matchMode"]:checked')?.value || 'arrival',
-                currentSchedule,
+                currentSchedule: JSON.parse(JSON.stringify(currentSchedule)),
                 lockedRounds: Array.from(lockedRoundsSet),
-                cbTeamMap,
-                cbSchedule,
+                cbTeamMap: JSON.parse(JSON.stringify(cbTeamMap)),
+                cbSchedule: JSON.parse(JSON.stringify(cbSchedule)),
                 cbCourtCount: document.getElementById('cb-court-count')?.value || '2',
                 cbRoundCount: document.getElementById('cb-round-count')?.value || '4'
             };
+        }
+
+        function applySessionPayload(data, attendeesOnly = false) {
+            if (!data) return false;
+            checkedAttendees = Array.isArray(data.checkedAttendees) ? [...data.checkedAttendees] : [];
+            arrivalOrderList = Array.isArray(data.arrivalOrderList) ? [...data.arrivalOrderList] : [];
+            todayGuests = Array.isArray(data.todayGuests) ? JSON.parse(JSON.stringify(data.todayGuests)) : [];
+            injuredAttendees = new Set(Array.isArray(data.injuredAttendees) ? data.injuredAttendees : []);
+            attendanceScheduleMap = data.attendanceScheduleMap ? JSON.parse(JSON.stringify(data.attendanceScheduleMap)) : {};
+
+            if (attendeesOnly) {
+                currentSchedule = [];
+                swapSelection = null;
+                lockedRoundsSet.clear();
+                cbTeamMap = {};
+                cbSchedule = [];
+                document.getElementById('result-section')?.classList.add('hidden');
+                document.getElementById('bottom-share-bar')?.classList.add('hidden');
+                return checkedAttendees.length > 0;
+            }
+
+            currentSchedule = Array.isArray(data.currentSchedule) ? JSON.parse(JSON.stringify(data.currentSchedule)) : [];
+            lockedRoundsSet = new Set(Array.isArray(data.lockedRounds) ? data.lockedRounds : []);
+            cbTeamMap = data.cbTeamMap ? JSON.parse(JSON.stringify(data.cbTeamMap)) : {};
+            cbSchedule = Array.isArray(data.cbSchedule) ? JSON.parse(JSON.stringify(data.cbSchedule)) : [];
+
+            if (data.courtCount && document.getElementById('court-count')) document.getElementById('court-count').value = data.courtCount;
+            if (data.roundCount && document.getElementById('round-count')) document.getElementById('round-count').value = data.roundCount;
+            if (data.matchMode) {
+                const radio = document.querySelector(`input[name="matchMode"][value="${data.matchMode}"]`);
+                if (radio) radio.checked = true;
+            }
+            if (data.cbCourtCount && document.getElementById('cb-court-count')) document.getElementById('cb-court-count').value = data.cbCourtCount;
+            if (data.cbRoundCount && document.getElementById('cb-round-count')) document.getElementById('cb-round-count').value = data.cbRoundCount;
+
+            if (currentSchedule.length > 0) {
+                renderScheduleResult(getSummaryNamesFromSchedule());
+                document.getElementById('result-section')?.classList.remove('hidden');
+                document.getElementById('bottom-share-bar')?.classList.remove('hidden');
+            } else {
+                document.getElementById('result-section')?.classList.add('hidden');
+                document.getElementById('bottom-share-bar')?.classList.add('hidden');
+            }
+            return checkedAttendees.length > 0 || currentSchedule.length > 0 || cbSchedule.length > 0;
+        }
+
+        function saveSessionSnapshot() {
+            try {
+                const payload = buildSessionPayload();
+                const json = JSON.stringify(payload);
+                localStorage.setItem(getSessionStorageKey(), json);
+                window._lastMemorySessionJson = json;
+            } catch (e) {
+                try { window._lastMemorySessionJson = JSON.stringify(buildSessionPayload()); } catch (err) {}
+            }
+        }
+
+        function restoreSessionSnapshot() {
+            try {
+                const raw = localStorage.getItem(getSessionStorageKey()) || window._lastMemorySessionJson;
+                if (!raw) return false;
+                return applySessionPayload(JSON.parse(raw), false);
+            } catch (e) {
+                return false;
+            }
+        }
+
+        function openSaveLoadModal() {
+            const memoInput = document.getElementById('history-memo-input');
+            if (memoInput) memoInput.value = '';
+            renderSavedHistoryList();
+            document.getElementById('save-load-modal').classList.remove('hidden');
+        }
+
+        function closeSaveLoadModal() {
+            document.getElementById('save-load-modal').classList.add('hidden');
+        }
+
+        function renderSavedHistoryList() {
+            const listEl = document.getElementById('saved-history-list');
+            const badgeEl = document.getElementById('history-count-badge');
+            const statusEl = document.getElementById('saveload-status-label');
+            if (!listEl) return;
+
+            const history = loadHistoryList();
+            if (badgeEl) badgeEl.textContent = `${history.length} / 10개`;
+            if (statusEl) {
+                statusEl.textContent = history.length > 0
+                    ? `총 ${history.length}개의 모임 기록이 보관되어 있습니다`
+                    : '현재 상태를 목록에 저장해 두면 언제든 다시 꺼낼 수 있습니다';
+            }
+
+            if (history.length === 0) {
+                listEl.innerHTML = '<div class="text-xs text-slate-400 text-center py-6 bg-slate-50 rounded-xl border border-dashed border-slate-200">아직 저장된 모임 기록이 없습니다.<br>위 <strong>[💾 목록에 저장]</strong> 버튼을 눌러 보관해 보세요!</div>';
+                return;
+            }
+
+            listEl.innerHTML = history.map((item, idx) => {
+                const attCount = (item.checkedAttendees || []).length;
+                const rdCount = (item.currentSchedule || []).length;
+                const cbCount = (item.cbSchedule || []).length;
+                const titleText = item.memo ? `${item.dateLabel} · ${item.memo}` : `${item.dateLabel} 정기모임`;
+                const subInfo = rdCount > 0
+                    ? `참석 ${attCount}명 · ${rdCount}R 대진표`
+                    : (cbCount > 0 ? `참석 ${attCount}명 · 청백전 ${cbCount}R` : `참석 ${attCount}명 명단`);
+
+                return `
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5 space-y-2">
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <div class="text-xs sm:text-sm font-black text-slate-900">${titleText}</div>
+                                <div class="text-[11px] font-bold text-slate-500 mt-0.5">${subInfo}</div>
+                            </div>
+                            <button type="button" onclick="deleteHistorySlot(${idx})" class="text-[11px] font-bold text-slate-400 hover:text-rose-600 px-1.5 py-0.5">삭제</button>
+                        </div>
+                        <div class="grid grid-cols-2 gap-1.5">
+                            <button type="button" onclick="loadHistorySlot(${idx}, false)" class="bg-court hover:bg-court-dark text-white text-[11px] font-black py-1.5 px-2 rounded-lg transition btn-press">
+                                📂 대진표+전체 복원
+                            </button>
+                            <button type="button" onclick="loadHistorySlot(${idx}, true)" class="bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 text-[11px] font-extrabold py-1.5 px-2 rounded-lg transition btn-press">
+                                👥 참석자만 불러오기
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function saveNewHistorySlot() {
+            if (checkedAttendees.length === 0 && currentSchedule.length === 0 && cbSchedule.length === 0) {
+                showToast('저장할 참석자나 대진표가 없습니다.');
+                return;
+            }
+            const memo = document.getElementById('history-memo-input')?.value.trim() || '';
+            const payload = buildSessionPayload(memo);
+            const history = loadHistoryList();
+            history.unshift(payload);
+            if (history.length > 10) history.length = 10;
+            persistHistoryList(history);
+            saveSessionSnapshot();
+            if (document.getElementById('history-memo-input')) document.getElementById('history-memo-input').value = '';
+            renderSavedHistoryList();
+            showToast('💾 모임 기록이 히스토리 목록에 저장되었습니다!');
+        }
+
+        function loadHistorySlot(idx, attendeesOnly = false) {
+            const history = loadHistoryList();
+            const item = history[idx];
+            if (!item) return;
+            applySessionPayload(item, attendeesOnly);
+            saveSessionSnapshot();
+            renderAll();
+            renderTournamentTab();
+            closeSaveLoadModal();
+            if (attendeesOnly) {
+                showToast(`👥 [${item.dateLabel}] 참석자 ${checkedAttendees.length}명 명단만 불러왔습니다!`);
+            } else {
+                showToast(`📂 [${item.dateLabel}] 대진표와 기록을 모두 복원했습니다!`);
+            }
+        }
+
+        function deleteHistorySlot(idx) {
+            const history = loadHistoryList();
+            history.splice(idx, 1);
+            persistHistoryList(history);
+            renderSavedHistoryList();
+            showToast('선택한 모임 기록을 삭제했습니다.');
+        }
+
+        function exportSessionJsonFile() {
+            try {
+                const club = getActiveClub();
+                const clubName = club ? club.name : '개국공신';
+                const now = new Date();
+                const payload = {
+                    clubName,
+                    members,
+                    session: buildSessionPayload('백업파일'),
+                    history: loadHistoryList()
+                };
+                const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `${clubName}_테니스백업_${now.getMonth() + 1}월${now.getDate()}일.json`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                showToast('📥 백업 파일(.json)이 저장되었습니다! 카톡에 보관해 두세요.');
+            } catch (e) {
+                showToast('백업 파일 저장에 실패했습니다.');
+            }
+        }
+
+        function importSessionJsonFile(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                try {
+                    const parsed = JSON.parse(e.target.result);
+                    if (Array.isArray(parsed.members) && parsed.members.length > 0) {
+                        members = parsed.members;
+                    }
+                    if (Array.isArray(parsed.history)) {
+                        persistHistoryList(parsed.history);
+                    }
+                    if (parsed.session) {
+                        applySessionPayload(parsed.session, false);
+                    } else if (parsed.checkedAttendees) {
+                        applySessionPayload(parsed, false);
+                    }
+                    saveMembers(true);
+                    renderTournamentTab();
+                    closeSaveLoadModal();
+                    showToast('✅ 백업 파일에서 명단·히스토리·대진표를 모두 복원했습니다!');
+                } catch (err) {
+                    showToast('올바른 백업 파일(.json)이 아닙니다.');
+                }
+                event.target.value = '';
+            };
+            reader.readAsText(file);
         }
 
         function applySessionPayload(data) {
@@ -4099,10 +4369,11 @@
         window.triggerNativePwaInstall = triggerNativePwaInstall;
         window.openSaveLoadModal = openSaveLoadModal;
         window.closeSaveLoadModal = closeSaveLoadModal;
-        window.manualSaveCurrentSession = manualSaveCurrentSession;
-        window.manualLoadSavedSession = manualLoadSavedSession;
-        window.copySessionBackupCode = copySessionBackupCode;
-        window.importSessionBackupCode = importSessionBackupCode;
+        window.saveNewHistorySlot = saveNewHistorySlot;
+        window.loadHistorySlot = loadHistorySlot;
+        window.deleteHistorySlot = deleteHistorySlot;
+        window.exportSessionJsonFile = exportSessionJsonFile;
+        window.importSessionJsonFile = importSessionJsonFile;
         window.switchTab = switchTab;
         window.selectClub = selectClub;
         window.openAddClubModal = openAddClubModal;
