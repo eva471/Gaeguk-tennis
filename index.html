@@ -952,6 +952,11 @@
                 📲 지금 바로 홈 화면에 앱 설치하기
             </button>
 
+            <div class="bg-blue-50/80 border border-blue-200 rounded-xl p-2.5 flex items-center justify-between gap-2">
+                <span class="text-[11px] font-bold text-slate-700 truncate">Safari에서 열려면 주소를 복사해 붙여넣으세요</span>
+                <button type="button" onclick="copyCurrentPageUrl()" class="bg-court text-white text-[11px] font-black px-2.5 py-1.5 rounded-lg whitespace-nowrap btn-press shrink-0">📋 주소 복사</button>
+            </div>
+
             <div class="space-y-2.5 text-xs">
                 <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-1">
                     <div class="font-black text-slate-900 text-sm">🍎 아이폰 (Safari)</div>
@@ -4047,6 +4052,11 @@
 
         function openInstallAppModal() {
             if (!appIconDataUrl) setupPwaAppManifest();
+            // 안드로이드(Chrome/삼성인터넷)에서 브라우저 직접 설치 팝업이 가능하면 설명창 대신 즉시 설치 팝업 실행!
+            if (deferredInstallPrompt) {
+                triggerNativePwaInstall();
+                return;
+            }
             const club = getActiveClub();
             const clubName = club ? club.name : '개국공신';
             const titleEl = document.getElementById('install-app-title');
@@ -4056,6 +4066,15 @@
             if (imgEl && appIconDataUrl) imgEl.src = appIconDataUrl;
             if (nativeBtn) nativeBtn.classList.toggle('hidden', !deferredInstallPrompt);
             document.getElementById('install-app-modal').classList.remove('hidden');
+        }
+
+        function copyCurrentPageUrl() {
+            const url = window.location.href;
+            if (url.startsWith('file:')) {
+                showToast('로컬 파일은 홈 화면 추가가 불가합니다. 인터넷 배포 주소(https://...)로 열어주세요!');
+                return;
+            }
+            copyToClipboard(url, '📋 현재 페이지 주소가 복사되었습니다! Safari 주소창에 붙여넣어 열어주세요.');
         }
 
         function closeInstallAppModal() {
@@ -4076,6 +4095,7 @@
         // 전역 핸들러 명시적 바인딩
         window.openInstallAppModal = openInstallAppModal;
         window.closeInstallAppModal = closeInstallAppModal;
+        window.copyCurrentPageUrl = copyCurrentPageUrl;
         window.triggerNativePwaInstall = triggerNativePwaInstall;
         window.openSaveLoadModal = openSaveLoadModal;
         window.closeSaveLoadModal = closeSaveLoadModal;
