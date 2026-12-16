@@ -3748,11 +3748,24 @@
         }
 
         function drawGaegukEmblemOnCanvas(ctx, cx, cy, radius, alpha = 1) {
+            if (alpha < 1) {
+                const size = Math.ceil(radius * 2 + 20);
+                const off = document.createElement('canvas');
+                off.width = size;
+                off.height = size;
+                const octx = off.getContext('2d');
+                drawGaegukEmblemOnCanvas(octx, size / 2, size / 2, radius, 1);
+                ctx.save();
+                ctx.globalAlpha = alpha;
+                ctx.drawImage(off, cx - size / 2, cy - size / 2);
+                ctx.restore();
+                return;
+            }
             ctx.save();
-            ctx.globalAlpha = alpha;
-            ctx.shadowColor = alpha < 1 ? 'transparent' : 'rgba(0, 0, 0, 0.28)';
-            ctx.shadowBlur = alpha < 1 ? 0 : 14;
-            ctx.shadowOffsetY = alpha < 1 ? 0 : 4;
+            ctx.globalAlpha = 1;
+            ctx.shadowColor = 'rgba(0, 0, 0, 0.28)';
+            ctx.shadowBlur = 14;
+            ctx.shadowOffsetY = 4;
 
             ctx.beginPath();
             ctx.arc(cx, cy, radius, 0, Math.PI * 2);
