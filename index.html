@@ -37,13 +37,34 @@
     <header class="bg-court text-white sticky top-0 z-30 shadow-md">
         <div class="max-w-xl md:max-w-4xl mx-auto px-3 sm:px-4 pt-3.5 pb-3 flex items-center justify-between gap-2">
             <div class="flex items-center gap-2.5 min-w-0">
-                <div class="bg-white rounded-xl p-1 shadow-sm shrink-0 flex items-center justify-center w-11 h-11">
+                <div class="bg-[#7A1C4B] rounded-xl p-1 shadow-sm border border-white/25 shrink-0 flex items-center justify-center w-11 h-11">
                     <svg viewBox="0 0 100 100" class="w-9 h-9" xmlns="http://www.w3.org/2000/svg">
-                        <circle cx="50" cy="50" r="46" fill="#7F1D1D" stroke="#D4AF37" stroke-width="4"/>
-                        <circle cx="50" cy="50" r="39" fill="none" stroke="#FFFFFF" stroke-width="1.2" stroke-dasharray="3 2"/>
-                        <path d="M50 18 L53 26 L61 26 L55 31 L57 39 L50 34 L43 39 L45 31 L39 26 L47 26 Z" fill="#FEE500"/>
-                        <text x="50" y="65" text-anchor="middle" fill="#FFFFFF" font-size="25" font-weight="900" font-family="Noto Sans KR, serif">神</text>
-                        <text x="50" y="83" text-anchor="middle" fill="#FEE500" font-size="11" font-weight="900" font-family="Noto Sans KR, sans-serif">개국공신</text>
+                        <defs>
+                            <path id="hdr-arc-top" d="M 15,50 A 35,35 0 1,1 85,50" />
+                            <path id="hdr-arc-bot" d="M 13,54 A 37,37 0 0,0 87,54" />
+                        </defs>
+                        <circle cx="50" cy="50" r="48" fill="#7A1C4B"/>
+                        <circle cx="50" cy="50" r="46" fill="none" stroke="#FFFFFF" stroke-width="1.6"/>
+                        <circle cx="50" cy="50" r="43.5" fill="none" stroke="#FFFFFF" stroke-width="1"/>
+                        <circle cx="50" cy="50" r="24" fill="#7A1C4B" stroke="#FFFFFF" stroke-width="1.5"/>
+                        <path d="M 33,33 Q 50,45 45,73 M 67,67 Q 50,55 55,27" fill="none" stroke="#FFFFFF" stroke-width="1.3" opacity="0.85"/>
+                        <path d="M 27,48 Q 50,44 73,52" fill="none" stroke="#FFFFFF" stroke-width="1.2" opacity="0.85"/>
+                        <text x="50" y="59" text-anchor="middle" fill="#FFFFFF" font-size="25" font-weight="900" font-family="serif">神</text>
+                        <text fill="#FFFFFF" font-size="11.5" font-weight="900" letter-spacing="1.5" font-family="Noto Sans KR, sans-serif">
+                            <textPath href="#hdr-arc-top" startOffset="50%" text-anchor="middle">개|국|공|신</textPath>
+                        </text>
+                        <text fill="#FFFFFF" font-size="9.5" font-weight="900" letter-spacing="1.2" font-family="Inter, sans-serif">
+                            <textPath href="#hdr-arc-bot" startOffset="50%" text-anchor="middle">SINCE 2025</textPath>
+                        </text>
+                        <g transform="translate(15,50)" fill="#FFFFFF">
+                            <ellipse cx="0" cy="-4.5" rx="2.2" ry="4.5"/><ellipse cx="0" cy="4.5" rx="2.2" ry="4.5"/>
+                            <ellipse cx="-4.5" cy="0" rx="4.5" ry="2.2"/><ellipse cx="4.5" cy="0" rx="4.5" ry="2.2"/>
+                            <circle cx="0" cy="0" r="1.5" fill="#7A1C4B"/>
+                        </g>
+                        <g transform="translate(85,50)" fill="#FFFFFF">
+                            <circle cx="0" cy="0" r="6" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-dasharray="1.8 1.5"/>
+                            <circle cx="0" cy="0" r="2.5" fill="#7A1C4B" stroke="#FFFFFF" stroke-width="1"/>
+                        </g>
                     </svg>
                 </div>
                 <div class="min-w-0">
@@ -66,7 +87,7 @@
                 🎾 대진표 짜기
             </button>
             <button id="tab-btn-members" onclick="switchTab('members')" class="py-3 text-sm sm:text-base font-bold text-center border-b-4 border-transparent text-rose-100/80 hover:text-white transition flex items-center justify-center">
-                👥 회원관리 (<span id="header-total-members">16</span>명)
+                👥 회원관리 (<span id="header-total-members">17</span>명)
             </button>
         </nav>
     </header>
@@ -85,10 +106,24 @@
                         <p class="text-xs text-slate-500 mt-0.5">도착한 순서대로 터치하면 1번, 2번... 순번이 매겨집니다</p>
                     </div>
                     <div class="flex flex-wrap gap-1.5">
-                        <button type="button" onclick="openDateArchiveModal()" class="text-xs sm:text-sm font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 px-2.5 py-1.5 rounded-lg transition btn-press">📅 보관함 (<span id="date-archive-count-top">0</span>)</button>
+                        <button type="button" onclick="restoreLastUsedSession('full')" class="text-xs sm:text-sm font-bold bg-amber-50 hover:bg-amber-100 text-amber-950 border border-amber-200 px-2.5 py-1.5 rounded-lg transition btn-press">⏪ 직전 복구</button>
+                        <button type="button" onclick="openSlotArchiveModal()" class="text-xs sm:text-sm font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 px-2.5 py-1.5 rounded-lg transition btn-press">📅 경기 기록함 (<span id="date-archive-count-top">0</span>)</button>
                         <button type="button" onclick="resetArrivalOrderOnly()" class="text-xs sm:text-sm font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 px-2.5 py-1.5 rounded-lg transition btn-press">순번 초기화</button>
                         <button type="button" onclick="switchTab('members')" class="text-xs sm:text-sm font-extrabold bg-court hover:bg-court-dark text-white px-2.5 py-1.5 rounded-lg transition btn-press">👥 참석자 가져오기</button>
                     </div>
+                </div>
+
+                <!-- 오늘만 참여하는 게스트 빠른 추가 바 -->
+                <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-2.5 mb-3 flex flex-wrap items-center gap-1.5">
+                    <span class="text-xs font-black text-amber-950 shrink-0">🎟️ 게스트 추가:</span>
+                    <input type="text" id="quick-guest-name" placeholder="게스트 성함 (오늘만 참석)" class="flex-1 min-w-[120px] text-xs sm:text-sm font-bold border border-amber-300 rounded-lg px-2.5 py-1.5 bg-white focus:outline-none focus:border-court" onkeydown="if(event.key==='Enter') addQuickTodayGuest()">
+                    <select id="quick-guest-group" class="text-xs sm:text-sm font-bold border border-amber-300 rounded-lg px-2 py-1.5 bg-white">
+                        <option value="A">A조</option>
+                        <option value="B">B조</option>
+                    </select>
+                    <button type="button" onclick="addQuickTodayGuest()" class="bg-amber-500 hover:bg-amber-600 text-white text-xs sm:text-sm font-black px-3 py-1.5 rounded-lg shadow-2xs transition btn-press whitespace-nowrap">
+                        + 오늘 참석
+                    </button>
                 </div>
 
                 <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 mb-3.5 flex items-center justify-around text-center">
@@ -224,11 +259,8 @@
                         <button type="button" onclick="openBoardFullscreenMode()" class="text-xs font-black bg-court hover:bg-court-dark text-white px-3 py-2 rounded-xl shadow-2xs transition btn-press">
                             🖥️ 아이패드 전체화면 전광판
                         </button>
-                        <button type="button" onclick="saveBracketByDate()" class="text-xs font-extrabold bg-slate-800 hover:bg-slate-900 text-white px-3 py-2 rounded-xl transition btn-press">
-                            💾 날짜별 저장
-                        </button>
-                        <button type="button" onclick="openDateArchiveModal()" class="text-xs font-extrabold bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 px-3 py-2 rounded-xl transition btn-press">
-                            📅 보관함 (<span id="date-archive-count-res">0</span>)
+                        <button type="button" onclick="openSlotArchiveModal()" class="text-xs font-extrabold bg-slate-800 hover:bg-slate-900 text-white px-3 py-2 rounded-xl transition btn-press">
+                            💾 날짜별 저장 · 기록함 (<span id="date-archive-count-res">0</span>)
                         </button>
                         <button type="button" onclick="appendNextFourRounds()" class="text-xs font-extrabold bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 px-3 py-2 rounded-xl transition btn-press">
                             ➕ 다음 4R 추가
@@ -324,10 +356,16 @@
             <!-- 전체 회원 명단 -->
             <section class="bg-white rounded-2xl shadow-xs border border-slate-200 p-4 sm:p-5">
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                    <h2 class="text-lg font-extrabold text-slate-900">개국공신 회원 명단</h2>
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <h2 class="text-lg font-extrabold text-slate-900">개국공신 회원 명단</h2>
+                        <div class="inline-flex bg-slate-100 p-0.5 rounded-lg border border-slate-200">
+                            <button type="button" id="member-sort-ganada-btn" onclick="setMemberDisplayMode('ganada')" class="px-2.5 py-1 rounded-md text-xs font-black bg-white text-court shadow-2xs transition">가나다순</button>
+                            <button type="button" id="member-sort-group-btn" onclick="setMemberDisplayMode('group')" class="px-2.5 py-1 rounded-md text-xs font-bold text-slate-600 hover:text-slate-900 transition">A·B조 구분</button>
+                        </div>
+                    </div>
                     <div class="flex flex-wrap gap-1.5">
                         <button type="button" onclick="loadSampleMembers()" class="text-xs font-bold bg-slate-100 hover:bg-slate-200 text-court border border-slate-300 px-3 py-1.5 rounded-lg transition btn-press">
-                            🔄 기본 16명 복원
+                            🔄 기본 17명 복원
                         </button>
                         <button type="button" onclick="exportMemberList()" class="text-xs font-bold bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 px-3 py-1.5 rounded-lg transition btn-press">
                             📤 명단 복사
@@ -445,15 +483,11 @@
 
             <div class="bg-amber-50 border-b border-amber-200 px-3.5 py-2 flex flex-wrap items-center justify-between gap-2 shrink-0">
                 <div class="flex items-center gap-1.5">
-                    <span class="text-xs font-black text-amber-950">💾 대회·청백전 저장함</span>
-                    <span id="saved-tournament-count-badge" class="bg-amber-600 text-white text-[10px] font-black px-1.5 py-0.5 rounded-full">0건</span>
+                    <span class="text-xs font-black text-amber-950">💾 통합 저장 (일반 대진 + 스코어 + 청백전 한 번에 보관)</span>
                 </div>
                 <div class="flex items-center gap-1.5">
-                    <button type="button" onclick="saveCurrentTournamentRecord()" class="text-xs font-black bg-court hover:bg-court-dark text-white px-2.5 py-1.5 rounded-lg transition btn-press">
-                        ＋ 현재 기록 저장
-                    </button>
-                    <button type="button" onclick="toggleSavedTournamentDrawer()" id="btn-toggle-saved-drawer" class="text-xs font-extrabold bg-white hover:bg-amber-100 text-amber-950 border border-amber-300 px-2.5 py-1.5 rounded-lg transition btn-press">
-                        📂 보관함 보기
+                    <button type="button" onclick="openSlotArchiveModal()" class="text-xs font-black bg-court hover:bg-court-dark text-white px-3 py-1.5 rounded-lg transition btn-press">
+                        📅 경기 기록함 열기
                     </button>
                 </div>
             </div>
@@ -541,22 +575,21 @@
                     </div>
 
                     <div id="cb-result-box" class="hidden space-y-3">
-                        <div class="bg-white rounded-2xl border-2 border-pink-200 p-3.5 shadow-xs">
+                        <div class="bg-white rounded-2xl shadow-xs border border-pink-200/80 p-3.5">
                             <div class="flex items-center justify-between mb-2">
-                                <span class="text-xs font-black text-slate-600">🏆 실시간 팀 전적 스코어보드</span>
-                                <button type="button" onclick="copyCheongBaekForKakao()" class="text-xs font-extrabold bg-[#FEE500] hover:bg-[#FDD835] text-[#191919] px-2.5 py-1 rounded-lg transition btn-press">📋 카톡 공유</button>
+                                <span class="text-xs sm:text-sm font-black text-slate-900">🏆 청·백팀 종합 스코어</span>
+                                <button type="button" onclick="copyCheongBaekForKakao()" class="text-xs font-extrabold bg-[#FEE500] hover:bg-[#FDD835] text-[#191919] px-2.5 py-1 rounded-lg btn-press">📋 전적 복사</button>
                             </div>
-                            <div class="grid grid-cols-3 items-center text-center bg-slate-50 rounded-xl p-2.5 border border-slate-200">
-                                <div>
-                                    <div class="text-xs font-black text-sky-700">🔵 청팀</div>
-                                    <div class="text-2xl font-black text-sky-600"><span id="cb-blue-wins">0</span>승</div>
-                                    <div class="text-[11px] font-bold text-slate-500">총 <span id="cb-blue-games">0</span>게임</div>
+                            <div class="grid grid-cols-2 gap-2 text-center">
+                                <div class="bg-sky-50 border border-sky-200 rounded-xl p-2.5">
+                                    <div class="text-xs font-black text-sky-900">🔵 청팀</div>
+                                    <div class="text-2xl font-black text-sky-700 mt-0.5"><span id="cb-blue-wins">0</span>승</div>
+                                    <div class="text-[11px] text-slate-500 font-bold">총 <span id="cb-blue-games">0</span>게임</div>
                                 </div>
-                                <div class="text-sm font-black text-slate-400">VS</div>
-                                <div>
-                                    <div class="text-xs font-black text-amber-700">⚪ 백팀</div>
-                                    <div class="text-2xl font-black text-amber-600"><span id="cb-white-wins">0</span>승</div>
-                                    <div class="text-[11px] font-bold text-slate-500">총 <span id="cb-white-games">0</span>게임</div>
+                                <div class="bg-amber-50 border border-amber-200 rounded-xl p-2.5">
+                                    <div class="text-xs font-black text-amber-950">⚪ 백팀</div>
+                                    <div class="text-2xl font-black text-amber-700 mt-0.5"><span id="cb-white-wins">0</span>승</div>
+                                    <div class="text-[11px] text-slate-500 font-bold">총 <span id="cb-white-games">0</span>게임</div>
                                 </div>
                             </div>
                         </div>
@@ -567,54 +600,104 @@
         </div>
     </div>
 
-    <!-- 원터치 빠른 스코어 입력 모달 -->
+    <!-- 원터치 스코어 입력 모달 -->
     <div id="quick-score-modal" class="hidden fixed inset-0 bg-slate-900/75 backdrop-blur-xs z-50 flex justify-center items-center p-4">
         <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl border border-slate-200 space-y-4">
             <div class="flex items-center justify-between">
-                <h3 id="score-modal-title" class="text-base font-black text-slate-900">🎾 경기 점수 입력</h3>
+                <h3 id="score-modal-title" class="text-base sm:text-lg font-black text-slate-900">🎾 코트 점수 입력</h3>
                 <button type="button" onclick="closeQuickScoreModal()" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-black">✕</button>
             </div>
-            <div class="bg-pink-50/70 border border-pink-200 rounded-xl p-3 flex items-center justify-between gap-2 text-center">
+            <div class="bg-slate-50 rounded-xl p-3 border border-slate-200 flex items-center justify-between gap-2 text-center">
                 <div class="flex-1 min-w-0">
-                    <div id="score-modal-team1" class="text-xs sm:text-sm font-black text-slate-900 truncate">팀 1</div>
-                    <div class="mt-2 flex items-center justify-center gap-1.5">
-                        <button type="button" onclick="stepQuickScore(1, -1)" class="w-8 h-8 rounded-lg bg-white border border-slate-300 font-black text-base btn-press">-</button>
-                        <span id="score-modal-val1" class="w-9 text-2xl font-black text-court">0</span>
-                        <button type="button" onclick="stepQuickScore(1, 1)" class="w-8 h-8 rounded-lg bg-white border border-slate-300 font-black text-base btn-press">+</button>
+                    <div id="score-modal-team1" class="text-xs sm:text-sm font-black text-slate-900 truncate mb-1.5">팀 1</div>
+                    <div class="flex items-center justify-center gap-1.5">
+                        <button type="button" onclick="stepQuickScore(1, -1)" class="w-8 h-8 rounded-lg bg-white border border-slate-300 font-black text-base">-</button>
+                        <span id="score-modal-val1" class="text-2xl font-black text-court w-8">0</span>
+                        <button type="button" onclick="stepQuickScore(1, 1)" class="w-8 h-8 rounded-lg bg-white border border-slate-300 font-black text-base">+</button>
                     </div>
                 </div>
-                <span class="text-base font-black text-slate-400">:</span>
+                <span class="font-black text-slate-400 text-lg">:</span>
                 <div class="flex-1 min-w-0">
-                    <div id="score-modal-team2" class="text-xs sm:text-sm font-black text-slate-900 truncate">팀 2</div>
-                    <div class="mt-2 flex items-center justify-center gap-1.5">
-                        <button type="button" onclick="stepQuickScore(2, -1)" class="w-8 h-8 rounded-lg bg-white border border-slate-300 font-black text-base btn-press">-</button>
-                        <span id="score-modal-val2" class="w-9 text-2xl font-black text-court">0</span>
-                        <button type="button" onclick="stepQuickScore(2, 1)" class="w-8 h-8 rounded-lg bg-white border border-slate-300 font-black text-base btn-press">+</button>
+                    <div id="score-modal-team2" class="text-xs sm:text-sm font-black text-slate-900 truncate mb-1.5">팀 2</div>
+                    <div class="flex items-center justify-center gap-1.5">
+                        <button type="button" onclick="stepQuickScore(2, -1)" class="w-8 h-8 rounded-lg bg-white border border-slate-300 font-black text-base">-</button>
+                        <span id="score-modal-val2" class="text-2xl font-black text-court w-8">0</span>
+                        <button type="button" onclick="stepQuickScore(2, 1)" class="w-8 h-8 rounded-lg bg-white border border-slate-300 font-black text-base">+</button>
                     </div>
                 </div>
             </div>
-            <div class="space-y-2">
-                <div class="text-xs font-extrabold text-slate-500">⚡ 6게임 노애드 원터치 입력</div>
-                <div class="grid grid-cols-3 gap-1.5">
-                    <button type="button" onclick="applyQuickScorePreset(6,0)" class="py-2 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-900 font-black text-xs border border-sky-200 btn-press">6 : 0</button>
-                    <button type="button" onclick="applyQuickScorePreset(6,1)" class="py-2 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-900 font-black text-xs border border-sky-200 btn-press">6 : 1</button>
-                    <button type="button" onclick="applyQuickScorePreset(6,2)" class="py-2 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-900 font-black text-xs border border-sky-200 btn-press">6 : 2</button>
-                    <button type="button" onclick="applyQuickScorePreset(6,3)" class="py-2 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-900 font-black text-xs border border-sky-200 btn-press">6 : 3</button>
-                    <button type="button" onclick="applyQuickScorePreset(6,4)" class="py-2 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-900 font-black text-xs border border-sky-200 btn-press">6 : 4</button>
-                    <button type="button" onclick="applyQuickScorePreset(6,5)" class="py-2 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-900 font-black text-xs border border-sky-200 btn-press">6 : 5</button>
-                </div>
-                <div class="grid grid-cols-3 gap-1.5 pt-1">
-                    <button type="button" onclick="applyQuickScorePreset(0,6)" class="py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-950 font-black text-xs border border-amber-200 btn-press">0 : 6</button>
-                    <button type="button" onclick="applyQuickScorePreset(1,6)" class="py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-950 font-black text-xs border border-amber-200 btn-press">1 : 6</button>
-                    <button type="button" onclick="applyQuickScorePreset(2,6)" class="py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-950 font-black text-xs border border-amber-200 btn-press">2 : 6</button>
-                    <button type="button" onclick="applyQuickScorePreset(3,6)" class="py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-950 font-black text-xs border border-amber-200 btn-press">3 : 6</button>
-                    <button type="button" onclick="applyQuickScorePreset(4,6)" class="py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-950 font-black text-xs border border-amber-200 btn-press">4 : 6</button>
-                    <button type="button" onclick="applyQuickScorePreset(5,6)" class="py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-950 font-black text-xs border border-amber-200 btn-press">5 : 6</button>
+            <div>
+                <div class="text-[11px] font-extrabold text-slate-500 mb-1.5">⚡ 원터치 자주 나오는 스코어 (바로 저장)</div>
+                <div class="grid grid-cols-3 gap-1.5 text-xs font-black">
+                    <button type="button" onclick="applyQuickScorePreset(6, 0)" class="py-2 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-900 border border-sky-200">6 : 0</button>
+                    <button type="button" onclick="applyQuickScorePreset(6, 1)" class="py-2 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-900 border border-sky-200">6 : 1</button>
+                    <button type="button" onclick="applyQuickScorePreset(6, 2)" class="py-2 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-900 border border-sky-200">6 : 2</button>
+                    <button type="button" onclick="applyQuickScorePreset(6, 3)" class="py-2 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-900 border border-sky-200">6 : 3</button>
+                    <button type="button" onclick="applyQuickScorePreset(6, 4)" class="py-2 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-900 border border-sky-200">6 : 4</button>
+                    <button type="button" onclick="applyQuickScorePreset(6, 5)" class="py-2 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-900 border border-sky-200">6 : 5</button>
+                    <button type="button" onclick="applyQuickScorePreset(0, 6)" class="py-2 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200">0 : 6</button>
+                    <button type="button" onclick="applyQuickScorePreset(2, 6)" class="py-2 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200">2 : 6</button>
+                    <button type="button" onclick="applyQuickScorePreset(4, 6)" class="py-2 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200">4 : 6</button>
                 </div>
             </div>
             <div class="grid grid-cols-2 gap-2 pt-1">
-                <button type="button" onclick="clearQuickScore()" class="py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs">점수 지우기</button>
-                <button type="button" onclick="closeQuickScoreModal()" class="py-2.5 rounded-xl bg-court hover:bg-court-dark text-white font-black text-xs">입력 완료</button>
+                <button type="button" onclick="clearQuickScore()" class="py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-xs sm:text-sm">점수 지우기</button>
+                <button type="button" onclick="closeQuickScoreModal()" class="py-2.5 rounded-xl bg-court hover:bg-court-dark text-white font-black text-xs sm:text-sm">확인 닫기</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 무제한 날짜별 통합 기록함 & 누적 전적 통계 모달 -->
+    <div id="date-archive-modal" class="hidden fixed inset-0 bg-slate-900/80 backdrop-blur-xs z-50 flex flex-col justify-center items-center p-3 sm:p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl border border-slate-200">
+            <div class="px-4 py-3 bg-court text-white flex items-center justify-between shrink-0">
+                <div>
+                    <h3 class="text-base sm:text-lg font-black">📅 날짜별 경기 기록함</h3>
+                    <p class="text-[11px] sm:text-xs text-rose-100">저장된 날짜별로 [👥 명단만] 또는 [📂 전체] 선택 불러오기 · 삭제 가능</p>
+                </div>
+                <button type="button" onclick="closeSlotArchiveModal()" class="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 text-white font-black text-lg flex items-center justify-center">✕</button>
+            </div>
+
+            <!-- 상단 전환 탭: 날짜별 저장·불러오기 / 누적 출석·전적 통계 -->
+            <div class="grid grid-cols-2 bg-slate-100 border-b border-slate-200 p-1.5 gap-1.5 shrink-0">
+                <button type="button" id="archive-tab-records" onclick="switchArchiveModalTab('records')" class="py-2 rounded-xl text-xs sm:text-sm font-black bg-court text-white shadow-2xs transition">
+                    💾 날짜별 기록 저장·목록
+                </button>
+                <button type="button" id="archive-tab-awards" onclick="switchArchiveModalTab('awards')" class="py-2 rounded-xl text-xs sm:text-sm font-extrabold text-slate-700 hover:bg-white transition">
+                    📊 누적 출석·전적 통계
+                </button>
+            </div>
+
+            <!-- 서브뷰 1: 날짜별 저장 & 목록 (삭제 기능 포함) -->
+            <div id="archive-view-records" class="flex-1 flex flex-col overflow-hidden">
+                <div class="bg-slate-50 border-b border-slate-200 p-3 space-y-2 shrink-0">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-extrabold text-slate-700">💾 오늘 경기·스코어·청백전 한 번에 저장</span>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5">
+                        <input type="date" id="archive-date-input" class="text-xs sm:text-sm font-bold border border-slate-300 rounded-xl px-2.5 py-1.5 bg-white focus:outline-none focus:border-court">
+                        <input type="text" id="archive-memo-input" placeholder="메모 (예: 정기모임, 청백전)" class="flex-1 min-w-[120px] text-xs sm:text-sm border border-slate-300 rounded-xl px-2.5 py-1.5 bg-white focus:outline-none focus:border-court">
+                        <button type="button" onclick="saveUnlimitedDateRecord()" class="bg-court hover:bg-court-dark text-white text-xs sm:text-sm font-black px-3.5 py-1.5 rounded-xl shadow-2xs transition btn-press whitespace-nowrap">
+                            저장하기
+                        </button>
+                    </div>
+                </div>
+                <div id="date-archive-list" class="p-3.5 overflow-y-auto space-y-2 flex-1 bg-slate-100/70"></div>
+            </div>
+
+            <!-- 서브뷰 2: 누적 출석·전적 통계 -->
+            <div id="archive-view-awards" class="hidden flex-1 overflow-y-auto p-3.5 space-y-3 bg-slate-50">
+                <div class="bg-white rounded-xl p-3 border border-slate-200 flex items-center justify-between gap-2">
+                    <div>
+                        <div class="text-xs sm:text-sm font-black text-slate-900">📊 저장 기록 기반 누적 출석·전적</div>
+                        <div id="awards-summary-desc" class="text-[11px] text-slate-500 mt-0.5">저장된 경기 기록을 바탕으로 출석일수·승패·게임수를 자동 합산합니다</div>
+                    </div>
+                    <button type="button" onclick="copyAnnualAwardsForKakao()" class="bg-[#FEE500] hover:bg-[#FDD835] text-[#191919] text-xs font-black px-3 py-2 rounded-xl shadow-2xs transition btn-press shrink-0">
+                        📋 누적 전적 복사
+                    </button>
+                </div>
+                <div id="awards-highlights-box" class="grid grid-cols-3 gap-2"></div>
+                <div id="awards-leaderboard-list" class="space-y-1.5"></div>
             </div>
         </div>
     </div>
@@ -708,34 +791,6 @@
         </div>
     </div>
 
-    <!-- 날짜별 대진표 보관함 모달 -->
-    <div id="date-archive-modal" class="hidden fixed inset-0 bg-slate-900/80 backdrop-blur-xs z-50 flex flex-col justify-center items-center p-3 sm:p-4">
-        <div class="bg-white rounded-2xl max-w-lg w-full max-h-[88vh] flex flex-col overflow-hidden shadow-2xl border border-slate-200">
-            <div class="px-4 py-3 bg-court text-white flex items-center justify-between shrink-0">
-                <div>
-                    <h3 class="text-base sm:text-lg font-black">📅 날짜별 대진표 보관함</h3>
-                    <p class="text-[11px] sm:text-xs text-pink-100">날짜별로 만든 대진표·참석 명단·점수를 언제든 다시 불러올 수 있습니다</p>
-                </div>
-                <button type="button" onclick="closeDateArchiveModal()" class="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 text-white font-black text-lg flex items-center justify-center">✕</button>
-            </div>
-
-            <!-- 새 날짜로 현재 대진표 저장 바 -->
-            <div class="bg-pink-50/90 border-b border-pink-200 p-3 space-y-2 shrink-0">
-                <div class="text-xs font-extrabold text-court-dark">💾 현재 대진표를 날짜별로 저장하기</div>
-                <div class="flex flex-wrap gap-1.5">
-                    <input type="date" id="archive-date-input" class="text-xs sm:text-sm font-bold border-2 border-pink-200 rounded-xl px-2.5 py-1.5 bg-white focus:outline-none focus:border-court">
-                    <input type="text" id="archive-memo-input" placeholder="메모 (예: 정기모임, 번개, 비온뒤 코트)" class="flex-1 min-w-[120px] text-xs sm:text-sm border-2 border-pink-200 rounded-xl px-2.5 py-1.5 bg-white focus:outline-none focus:border-court">
-                    <button type="button" onclick="saveBracketByDate()" class="bg-court hover:bg-court-dark text-white text-xs sm:text-sm font-black px-3.5 py-1.5 rounded-xl shadow-2xs transition btn-press whitespace-nowrap">
-                        저장하기
-                    </button>
-                </div>
-            </div>
-
-            <!-- 저장된 날짜별 리스트 -->
-            <div id="date-archive-list" class="p-3.5 overflow-y-auto space-y-2 flex-1 bg-slate-50"></div>
-        </div>
-    </div>
-
     <!-- 선수 이름 직접 수정 모달 (연필 기능) -->
     <div id="player-name-edit-modal" class="hidden fixed inset-0 bg-slate-900/75 backdrop-blur-xs z-50 flex justify-center items-center p-4">
         <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl border border-slate-200 space-y-3.5">
@@ -763,26 +818,42 @@
     <textarea id="clipboard-helper" class="sr-only" aria-hidden="true"></textarea>
 
     <script>
+        // ==========================================
+        // 1. 개국공신 기본 명단 (17명: A조 10명, B조 7명) 및 전역 상태
+        // ==========================================
         const CLUB_NAME = '개국공신';
-        const STORAGE_KEY = 'gaeguk_gongsin_tennis_bracket_16_final_v4';
-        const SESSION_SNAPSHOT_KEY = STORAGE_KEY + '_session_v1';
-        const DATE_ARCHIVE_KEY = STORAGE_KEY + '_date_archive_v1';
+        const STORAGE_KEY = 'gaeguk_tennis_members_v4';
+        const SESSION_SNAPSHOT_KEY = STORAGE_KEY + '_session_snapshot_v1';
+        const SLOT_ARCHIVE_KEY = STORAGE_KEY + '_unlimited_records_v1';
         const SAVED_TOURNAMENTS_KEY = STORAGE_KEY + '_tournaments_v1';
 
         const DEFAULT_MEMBERS = [
-            { name: '홍진경', group: 'A' }, { name: '조화숙', group: 'A' }, { name: '이연하', group: 'A' },
-            { name: '이연화', group: 'A' }, { name: '고경아', group: 'A' }, { name: '김규희', group: 'A' },
-            { name: '김선자', group: 'A' }, { name: '김나영', group: 'A' }, { name: '이다미', group: 'A' },
+            { name: '고경아', group: 'A' },
+            { name: '김규희', group: 'A' },
+            { name: '김나영', group: 'A' },
+            { name: '김선자', group: 'A' },
+            { name: '이다미', group: 'A' },
+            { name: '이연하', group: 'A' },
+            { name: '이연화', group: 'A' },
             { name: '조이랑', group: 'A' },
-            { name: '황선정', group: 'B' }, { name: '전명화', group: 'B' }, { name: '박민경', group: 'B' },
-            { name: '최은숙', group: 'B' }, { name: '송지아', group: 'B' }, { name: '박성혜', group: 'B' }
+            { name: '조화숙', group: 'A' },
+            { name: '홍진경', group: 'A' },
+            { name: '박민경', group: 'B' },
+            { name: '박성혜', group: 'B' },
+            { name: '송지아', group: 'B' },
+            { name: '전명화', group: 'B' },
+            { name: '최은숙', group: 'B' },
+            { name: '최은영', group: 'B' },
+            { name: '황선정', group: 'B' }
         ];
 
         let members = [];
+        let todayGuests = [];
         let selectedOrder = [];
         let arrivalRankOrder = [];
         let attendanceScheduleMap = {};
         let isLateEarlyPanelOpen = false;
+        let memberDisplayMode = 'ganada'; // 'ganada' | 'group'
 
         let currentSchedule = [];
         let swapSelection = null;
@@ -791,11 +862,42 @@
         let roundViewMode = 'smart';
         let expandedDoneRoundsSet = new Set();
 
+        let scoringTarget = null;
         let cbTeamMap = {};
         let cbSchedule = [];
-        let scoringTarget = null;
         let savedTournamentRecords = [];
         let isSavedDrawerOpen = false;
+
+        function sortMembersByMode(list, mode = memberDisplayMode) {
+            const copy = [...list];
+            if (mode === 'group') {
+                return copy.sort((a, b) => {
+                    if (a.group !== b.group) return a.group.localeCompare(b.group);
+                    return a.name.localeCompare(b.name, 'ko');
+                });
+            }
+            return copy.sort((a, b) => a.name.localeCompare(b.name, 'ko'));
+        }
+
+        function setMemberDisplayMode(mode) {
+            memberDisplayMode = mode;
+            const gBtn = document.getElementById('member-sort-ganada-btn');
+            const grpBtn = document.getElementById('member-sort-group-btn');
+            if (gBtn && grpBtn) {
+                gBtn.className = mode === 'ganada'
+                    ? 'px-2.5 py-1 rounded-md text-xs font-black bg-white text-court shadow-2xs transition'
+                    : 'px-2.5 py-1 rounded-md text-xs font-bold text-slate-600 hover:text-slate-900 transition';
+                grpBtn.className = mode === 'group'
+                    ? 'px-2.5 py-1 rounded-md text-xs font-black bg-white text-court shadow-2xs transition'
+                    : 'px-2.5 py-1 rounded-md text-xs font-bold text-slate-600 hover:text-slate-900 transition';
+            }
+            renderAll();
+        }
+
+        function getCombinedPool() {
+            const base = sortMembersByMode(members, memberDisplayMode);
+            return [...base, ...todayGuests];
+        }
 
         function showToast(msg) {
             const toast = document.getElementById('toast');
@@ -827,10 +929,15 @@
 
         function initMembers() {
             try {
-                const raw = localStorage.getItem(STORAGE_KEY);
-                const parsed = raw ? JSON.parse(raw) : null;
-                if (Array.isArray(parsed) && parsed.length > 0) {
-                    members = parsed;
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    if (Array.isArray(parsed) && parsed.length > 0) {
+                        members = parsed;
+                    } else {
+                        members = JSON.parse(JSON.stringify(DEFAULT_MEMBERS));
+                        saveMembers(false);
+                    }
                 } else {
                     members = JSON.parse(JSON.stringify(DEFAULT_MEMBERS));
                     saveMembers(false);
@@ -839,12 +946,15 @@
                 members = JSON.parse(JSON.stringify(DEFAULT_MEMBERS));
             }
 
+            const restored = restoreSessionSnapshot(true);
+            if (!restored) {
+                selectedOrder = [];
+                arrivalRankOrder = [];
+                attendanceScheduleMap = {};
+            }
+
             loadSavedTournamentRecords();
             updateDateArchiveBadges();
-            selectedOrder = [];
-            arrivalRankOrder = [];
-            attendanceScheduleMap = {};
-            restoreSessionSnapshot(true);
             renderAll();
         }
 
@@ -857,12 +967,13 @@
 
         function loadSampleMembers() {
             members = JSON.parse(JSON.stringify(DEFAULT_MEMBERS));
+            todayGuests = [];
             selectedOrder = [];
             arrivalRankOrder = [];
             attendanceScheduleMap = {};
             saveMembers(true);
             saveSessionSnapshot();
-            showToast('✅ 개국공신 기본 명단 16명(A조 10명, B조 6명)을 복원했습니다.');
+            showToast('✅ 개국공신 기본 명단 17명(A조 10명, B조 7명)을 복원했습니다. 회원관리에서 참석자를 선택해 주세요.');
         }
 
         function switchTab(tab) {
@@ -884,11 +995,100 @@
         }
 
         function renderAll() {
-            const totalEl = document.getElementById('header-total-members');
-            if (totalEl) totalEl.textContent = members.length;
+            const hdrTotal = document.getElementById('header-total-members');
+            if (hdrTotal) hdrTotal.textContent = members.length;
             renderAttendanceGrid();
             renderLateEarlyPanel();
             renderMemberManageList();
+            renderSelectedSummaryChips();
+            updateDateArchiveBadges();
+        }
+
+        function renderSelectedSummaryChips() {
+            const countEl = document.getElementById('selected-summary-count');
+            const chipsEl = document.getElementById('selected-members-chips');
+            if (!countEl || !chipsEl) return;
+
+            const pool = getCombinedPool();
+            const selectedPool = pool.filter(m => selectedOrder.includes(m.name));
+            countEl.textContent = selectedPool.length;
+
+            if (selectedPool.length === 0) {
+                chipsEl.innerHTML = '<span class="text-xs text-slate-400">선택된 참석자가 없습니다. 아래 명단에서 참석자를 터치해 주세요.</span>';
+                return;
+            }
+            chipsEl.innerHTML = selectedPool.map(m => {
+                const isA = m.group === 'A';
+                return `<button type="button" onclick="toggleMemberSelection('${m.name}')" class="px-2.5 py-1 rounded-lg text-xs font-extrabold border transition btn-press ${isA ? 'bg-sky-50 border-sky-200 text-sky-900' : 'bg-amber-50 border-amber-200 text-amber-950'}">${m.name} (${m.group}) ✕</button>`;
+            }).join('');
+        }
+
+        function toggleMemberSelection(name) {
+            const idx = selectedOrder.indexOf(name);
+            if (idx !== -1) {
+                selectedOrder.splice(idx, 1);
+                arrivalRankOrder = arrivalRankOrder.filter(n => n !== name);
+                delete attendanceScheduleMap[name];
+            } else {
+                selectedOrder.push(name);
+                if (!attendanceScheduleMap[name]) attendanceScheduleMap[name] = { startRound: 1, endRound: 99 };
+            }
+            renderAll();
+            saveSessionSnapshot();
+        }
+
+        function selectMembersByGroup(groupCode) {
+            sortMembersByMode(members, 'ganada').forEach(m => {
+                if (m.group === groupCode) {
+                    if (!selectedOrder.includes(m.name)) selectedOrder.push(m.name);
+                    if (!attendanceScheduleMap[m.name]) attendanceScheduleMap[m.name] = { startRound: 1, endRound: 99 };
+                }
+            });
+            renderAll();
+            saveSessionSnapshot();
+            showToast(`✅ ${groupCode}조 전원이 참석자로 선택되었습니다.`);
+        }
+
+        function addQuickTodayGuest() {
+            const input = document.getElementById('quick-guest-name');
+            const grpSel = document.getElementById('quick-guest-group');
+            if (!input || !grpSel) return;
+            const rawName = input.value.trim();
+            if (!rawName) {
+                showToast('게스트 성함을 입력해 주세요.');
+                return;
+            }
+            const guestName = rawName.includes('(게스트)') ? rawName : `${rawName}(게스트)`;
+            const pool = getCombinedPool();
+            if (pool.some(m => m.name === guestName || m.name === rawName)) {
+                showToast('이미 오늘 명단에 있는 이름입니다.');
+                return;
+            }
+            todayGuests.push({ name: guestName, group: grpSel.value, isGuest: true });
+            selectedOrder.push(guestName);
+            arrivalRankOrder.push(guestName);
+            attendanceScheduleMap[guestName] = { startRound: 1, endRound: 99 };
+            input.value = '';
+            renderAll();
+            saveSessionSnapshot();
+            showToast(`🎟️ ${guestName} (${grpSel.value}조) 오늘 참석자에 추가되었습니다!`);
+        }
+
+        function removeTodayGuest(guestName) {
+            todayGuests = todayGuests.filter(g => g.name !== guestName);
+            selectedOrder = selectedOrder.filter(n => n !== guestName);
+            arrivalRankOrder = arrivalRankOrder.filter(n => n !== guestName);
+            delete attendanceScheduleMap[guestName];
+            renderAll();
+            saveSessionSnapshot();
+            showToast(`게스트 [${guestName}] 제외 완료`);
+        }
+
+        function resetArrivalOrderOnly() {
+            arrivalRankOrder = [];
+            renderAttendanceGrid();
+            saveSessionSnapshot();
+            showToast('도착 순번 번호를 초기화했습니다.');
         }
 
         function getPlayerTimeTag(name) {
@@ -907,7 +1107,8 @@
             if (!grid) return;
             grid.innerHTML = '';
 
-            const validNames = new Set(members.map(m => m.name));
+            const pool = getCombinedPool();
+            const validNames = new Set(pool.map(m => m.name));
             selectedOrder = selectedOrder.filter(n => {
                 if (!validNames.has(n)) {
                     delete attendanceScheduleMap[n];
@@ -915,41 +1116,39 @@
                 }
                 return true;
             });
-            const selectedSet = new Set(selectedOrder);
-            arrivalRankOrder = arrivalRankOrder.filter(n => selectedSet.has(n));
+            arrivalRankOrder = arrivalRankOrder.filter(n => selectedOrder.includes(n));
 
             const rankMap = new Map();
             arrivalRankOrder.forEach((n, idx) => rankMap.set(n, idx + 1));
 
+            const selectedMembersOnly = pool.filter(m => selectedOrder.includes(m.name));
+
             let countA = 0;
             let countB = 0;
-            members.forEach(m => {
-                if (selectedSet.has(m.name)) {
-                    if (m.group === 'A') countA++;
-                    else countB++;
-                }
+            selectedMembersOnly.forEach(m => {
+                if (m.group === 'A') countA++;
+                else countB++;
             });
 
-            document.getElementById('count-total').textContent = selectedOrder.length;
+            document.getElementById('count-total').textContent = selectedMembersOnly.length;
             document.getElementById('count-group-a').textContent = countA;
             document.getElementById('count-group-b').textContent = countB;
 
-            const checkedMembers = members.filter(m => selectedSet.has(m.name));
-            if (checkedMembers.length === 0) {
+            if (selectedMembersOnly.length === 0) {
                 grid.innerHTML = `
-                    <div class="col-span-full bg-slate-50 border border-dashed border-slate-300 rounded-xl p-5 text-center space-y-2.5">
-                        <p class="text-xs sm:text-sm text-slate-600 font-bold">아직 선택된 오늘 참석자가 없습니다.<br>[👥 회원관리]에서 참석자를 먼저 체크해 가져오세요.</p>
-                        <button type="button" onclick="switchTab('members')" class="bg-court hover:bg-court-dark text-white text-xs sm:text-sm font-black px-4 py-2 rounded-xl shadow-2xs transition btn-press">
-                            👥 회원관리에서 참석자 선택하기 →
+                    <div class="col-span-full text-center py-6 px-3 bg-slate-50 rounded-xl border border-dashed border-slate-300 space-y-2">
+                        <div class="text-xs sm:text-sm text-slate-600 font-bold">아직 오늘 참석자가 선택되지 않았습니다 (0명)</div>
+                        <button type="button" onclick="switchTab('members')" class="inline-flex items-center gap-1 bg-court hover:bg-court-dark text-white text-xs sm:text-sm font-black px-4 py-2 rounded-xl shadow-2xs transition btn-press">
+                            👥 회원관리에서 오늘 참석자 선택하기 →
                         </button>
                     </div>
                 `;
                 return;
             }
 
-            checkedMembers.forEach(m => {
-                const rank = rankMap.get(m.name);
-                const hasRank = rank !== undefined;
+            selectedMembersOnly.forEach(m => {
+                const arrivalRank = rankMap.get(m.name);
+                const hasRank = arrivalRank !== undefined;
                 const isA = m.group === 'A';
                 const timeTag = getPlayerTimeTag(m.name);
 
@@ -957,19 +1156,23 @@
                 btn.type = 'button';
                 btn.className = `relative py-2.5 px-1.5 rounded-xl border-2 text-center transition btn-press ${
                     hasRank
-                        ? 'bg-slate-900 border-slate-900 text-white shadow-2xs'
+                        ? (timeTag ? 'bg-amber-50/80 border-amber-500 text-slate-900 shadow-2xs' : 'bg-rose-50/80 border-court text-court-dark shadow-2xs')
                         : 'bg-white border-slate-200 text-slate-800 hover:bg-slate-50'
                 }`;
                 btn.innerHTML = `
-                    ${hasRank ? `<span class="absolute top-1 left-1.5 text-[10px] font-black px-1.5 py-0.2 rounded-full bg-amber-400 text-slate-950 leading-tight">${rank}</span>` : ''}
-                    <div class="text-base font-extrabold leading-tight mt-0.5">${m.name}</div>
-                    <div class="text-[11px] font-bold mt-0.5 ${hasRank ? 'text-slate-300' : (isA ? 'text-sky-600' : 'text-amber-600')}">${m.group}조</div>
+                    ${hasRank ? `<span class="absolute top-1 left-1.5 text-[10px] font-black px-1.5 py-0.2 rounded-full ${timeTag ? 'bg-amber-500 text-white' : 'bg-court text-white'} leading-tight">${arrivalRank}번</span>` : ''}
+                    ${m.isGuest ? `<button type="button" onclick="event.stopPropagation(); removeTodayGuest('${m.name}')" class="absolute top-1 right-1.5 text-[10px] font-black text-rose-600 hover:text-rose-800">✕</button>` : ''}
+                    <div class="text-sm sm:text-base font-extrabold leading-tight mt-0.5 truncate">${m.name}</div>
+                    <div class="text-[11px] font-bold mt-0.5 ${isA ? 'text-sky-600' : 'text-amber-600'}">${m.group}조${m.isGuest ? ' · 게스트' : ''}</div>
                     ${timeTag ? `<div class="mt-1 inline-block bg-amber-500 text-white text-[10px] font-black px-1.5 py-0.5 rounded-md leading-none">${timeTag}</div>` : ''}
                 `;
                 btn.onclick = () => {
-                    const idx = arrivalRankOrder.indexOf(m.name);
-                    if (idx !== -1) arrivalRankOrder.splice(idx, 1);
-                    else arrivalRankOrder.push(m.name);
+                    const rIdx = arrivalRankOrder.indexOf(m.name);
+                    if (rIdx !== -1) {
+                        arrivalRankOrder.splice(rIdx, 1);
+                    } else {
+                        arrivalRankOrder.push(m.name);
+                    }
                     renderAttendanceGrid();
                     saveSessionSnapshot();
                 };
@@ -977,16 +1180,9 @@
             });
         }
 
-        function resetArrivalOrderOnly() {
-            arrivalRankOrder = [];
-            renderAttendanceGrid();
-            saveSessionSnapshot();
-            showToast('도착 순번 번호를 초기화했습니다.');
-        }
-
         function toggleAllAttendance(selectAllFlag) {
             if (selectAllFlag) {
-                members.forEach(m => {
+                getCombinedPool().forEach(m => {
                     if (!selectedOrder.includes(m.name)) selectedOrder.push(m.name);
                     if (!attendanceScheduleMap[m.name]) attendanceScheduleMap[m.name] = { startRound: 1, endRound: 99 };
                 });
@@ -994,35 +1190,6 @@
                 selectedOrder = [];
                 arrivalRankOrder = [];
                 attendanceScheduleMap = {};
-            }
-            renderAll();
-            saveSessionSnapshot();
-        }
-
-        function selectMembersByGroup(targetGroup) {
-            selectedOrder = [];
-            arrivalRankOrder = [];
-            attendanceScheduleMap = {};
-            members.forEach(m => {
-                if (m.group === targetGroup) {
-                    selectedOrder.push(m.name);
-                    attendanceScheduleMap[m.name] = { startRound: 1, endRound: 99 };
-                }
-            });
-            renderAll();
-            saveSessionSnapshot();
-            showToast(`✅ ${targetGroup}조 전원(${selectedOrder.length}명)을 선택했습니다.`);
-        }
-
-        function toggleMemberAttendanceFromManage(name) {
-            const idx = selectedOrder.indexOf(name);
-            if (idx !== -1) {
-                selectedOrder.splice(idx, 1);
-                arrivalRankOrder = arrivalRankOrder.filter(n => n !== name);
-                delete attendanceScheduleMap[name];
-            } else {
-                selectedOrder.push(name);
-                if (!attendanceScheduleMap[name]) attendanceScheduleMap[name] = { startRound: 1, endRound: 99 };
             }
             renderAll();
             saveSessionSnapshot();
@@ -1037,7 +1204,6 @@
         function onRoundCountChange() {
             renderAttendanceGrid();
             renderLateEarlyPanel();
-            saveSessionSnapshot();
         }
 
         function resetAllLateEarly() {
@@ -1057,7 +1223,7 @@
             const totalRounds = parseInt(document.getElementById('round-count')?.value || '4', 10);
             const maxSelectableRounds = Math.max(8, totalRounds);
 
-            const attendees = members.filter(m => selectedOrder.includes(m.name));
+            const attendees = getCombinedPool().filter(m => selectedOrder.includes(m.name));
             let customCount = 0;
             attendees.forEach(m => {
                 const info = attendanceScheduleMap[m.name] || { startRound: 1, endRound: 99 };
@@ -1073,7 +1239,7 @@
 
             list.innerHTML = '';
             if (attendees.length === 0) {
-                list.innerHTML = '<div class="text-xs text-slate-500 text-center py-3">먼저 참석자를 선택해 주세요.</div>';
+                list.innerHTML = '<div class="text-xs text-slate-500 text-center py-3">먼저 위에서 참석자를 선택해 주세요.</div>';
                 return;
             }
 
@@ -1086,7 +1252,7 @@
                     startOptions += `<option value="${r}" ${info.startRound === r ? 'selected' : ''}>${r === 1 ? '1R부터(정시)' : r + 'R합류(늦참)'}</option>`;
                 }
 
-                let endOptions = `<option value="99" ${info.endRound >= maxSelectableRounds ? 'selected' : ''}>끝까지(8R)</option>`;
+                let endOptions = `<option value="99" ${info.endRound >= maxSelectableRounds ? 'selected' : ''}>끝까지(${totalRounds}R)</option>`;
                 for (let r = 1; r < maxSelectableRounds; r++) {
                     endOptions += `<option value="${r}" ${info.endRound === r ? 'selected' : ''}>${r}R까지(조퇴)</option>`;
                 }
@@ -1132,22 +1298,6 @@
         }
 
         function renderMemberManageList() {
-            const chipsBox = document.getElementById('selected-members-chips');
-            const countSpan = document.getElementById('selected-summary-count');
-            const selectedSet = new Set(selectedOrder);
-
-            if (countSpan) countSpan.textContent = selectedOrder.length;
-            if (chipsBox) {
-                const checkedList = members.filter(m => selectedSet.has(m.name));
-                if (checkedList.length === 0) {
-                    chipsBox.innerHTML = '<span class="text-xs text-slate-400">아래 회원 목록에서 오늘 참석자를 터치해 선택해 주세요.</span>';
-                } else {
-                    chipsBox.innerHTML = checkedList.map(m =>
-                        `<button type="button" onclick="toggleMemberAttendanceFromManage('${m.name}')" class="px-2.5 py-1 rounded-lg bg-slate-900 text-white text-xs font-extrabold flex items-center gap-1 btn-press">${m.name}(${m.group}) <span class="text-slate-400">✕</span></button>`
-                    ).join('');
-                }
-            }
-
             const list = document.getElementById('member-manage-list');
             if (!list) return;
             list.innerHTML = '';
@@ -1155,20 +1305,21 @@
                 list.innerHTML = '<p class="text-center text-sm text-slate-500 py-6">등록된 회원이 없습니다.</p>';
                 return;
             }
-            members.forEach((m, idx) => {
+            const sorted = sortMembersByMode(members, memberDisplayMode);
+            sorted.forEach(m => {
                 const isA = m.group === 'A';
-                const isChecked = selectedSet.has(m.name);
+                const isChecked = selectedOrder.includes(m.name);
                 const row = document.createElement('div');
-                row.className = 'py-2.5 flex items-center justify-between gap-2';
+                row.className = 'py-3 flex items-center justify-between gap-2';
                 row.innerHTML = `
-                    <button type="button" onclick="toggleMemberAttendanceFromManage('${m.name}')" class="flex items-center gap-2.5 flex-1 text-left py-1 rounded-xl transition">
-                        <span class="w-6 h-6 rounded-lg border-2 flex items-center justify-center text-xs font-black ${isChecked ? 'bg-court border-court text-white' : 'bg-white border-slate-300 text-transparent'}">✓</span>
-                        <span class="text-base font-extrabold text-slate-900">${m.name}</span>
-                        <span class="text-xs font-extrabold px-2 py-0.5 rounded-md ${isA ? 'bg-sky-100 text-sky-700' : 'bg-amber-100 text-amber-800'}">${m.group}조</span>
+                    <button type="button" onclick="toggleMemberSelection('${m.name}')" class="flex items-center gap-2.5 text-left flex-1 min-w-0">
+                        <span class="w-6 h-6 rounded-lg border-2 flex items-center justify-center text-xs font-black shrink-0 ${isChecked ? 'bg-court border-court text-white' : 'border-slate-300 text-transparent'}">✓</span>
+                        <span class="text-base font-extrabold text-slate-900 truncate">${m.name}</span>
+                        <span class="text-xs font-extrabold px-2 py-0.5 rounded-md shrink-0 ${isA ? 'bg-sky-100 text-sky-700' : 'bg-amber-100 text-amber-800'}">${m.group}조</span>
                     </button>
                     <div class="flex items-center gap-1.5 shrink-0">
-                        <button type="button" onclick="toggleMemberGroup(${idx})" class="text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 px-2.5 py-1.5 rounded-lg transition">조 변경</button>
-                        <button type="button" onclick="removeMember(${idx})" class="text-xs font-bold bg-rose-50 hover:bg-rose-100 text-rose-700 px-2.5 py-1.5 rounded-lg transition">삭제</button>
+                        <button type="button" onclick="toggleMemberGroupByName('${m.name}')" class="text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 px-2.5 py-1.5 rounded-lg transition">조 변경</button>
+                        <button type="button" onclick="removeMemberByName('${m.name}')" class="text-xs font-bold bg-rose-50 hover:bg-rose-100 text-rose-700 px-2.5 py-1.5 rounded-lg transition">삭제</button>
                     </div>
                 `;
                 list.appendChild(row);
@@ -1179,14 +1330,8 @@
             const nameInput = document.getElementById('new-member-name');
             const groupSelect = document.getElementById('new-member-tier');
             const name = nameInput.value.trim();
-            if (!name) {
-                showToast('성함을 입력해 주세요.');
-                return;
-            }
-            if (members.some(m => m.name === name)) {
-                showToast('이미 등록된 이름입니다.');
-                return;
-            }
+            if (!name) { showToast('성함을 입력해 주세요.'); return; }
+            if (members.some(m => m.name === name)) { showToast('이미 등록된 이름입니다.'); return; }
             members.push({ name, group: groupSelect.value });
             if (!selectedOrder.includes(name)) selectedOrder.push(name);
             attendanceScheduleMap[name] = { startRound: 1, endRound: 99 };
@@ -1196,26 +1341,27 @@
             showToast(`✅ ${name} (${groupSelect.value}조) 회원님이 등록되었습니다.`);
         }
 
-        function toggleMemberGroup(idx) {
-            members[idx].group = members[idx].group === 'A' ? 'B' : 'A';
+        function toggleMemberGroupByName(name) {
+            const target = members.find(m => m.name === name);
+            if (!target) return;
+            target.group = target.group === 'A' ? 'B' : 'A';
             saveMembers(true);
             saveSessionSnapshot();
+            showToast(`${name} 회원님 → ${target.group}조로 변경되었습니다.`);
         }
 
-        function removeMember(idx) {
-            const targetName = members[idx].name;
-            members.splice(idx, 1);
-            selectedOrder = selectedOrder.filter(n => n !== targetName);
-            arrivalRankOrder = arrivalRankOrder.filter(n => n !== targetName);
-            delete attendanceScheduleMap[targetName];
+        function removeMemberByName(name) {
+            members = members.filter(m => m.name !== name);
+            selectedOrder = selectedOrder.filter(n => n !== name);
+            arrivalRankOrder = arrivalRankOrder.filter(n => n !== name);
+            delete attendanceScheduleMap[name];
             saveMembers(true);
             saveSessionSnapshot();
-            showToast(`${targetName} 회원님이 삭제되었습니다.`);
+            showToast(`${name} 회원님이 삭제되었습니다.`);
         }
 
         function confirmClearAllMembers() { document.getElementById('clear-confirm-bar').classList.remove('hidden'); }
         function cancelClearAllMembers() { document.getElementById('clear-confirm-bar').classList.add('hidden'); }
-
         function executeClearAllMembers() {
             members = [];
             selectedOrder = [];
@@ -1228,21 +1374,15 @@
         }
 
         function exportMemberList() {
-            if (members.length === 0) {
-                showToast('복사할 명단이 없습니다.');
-                return;
-            }
-            const text = members.map(m => `${m.name}(${m.group})`).join(', ');
+            if (members.length === 0) { showToast('복사할 명단이 없습니다.'); return; }
+            const text = sortMembersByMode(members, 'ganada').map(m => `${m.name}(${m.group})`).join(', ');
             copyToClipboard(text, '📋 개국공신 회원 명단이 복사되었습니다!');
         }
 
         function bulkImportMembers() {
             const textarea = document.getElementById('bulk-member-input');
             const raw = textarea.value.trim();
-            if (!raw) {
-                showToast('붙여넣을 명단을 입력해 주세요.');
-                return;
-            }
+            if (!raw) { showToast('붙여넣을 명단을 입력해 주세요.'); return; }
             const tokens = raw.split(/[\n,\/]+/).map(s => s.trim()).filter(Boolean);
             let addedCount = 0;
             tokens.forEach(tok => {
@@ -1264,29 +1404,31 @@
             showToast(`✅ ${addedCount}명의 회원이 일괄 등록되었습니다.`);
         }
 
-        function getDateArchives() {
+        // ==========================================
+        // 2. 무제한 날짜별 통합 기록함 & 연말 시상 누적 집계
+        // ==========================================
+        function getUnlimitedRecords() {
             try {
-                const raw = localStorage.getItem(DATE_ARCHIVE_KEY);
-                const parsed = raw ? JSON.parse(raw) : [];
-                return Array.isArray(parsed) ? parsed : [];
-            } catch (e) {
-                return [];
-            }
+                const raw = localStorage.getItem(SLOT_ARCHIVE_KEY);
+                const parsed = raw ? JSON.parse(raw) : null;
+                if (Array.isArray(parsed)) return parsed;
+            } catch (e) {}
+            return [];
         }
 
-        function setDateArchives(list) {
+        function setUnlimitedRecords(records) {
             try {
-                localStorage.setItem(DATE_ARCHIVE_KEY, JSON.stringify(list));
+                localStorage.setItem(SLOT_ARCHIVE_KEY, JSON.stringify(records));
             } catch (e) {}
             updateDateArchiveBadges();
         }
 
         function updateDateArchiveBadges() {
-            const cnt = getDateArchives().length;
+            const usedCount = getUnlimitedRecords().length;
             const topEl = document.getElementById('date-archive-count-top');
             const resEl = document.getElementById('date-archive-count-res');
-            if (topEl) topEl.textContent = cnt;
-            if (resEl) resEl.textContent = cnt;
+            if (topEl) topEl.textContent = usedCount;
+            if (resEl) resEl.textContent = usedCount;
         }
 
         function getTodayIsoDateStr() {
@@ -1306,37 +1448,51 @@
             return `${parts[0]}년 ${Number(parts[1])}월 ${Number(parts[2])}일 (${days[dt.getDay()]})`;
         }
 
-        function openDateArchiveModal() {
+        function switchArchiveModalTab(tab) {
+            const isRec = tab === 'records';
+            document.getElementById('archive-view-records').classList.toggle('hidden', !isRec);
+            document.getElementById('archive-view-awards').classList.toggle('hidden', isRec);
+            document.getElementById('archive-tab-records').className = isRec
+                ? 'py-2 rounded-xl text-xs sm:text-sm font-black bg-court text-white shadow-2xs transition'
+                : 'py-2 rounded-xl text-xs sm:text-sm font-extrabold text-slate-700 hover:bg-white transition';
+            document.getElementById('archive-tab-awards').className = !isRec
+                ? 'py-2 rounded-xl text-xs sm:text-sm font-black bg-court text-white shadow-2xs transition'
+                : 'py-2 rounded-xl text-xs sm:text-sm font-extrabold text-slate-700 hover:bg-white transition';
+            if (!isRec) renderAnnualAwardsReport();
+        }
+
+        function openSlotArchiveModal() {
             const dateInput = document.getElementById('archive-date-input');
             const memoInput = document.getElementById('archive-memo-input');
             if (dateInput && !dateInput.value) dateInput.value = getTodayIsoDateStr();
             if (memoInput) memoInput.value = '';
-            renderDateArchiveList();
+            switchArchiveModalTab('records');
+            renderUnlimitedArchiveList();
             document.getElementById('date-archive-modal').classList.remove('hidden');
         }
 
-        function closeDateArchiveModal() {
+        function closeSlotArchiveModal() {
             document.getElementById('date-archive-modal').classList.add('hidden');
         }
 
-        function saveBracketByDate() {
-            if (!currentSchedule || currentSchedule.length === 0) {
-                showToast('먼저 대진표를 생성한 뒤 날짜별로 저장해 주세요.');
-                return;
-            }
-            const dateInput = document.getElementById('archive-date-input');
-            const memoInput = document.getElementById('archive-memo-input');
-            const dateStr = (dateInput && dateInput.value) ? dateInput.value : getTodayIsoDateStr();
-            const memoStr = memoInput ? memoInput.value.trim() : '';
+        function openDateArchiveModal() { openSlotArchiveModal(); }
+        function closeDateArchiveModal() { closeSlotArchiveModal(); }
 
+        function buildCurrentFullSnapshot(dateStr, memoStr) {
             const validRounds = currentSchedule.filter(rd => rd.courts.length > 0);
-            const entry = {
-                id: 'arch_' + Date.now(),
-                date: dateStr,
+            const hasCb = Array.isArray(cbSchedule) && cbSchedule.length > 0;
+            const now = new Date();
+            const savedTime = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+            return {
+                id: 'rec_' + Date.now(),
+                dateStr,
                 dateLabel: formatKoreanDateLabel(dateStr),
                 memo: memoStr,
+                savedTime,
                 attendeeCount: selectedOrder.length,
-                roundCount: validRounds.length,
+                roundCount: validRounds.length > 0 ? validRounds.length : (hasCb ? cbSchedule.length : 0),
+                hasCb,
+                todayGuests: JSON.parse(JSON.stringify(todayGuests)),
                 selectedOrder: [...selectedOrder],
                 arrivalRankOrder: [...arrivalRankOrder],
                 attendanceScheduleMap: JSON.parse(JSON.stringify(attendanceScheduleMap)),
@@ -1346,40 +1502,52 @@
                 currentSchedule: JSON.parse(JSON.stringify(currentSchedule)),
                 lockedRounds: Array.from(lockedRoundsSet),
                 roundStatusMap: JSON.parse(JSON.stringify(roundStatusMap)),
-                savedTime: new Date().toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' })
+                cbTeamMap: JSON.parse(JSON.stringify(cbTeamMap)),
+                cbSchedule: JSON.parse(JSON.stringify(cbSchedule))
             };
-
-            const list = getDateArchives();
-            list.unshift(entry);
-            if (list.length > 50) list.length = 50;
-            setDateArchives(list);
-
-            if (memoInput) memoInput.value = '';
-            renderDateArchiveList();
-            showToast(`📅 [${entry.dateLabel}] 대진표가 보관함에 저장되었습니다!`);
         }
 
-        function loadBracketFromDateArchive(id) {
-            const list = getDateArchives();
-            const item = list.find(x => x.id === id);
-            if (!item) return;
-
-            const validNames = new Set(members.map(m => m.name));
+        function applySnapshotDataToApp(item, mode = 'full') {
+            todayGuests = Array.isArray(item.todayGuests) ? JSON.parse(JSON.stringify(item.todayGuests)) : [];
+            const validNames = new Set(getCombinedPool().map(m => m.name));
             selectedOrder = Array.isArray(item.selectedOrder) ? item.selectedOrder.filter(n => validNames.has(n)) : [];
             const validSet = new Set(selectedOrder);
-            arrivalRankOrder = Array.isArray(item.arrivalRankOrder) ? item.arrivalRankOrder.filter(n => validSet.has(n)) : [];
-            attendanceScheduleMap = item.attendanceScheduleMap ? JSON.parse(JSON.stringify(item.attendanceScheduleMap)) : {};
+            arrivalRankOrder = mode === 'roster'
+                ? []
+                : (Array.isArray(item.arrivalRankOrder) ? item.arrivalRankOrder.filter(n => validSet.has(n)) : []);
+            attendanceScheduleMap = mode === 'roster'
+                ? Object.fromEntries(selectedOrder.map(n => [n, { startRound: 1, endRound: 99 }]))
+                : (item.attendanceScheduleMap ? JSON.parse(JSON.stringify(item.attendanceScheduleMap)) : {});
 
             if (item.courtCount && document.getElementById('court-count')) document.getElementById('court-count').value = item.courtCount;
-            if (item.roundCountVal && document.getElementById('round-count')) document.getElementById('round-count').value = item.roundCountVal;
+            if ((item.roundCountVal || item.roundCount) && document.getElementById('round-count')) {
+                document.getElementById('round-count').value = String(item.roundCountVal || item.roundCount);
+            }
             if (item.matchMode) {
                 const radio = document.querySelector(`input[name="matchMode"][value="${item.matchMode}"]`);
                 if (radio) radio.checked = true;
             }
 
+            if (mode === 'roster') {
+                currentSchedule = [];
+                lockedRoundsSet.clear();
+                roundStatusMap = {};
+                cbTeamMap = {};
+                cbSchedule = [];
+                roundViewMode = 'smart';
+                expandedDoneRoundsSet.clear();
+                swapSelection = null;
+                document.getElementById('result-section')?.classList.add('hidden');
+                document.getElementById('bottom-share-bar')?.classList.add('hidden');
+                renderAll();
+                return;
+            }
+
             currentSchedule = Array.isArray(item.currentSchedule) ? JSON.parse(JSON.stringify(item.currentSchedule)) : [];
             lockedRoundsSet = new Set(Array.isArray(item.lockedRounds) ? item.lockedRounds : []);
             roundStatusMap = item.roundStatusMap ? JSON.parse(JSON.stringify(item.roundStatusMap)) : {};
+            cbTeamMap = item.cbTeamMap ? JSON.parse(JSON.stringify(item.cbTeamMap)) : {};
+            cbSchedule = Array.isArray(item.cbSchedule) ? JSON.parse(JSON.stringify(item.cbSchedule)) : [];
             roundViewMode = 'smart';
             expandedDoneRoundsSet.clear();
             swapSelection = null;
@@ -1390,48 +1558,235 @@
                 renderBoardFullscreenGrid();
                 document.getElementById('result-section')?.classList.remove('hidden');
                 document.getElementById('bottom-share-bar')?.classList.remove('hidden');
+            } else {
+                document.getElementById('result-section')?.classList.add('hidden');
+                document.getElementById('bottom-share-bar')?.classList.add('hidden');
             }
-            saveSessionSnapshot();
-            closeDateArchiveModal();
-            showToast(`📂 [${item.dateLabel}] 대진표를 불러왔습니다!`);
+            renderTournamentTab();
+            renderCheongBaekSection();
         }
 
-        function deleteDateArchiveById(id) {
-            const list = getDateArchives().filter(x => x.id !== id);
-            setDateArchives(list);
-            renderDateArchiveList();
-            showToast('🗑️ 해당 날짜 대진표 기록을 삭제했습니다.');
-        }
-
-        function renderDateArchiveList() {
-            const box = document.getElementById('date-archive-list');
-            if (!box) return;
-            const list = getDateArchives();
-            if (list.length === 0) {
-                box.innerHTML = '<div class="text-center py-8 text-xs sm:text-sm text-slate-500 font-medium">아직 날짜별로 저장된 대진표가 없습니다.<br>위에서 날짜를 선택하고 <strong>[저장하기]</strong>를 눌러 기록을 남겨보세요!</div>';
+        function saveUnlimitedDateRecord() {
+            const hasRegular = currentSchedule && currentSchedule.length > 0;
+            const hasCb = cbSchedule && cbSchedule.length > 0;
+            if (!hasRegular && !hasCb && selectedOrder.length === 0) {
+                showToast('저장할 참석 명단이나 대진표·스코어가 없습니다.');
                 return;
             }
+            const dateInput = document.getElementById('archive-date-input');
+            const memoInput = document.getElementById('archive-memo-input');
+            const dateStr = (dateInput && dateInput.value) ? dateInput.value : getTodayIsoDateStr();
+            const memoStr = memoInput ? memoInput.value.trim() : '';
 
-            box.innerHTML = list.map(item => `
-                <div class="bg-white border-2 border-slate-200 hover:border-court/40 rounded-xl p-3 flex items-center justify-between gap-2 shadow-2xs transition">
-                    <button type="button" onclick="loadBracketFromDateArchive('${item.id}')" class="text-left flex-1 min-w-0">
-                        <div class="flex items-center gap-1.5 flex-wrap">
-                            <span class="text-sm sm:text-base font-black text-court-dark">📅 ${item.dateLabel}</span>
-                            ${item.memo ? `<span class="bg-amber-100 text-amber-900 text-[11px] font-extrabold px-2 py-0.5 rounded-full">${item.memo}</span>` : ''}
+            const records = getUnlimitedRecords();
+            const entry = buildCurrentFullSnapshot(dateStr, memoStr);
+            records.unshift(entry);
+            setUnlimitedRecords(records);
+            if (memoInput) memoInput.value = '';
+            renderUnlimitedArchiveList();
+            showToast(`💾 [${entry.dateLabel}] 경기·스코어 통합 기록이 저장되었습니다!`);
+        }
+
+        function loadUnlimitedRecordById(recId, mode = 'full') {
+            const item = getUnlimitedRecords().find(r => r.id === recId);
+            if (!item) return;
+            applySnapshotDataToApp(item, mode);
+            saveSessionSnapshot();
+            closeSlotArchiveModal();
+            if (mode === 'roster') {
+                showToast(`👥 [${item.dateLabel}] 참석자 명단(${selectedOrder.length}명)만 불러왔습니다! 새로 대진표를 짜보세요.`);
+            } else {
+                showToast(`📂 [${item.dateLabel}] 대진표·스코어 전체 기록을 불러왔습니다!`);
+            }
+        }
+
+        function deleteUnlimitedRecordById(recId) {
+            const records = getUnlimitedRecords().filter(r => r.id !== recId);
+            setUnlimitedRecords(records);
+            renderUnlimitedArchiveList();
+            showToast('🗑️ 선택한 경기 기록이 삭제되었습니다.');
+        }
+
+        function renderUnlimitedArchiveList() {
+            const box = document.getElementById('date-archive-list');
+            if (!box) return;
+            const records = getUnlimitedRecords();
+            if (records.length === 0) {
+                box.innerHTML = '<div class="text-center py-8 text-xs sm:text-sm text-slate-500 font-medium">아직 저장된 경기 기록이 없습니다.<br>위에서 날짜를 확인하고 <strong>[저장하기]</strong>를 누르면 날짜별 기록이 보관되며,<br>나중에 <strong>[👥 명단만]</strong> 또는 <strong>[📂 전체]</strong>로 불러올 수 있습니다!</div>';
+                return;
+            }
+            box.innerHTML = `
+                <div class="text-[11px] font-bold text-slate-500 px-1 flex items-center justify-between">
+                    <span>💡 <strong>[👥 명단만]</strong> 참석자만 가져오기 · <strong>[📂 전체]</strong> 대진·스코어 포함</span>
+                </div>
+            ` + records.map((item, idx) => `
+                <div class="bg-white border-2 border-slate-200 hover:border-court/40 rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 shadow-2xs transition">
+                    <div class="flex items-start gap-2.5 text-left flex-1 min-w-0">
+                        <span class="px-2 py-1 rounded-lg bg-court text-white font-black text-xs shrink-0 mt-0.5">#${records.length - idx}</span>
+                        <div class="min-w-0 flex-1">
+                            <div class="flex items-center gap-1.5 flex-wrap">
+                                <span class="text-sm font-black text-slate-900">${item.dateLabel}</span>
+                                ${item.hasCb ? `<span class="bg-sky-100 text-sky-900 text-[10px] font-black px-1.5 py-0.5 rounded">청백전 포함</span>` : ''}
+                                ${item.memo ? `<span class="bg-amber-100 text-amber-900 text-[11px] font-extrabold px-2 py-0.5 rounded-full">${item.memo}</span>` : ''}
+                            </div>
+                            <div class="text-xs text-slate-500 font-bold mt-0.5">
+                                참석 ${item.attendeeCount}명 · ${item.roundCount}R · ${item.savedTime || ''}
+                            </div>
                         </div>
-                        <div class="text-xs text-slate-500 font-bold mt-1">
-                            참석 ${item.attendeeCount}명 · 총 ${item.roundCount}라운드 · 저장 ${item.savedTime || ''}
-                        </div>
-                        <div class="text-[11px] text-slate-400 truncate mt-0.5">
-                            ${(item.selectedOrder || []).join(', ')}
-                        </div>
-                    </button>
-                    <div class="flex flex-col gap-1 shrink-0">
-                        <button type="button" onclick="loadBracketFromDateArchive('${item.id}')" class="text-xs font-black bg-pink-50 hover:bg-pink-100 text-court border border-pink-200 px-3 py-1.5 rounded-lg transition btn-press">불러오기</button>
-                        <button type="button" onclick="deleteDateArchiveById('${item.id}')" class="text-xs font-bold bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 px-3 py-1 rounded-lg transition btn-press">삭제</button>
+                    </div>
+                    <div class="flex items-center justify-end gap-1 shrink-0">
+                        <button type="button" onclick="loadUnlimitedRecordById('${item.id}', 'roster')" class="text-xs font-black bg-sky-50 hover:bg-sky-100 text-sky-900 border border-sky-200 px-2.5 py-1.5 rounded-lg transition btn-press">👥 명단만</button>
+                        <button type="button" onclick="loadUnlimitedRecordById('${item.id}', 'full')" class="text-xs font-black bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200 px-2.5 py-1.5 rounded-lg transition btn-press">📂 전체</button>
+                        <button type="button" onclick="deleteUnlimitedRecordById('${item.id}')" class="text-xs font-bold bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 px-2 py-1.5 rounded-lg transition btn-press">삭제</button>
                     </div>
                 </div>
             `).join('');
+        }
+
+        function computeAnnualAwardStats() {
+            const records = getUnlimitedRecords();
+            const map = new Map();
+            const ensure = (name) => {
+                if (!map.has(name)) {
+                    map.set(name, { name, days: 0, games: 0, wins: 0, losses: 0, gf: 0, ga: 0 });
+                }
+                return map.get(name);
+            };
+
+            records.forEach(rec => {
+                const dayAttendees = new Set(Array.isArray(rec.selectedOrder) ? rec.selectedOrder : []);
+                const tallyMatch = (ct) => {
+                    if (!ct) return;
+                    [...ct.team1, ...ct.team2].forEach(n => {
+                        dayAttendees.add(n);
+                        ensure(n).games++;
+                    });
+                    const hasScore = ct.score1 !== '' && ct.score2 !== '' && ct.score1 !== undefined && ct.score2 !== null;
+                    if (hasScore) {
+                        const s1 = parseInt(ct.score1, 10);
+                        const s2 = parseInt(ct.score2, 10);
+                        if (!isNaN(s1) && !isNaN(s2)) {
+                            ct.team1.forEach(n => {
+                                const st = ensure(n);
+                                st.gf += s1; st.ga += s2;
+                                if (s1 > s2) st.wins++; else if (s1 < s2) st.losses++;
+                            });
+                            ct.team2.forEach(n => {
+                                const st = ensure(n);
+                                st.gf += s2; st.ga += s1;
+                                if (s2 > s1) st.wins++; else if (s2 < s1) st.losses++;
+                            });
+                        }
+                    }
+                };
+
+                (rec.currentSchedule || []).forEach(rd => (rd.courts || []).forEach(tallyMatch));
+                (rec.cbSchedule || []).forEach(rd => (rd.courts || []).forEach(tallyMatch));
+                dayAttendees.forEach(n => { ensure(n).days++; });
+            });
+
+            const list = Array.from(map.values()).map(st => {
+                const decided = st.wins + st.losses;
+                const winRate = decided > 0 ? Math.round((st.wins / decided) * 100) : 0;
+                return { ...st, winRate, diff: st.gf - st.ga };
+            });
+
+            list.sort((a, b) => {
+                if (b.wins !== a.wins) return b.wins - a.wins;
+                if (b.days !== a.days) return b.days - a.days;
+                if (b.diff !== a.diff) return b.diff - a.diff;
+                return b.games - a.games;
+            });
+
+            return { totalDays: records.length, list };
+        }
+
+        function renderAnnualAwardsReport() {
+            const { totalDays, list } = computeAnnualAwardStats();
+            const descEl = document.getElementById('awards-summary-desc');
+            const highBox = document.getElementById('awards-highlights-box');
+            const listBox = document.getElementById('awards-leaderboard-list');
+            if (!highBox || !listBox) return;
+
+            if (descEl) {
+                descEl.textContent = totalDays > 0
+                    ? `총 ${totalDays}회 저장된 모임 기록 기준 자동 누적 통계`
+                    : '저장된 기록이 없습니다. 먼저 날짜별 기록을 저장해 주세요.';
+            }
+
+            if (list.length === 0) {
+                highBox.innerHTML = '';
+                listBox.innerHTML = '<div class="text-center py-8 text-xs sm:text-sm text-slate-500 bg-white rounded-xl border border-slate-200">누적된 경기 기록이 없습니다.</div>';
+                return;
+            }
+
+            const topAttend = [...list].sort((a, b) => b.days - a.days || b.games - a.games)[0];
+            const topWins = [...list].sort((a, b) => b.wins - a.wins || b.diff - a.diff)[0];
+            const topGames = [...list].sort((a, b) => b.games - a.games || b.days - a.days)[0];
+
+            highBox.innerHTML = `
+                <div class="bg-white border-2 border-amber-200 rounded-xl p-2.5 text-center">
+                    <div class="text-[11px] font-black text-amber-800">📅 최다 출석</div>
+                    <div class="text-sm sm:text-base font-black text-slate-900 mt-0.5">${topAttend.name}</div>
+                    <div class="text-[11px] font-bold text-slate-500">${topAttend.days}회 출석</div>
+                </div>
+                <div class="bg-white border-2 border-rose-200 rounded-xl p-2.5 text-center">
+                    <div class="text-[11px] font-black text-court">🏆 최다승</div>
+                    <div class="text-sm sm:text-base font-black text-slate-900 mt-0.5">${topWins.name}</div>
+                    <div class="text-[11px] font-bold text-slate-500">${topWins.wins}승 (${topWins.winRate}%)</div>
+                </div>
+                <div class="bg-white border-2 border-sky-200 rounded-xl p-2.5 text-center">
+                    <div class="text-[11px] font-black text-sky-800">🎾 최다 게임</div>
+                    <div class="text-sm sm:text-base font-black text-slate-900 mt-0.5">${topGames.name}</div>
+                    <div class="text-[11px] font-bold text-slate-500">총 ${topGames.games}게임</div>
+                </div>
+            `;
+
+            listBox.innerHTML = list.map((st, idx) => `
+                <div class="bg-white border border-slate-200 rounded-xl px-3 py-2.5 flex items-center justify-between gap-2 text-xs sm:text-sm">
+                    <div class="flex items-center gap-2 min-w-0">
+                        <span class="font-black text-slate-900 w-7 shrink-0">${idx + 1}위</span>
+                        <span class="font-extrabold text-slate-900 truncate">${st.name}</span>
+                        ${renderGroupBadge(st.name)}
+                    </div>
+                    <div class="flex items-center gap-2 font-bold text-xs shrink-0">
+                        <span class="bg-amber-50 text-amber-900 border border-amber-200 px-2 py-0.5 rounded-md">${st.days}회 출석</span>
+                        <span class="text-court font-black">${st.wins}승 ${st.losses}패</span>
+                        <span class="text-slate-500">(${st.games}G)</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function copyAnnualAwardsForKakao() {
+            const { totalDays, list } = computeAnnualAwardStats();
+            if (list.length === 0) {
+                showToast('복사할 누적 통계 기록이 없습니다.');
+                return;
+            }
+            const lines = [`📊 [${CLUB_NAME} 테니스 누적 출석·전적 통계] (총 ${totalDays}회 모임 기준)`, ''];
+            list.forEach((st, idx) => {
+                const diffStr = st.diff > 0 ? `+${st.diff}` : `${st.diff}`;
+                lines.push(`${idx + 1}위 ${st.name} : ${st.days}회 출석 · ${st.wins}승 ${st.losses}패 (득실 ${diffStr} / ${st.games}G)`);
+            });
+            copyToClipboard(lines.join('\n').trim(), '📋 누적 출석·전적 통계가 복사되었습니다!');
+        }
+
+        function restoreLastUsedSession(mode = 'full') {
+            const ok = restoreSessionSnapshot(mode === 'roster');
+            renderAll();
+            if (ok) {
+                if (mode === 'roster') {
+                    arrivalRankOrder = [];
+                    renderAttendanceGrid();
+                    saveSessionSnapshot();
+                    showToast(`👥 직전 참석자 명단(${selectedOrder.length}명)만 불러왔습니다!`);
+                } else {
+                    showToast('⏪ 직전에 사용하던 참석 명단·대진표·스코어 전체를 복원했습니다!');
+                }
+            } else {
+                showToast('복원할 직전 경기 기록이 없습니다.');
+            }
         }
 
         // ==========================================
@@ -1455,6 +1810,7 @@
         function saveSessionSnapshot() {
             try {
                 const payload = {
+                    todayGuests: JSON.parse(JSON.stringify(todayGuests)),
                     selectedOrder: [...selectedOrder],
                     arrivalRankOrder: [...arrivalRankOrder],
                     attendanceScheduleMap: JSON.parse(JSON.stringify(attendanceScheduleMap)),
@@ -1480,7 +1836,8 @@
                 const data = JSON.parse(raw);
                 if (!data) return false;
 
-                const validNames = new Set(members.map(m => m.name));
+                todayGuests = Array.isArray(data.todayGuests) ? JSON.parse(JSON.stringify(data.todayGuests)) : [];
+                const validNames = new Set(getCombinedPool().map(m => m.name));
                 const checkedAttendees = Array.isArray(data.selectedOrder) ? data.selectedOrder.filter(n => validNames.has(n)) : [];
                 selectedOrder = checkedAttendees;
                 const validSet = new Set(checkedAttendees);
@@ -1539,7 +1896,7 @@
         }
 
         function getMemberGroup(name) {
-            const found = members.find(m => m.name === name);
+            const found = getCombinedPool().find(m => m.name === name);
             return found ? found.group : 'A';
         }
 
@@ -1595,7 +1952,7 @@
         }
 
         function generateSchedule(keepLockedRounds = false) {
-            const memberMap = new Map(members.map(m => [m.name, m]));
+            const memberMap = new Map(getCombinedPool().map(m => [m.name, m]));
             const rankOrderMap = new Map();
             arrivalRankOrder.forEach((n, idx) => rankOrderMap.set(n, idx));
 
@@ -1702,7 +2059,10 @@
                         const aRestedPrev = (lastRestRound[a.name] === r - 1) ? 0 : 1;
                         const bRestedPrev = (lastRestRound[b.name] === r - 1) ? 0 : 1;
                         if (aRestedPrev !== bRestedPrev) return aRestedPrev - bRestedPrev;
-                        if (playCount[a.name] !== playCount[b.name]) return playCount[a.name] - playCount[b.name];
+                        // 게스트는 회원보다 약 0.5게임 정도만 소폭 우선 배정 (과도한 독점 방지)
+                        const aEffCount = playCount[a.name] - (a.isGuest ? 0.5 : 0);
+                        const bEffCount = playCount[b.name] - (b.isGuest ? 0.5 : 0);
+                        if (aEffCount !== bEffCount) return aEffCount - bEffCount;
                         if (mode === 'arrival') return a.arrivalOrder - b.arrivalOrder;
                         return 0;
                     });
@@ -2212,7 +2572,7 @@
             }
             const totalRounds = currentSchedule.length;
             const list = document.getElementById('schedule-adjust-list');
-            const attendees = members.filter(m => selectedOrder.includes(m.name));
+            const attendees = getCombinedPool().filter(m => selectedOrder.includes(m.name));
 
             list.innerHTML = attendees.map(m => {
                 const info = attendanceScheduleMap[m.name] || { startRound: 1, endRound: 99 };
@@ -2379,7 +2739,7 @@
             for (let r = 1; r < currentSchedule.length; r++) {
                 roundSelect.innerHTML += `<option value="${r}">${r}라운드까지 참여 (${r + 1}R부터 귀가)</option>`;
             }
-            const attendees = members.filter(m => selectedOrder.includes(m.name));
+            const attendees = getCombinedPool().filter(m => selectedOrder.includes(m.name));
             const box = document.getElementById('mid-leave-attendee-list');
             box.innerHTML = attendees.map(m =>
                 `<button type="button" onclick="selectMidLeaveCandidate('${m.name}', this)" class="mid-leave-chip px-2.5 py-1 rounded-lg border border-slate-300 bg-white text-xs font-extrabold text-slate-800 transition">${m.name} (${m.group})</button>`
@@ -2769,7 +3129,7 @@
         }
 
         function autoSplitCheongBaekTeams() {
-            const attendees = members.filter(m => selectedOrder.includes(m.name));
+            const attendees = getCombinedPool().filter(m => selectedOrder.includes(m.name));
             if (attendees.length < 4) {
                 showToast('먼저 1단계에서 최소 4명 이상의 참석자를 선택해 주세요.');
                 return;
@@ -2796,7 +3156,7 @@
             const whiteBox = document.getElementById('cb-white-list');
             if (!blueBox || !whiteBox) return;
 
-            const attendees = members.filter(m => selectedOrder.includes(m.name));
+            const attendees = getCombinedPool().filter(m => selectedOrder.includes(m.name));
             const validSet = new Set(attendees.map(m => m.name));
             Object.keys(cbTeamMap).forEach(k => { if (!validSet.has(k)) delete cbTeamMap[k]; });
             attendees.forEach((m, idx) => {
@@ -2820,7 +3180,7 @@
         }
 
         function generateCheongBaekSchedule() {
-            const attendees = members.filter(m => selectedOrder.includes(m.name));
+            const attendees = getCombinedPool().filter(m => selectedOrder.includes(m.name));
             const blues = attendees.filter(m => cbTeamMap[m.name] === 'BLUE');
             const whites = attendees.filter(m => cbTeamMap[m.name] === 'WHITE');
             if (blues.length < 2 || whites.length < 2) {
@@ -2976,28 +3336,66 @@
 
         function drawEmblemOnCanvas(ctx, cx, cy, radius) {
             ctx.save();
-            ctx.fillStyle = '#FFFFFF';
+            // 버건디(#7A1C4B) 배경 라운드 카드 + 흰색 원형 인장 & 흰색 글씨 반전 버전
+            ctx.fillStyle = '#7A1C4B';
             drawRoundedRect(ctx, cx - radius, cy - radius, radius * 2, radius * 2, 16);
             ctx.fill();
-
-            const r = radius - 5;
-            ctx.beginPath();
-            ctx.arc(cx, cy, r, 0, Math.PI * 2);
-            ctx.fillStyle = '#7F1D1D';
-            ctx.fill();
-            ctx.lineWidth = 3;
-            ctx.strokeStyle = '#D4AF37';
+            ctx.lineWidth = 1.5;
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.35)';
             ctx.stroke();
 
+            const r = radius - 3;
+            ctx.beginPath();
+            ctx.arc(cx, cy, r, 0, Math.PI * 2);
+            ctx.lineWidth = 1.8;
+            ctx.strokeStyle = '#FFFFFF';
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.arc(cx, cy, r - 3, 0, Math.PI * 2);
+            ctx.lineWidth = 1;
+            ctx.strokeStyle = '#FFFFFF';
+            ctx.stroke();
+
+            // 중앙 원형 테니스 공 심볼
+            const innerR = r * 0.52;
+            ctx.beginPath();
+            ctx.arc(cx, cy, innerR, 0, Math.PI * 2);
+            ctx.fillStyle = '#7A1C4B';
+            ctx.fill();
+            ctx.lineWidth = 1.4;
+            ctx.strokeStyle = '#FFFFFF';
+            ctx.stroke();
+
+            // 테니스 공 심볼 라인
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.85)';
+            ctx.lineWidth = 1.2;
+            ctx.beginPath();
+            ctx.arc(cx - innerR * 0.65, cy + innerR * 0.2, innerR * 0.75, -0.9, 0.9);
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.arc(cx + innerR * 0.65, cy - innerR * 0.2, innerR * 0.75, Math.PI - 0.9, Math.PI + 0.9);
+            ctx.stroke();
+
+            // 중앙 한자 神 (흰색)
             ctx.fillStyle = '#FFFFFF';
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
-            ctx.font = '900 22px "Noto Sans KR", serif';
-            ctx.fillText('神', cx, cy - 3);
+            ctx.font = '900 22px serif';
+            ctx.fillText('神', cx, cy + 1);
 
-            ctx.fillStyle = '#FEE500';
-            ctx.font = '900 10px "Noto Sans KR", sans-serif';
-            ctx.fillText('개국공신', cx, cy + 20);
+            // 상단 개|국|공|신 & 하단 SINCE 2025 (흰색)
+            ctx.fillStyle = '#FFFFFF';
+            ctx.font = '900 9.5px "Noto Sans KR", sans-serif';
+            ctx.fillText('개|국|공|신', cx, cy - r + 9.5);
+            ctx.font = '900 8px "Inter", sans-serif';
+            ctx.fillText('SINCE 2025', cx, cy + r - 8.5);
+
+            // 좌우 꽃 문양 포인트 (흰색)
+            ctx.beginPath();
+            ctx.arc(cx - r + 7, cy, 3.2, 0, Math.PI * 2);
+            ctx.arc(cx + r - 7, cy, 3.2, 0, Math.PI * 2);
+            ctx.fill();
             ctx.restore();
         }
 
