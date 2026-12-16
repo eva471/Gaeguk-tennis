@@ -206,17 +206,17 @@
                     <span>🎾 대진표 자동 생성하기</span>
                 </button>
             </section>
-                    <div class="relative flex flex-col sm:flex-row items-stretch sm:items-center justify-between ${isBoardAllCompact ? 'gap-1' : 'gap-1.5 sm:gap-2'}">
-                        <div class="flex-1 bg-white/95 border border-slate-200 rounded-xl ${isBoardAllCompact ? 'py-1 px-1' : 'py-1.5 sm:py-2 px-2 sm:border-2'} flex items-center justify-center gap-0.5 whitespace-nowrap shadow-2xs">
-                            ${renderBigPlayer(1, 0, ct.team1[0])}
-                            <span class="text-slate-400 font-black">·</span>
-                            ${renderBigPlayer(1, 1, ct.team1[1])}
-                        </div>
-                        <div class="self-center">${midBtn}</div>
-                        <div class="flex-1 bg-white/95 border border-slate-200 rounded-xl ${isBoardAllCompact ? 'py-1 px-1' : 'py-1.5 sm:py-2 px-2 sm:border-2'} flex items-center justify-center gap-0.5 whitespace-nowrap shadow-2xs">
-                            ${renderBigPlayer(2, 0, ct.team2[0])}
-                            <span class="text-slate-400 font-black">·</span>
-                            ${renderBigPlayer(2, 1, ct.team2[1])}
+
+            <!-- 3단계: 생성된 대진표 결과 -->
+            <section id="result-section" class="hidden space-y-4">
+                <div class="bg-white rounded-2xl shadow-xs border border-slate-200 p-4 sm:p-5">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <div>
+                            <h2 class="text-lg font-extrabold text-slate-900 flex items-center gap-1.5">
+                                <span class="bg-amber-500 text-white text-xs font-bold px-2 py-0.5 rounded-md">완성</span>
+                                오늘의 경기 대진표
+                            </h2>
+                            <p class="text-xs text-slate-500 mt-0.5">* 같은 라운드 내 코트 선수 또는 휴식자 두 명을 터치하면 자리 교체</p>
                         </div>
                     </div>
 
@@ -371,36 +371,36 @@
 
     <!-- 아이패드·태블릿 전광판 전체화면 모달 -->
     <div id="ipad-board-modal" class="hidden fixed inset-0 bg-slate-100 z-50 flex flex-col overflow-hidden">
-        <div class="bg-court text-white px-4 sm:px-6 py-3 sm:py-3.5 flex flex-wrap items-center justify-between gap-2 shadow-md shrink-0">
-            <div class="flex items-center gap-3 min-w-0">
-                <span class="text-2xl sm:text-3xl">🎾</span>
-                <div>
-                    <h2 id="board-modal-title" class="text-lg sm:text-2xl font-black tracking-tight leading-tight">개국공신 실시간 경기 전광판</h2>
-                    <p id="board-modal-subtitle" class="text-xs sm:text-sm text-rose-100/90 font-bold">모두가 한눈에 보는 대화면 모드 · 이름 터치 시 자리 교체</p>
+        <div class="bg-court text-white px-3 sm:px-6 py-2.5 sm:py-3.5 flex items-center justify-between gap-2 shadow-md shrink-0">
+            <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+                <span class="text-xl sm:text-3xl shrink-0">🎾</span>
+                <div class="min-w-0">
+                    <h2 id="board-modal-title" class="text-sm sm:text-2xl font-black tracking-tight leading-tight truncate">개국공신 실시간 경기 전광판</h2>
+                    <p id="board-modal-subtitle" class="hidden sm:block text-xs sm:text-sm text-rose-100/90 font-bold truncate">모두가 한눈에 보는 대화면 모드 · 이름 터치 시 자리 교체</p>
                 </div>
             </div>
-            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-                <div class="inline-flex bg-white/15 p-1 rounded-xl border border-white/20">
-                    <button type="button" id="board-zoom-normal" onclick="setBoardZoomLevel('normal')" class="px-2.5 py-1 rounded-lg text-xs sm:text-sm font-bold text-white/80 hover:text-white transition">보통</button>
-                    <button type="button" id="board-zoom-large" onclick="setBoardZoomLevel('large')" class="px-2.5 py-1 rounded-lg text-xs sm:text-sm font-black bg-white text-court transition">크게</button>
-                    <button type="button" id="board-zoom-xlarge" onclick="setBoardZoomLevel('xlarge')" class="px-2.5 py-1 rounded-lg text-xs sm:text-sm font-bold text-white/80 hover:text-white transition">특대</button>
+            <div class="flex items-center gap-1 sm:gap-2 shrink-0">
+                <div class="inline-flex bg-white/15 p-0.5 sm:p-1 rounded-xl border border-white/20">
+                    <button type="button" id="board-zoom-normal" onclick="setBoardZoomLevel('normal')" class="px-2 sm:px-2.5 py-1 rounded-lg text-[11px] sm:text-sm font-bold text-white/80 hover:text-white transition">보통</button>
+                    <button type="button" id="board-zoom-large" onclick="setBoardZoomLevel('large')" class="px-2 sm:px-2.5 py-1 rounded-lg text-[11px] sm:text-sm font-black bg-white text-court transition">크게</button>
+                    <button type="button" id="board-zoom-xlarge" onclick="setBoardZoomLevel('xlarge')" class="px-2 sm:px-2.5 py-1 rounded-lg text-[11px] sm:text-sm font-bold text-white/80 hover:text-white transition">특대</button>
                 </div>
-                <button type="button" onclick="toggleBrowserFullscreen()" class="bg-white/15 hover:bg-white/25 text-white border border-white/25 text-xs sm:text-sm font-black px-3 py-2 rounded-xl transition btn-press">
+                <button type="button" onclick="toggleBrowserFullscreen()" class="hidden sm:inline-flex bg-white/15 hover:bg-white/25 text-white border border-white/25 text-xs sm:text-sm font-black px-3 py-2 rounded-xl transition btn-press">
                     ⛶ 꽉찬화면
                 </button>
-                <button type="button" onclick="closeBoardFullscreenMode()" class="bg-slate-900 hover:bg-black text-white text-xs sm:text-sm font-black px-3.5 py-2 rounded-xl shadow-xs transition btn-press">
+                <button type="button" onclick="closeBoardFullscreenMode()" class="bg-slate-900 hover:bg-black text-white text-xs sm:text-sm font-black px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl shadow-xs transition btn-press">
                     ✕ 닫기
                 </button>
             </div>
         </div>
         <!-- 전광판 스마트 자동 전진 전환 바 & 완료 요약 -->
-        <div class="bg-white border-b border-slate-200 px-4 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2 shrink-0">
+        <div class="bg-white border-b border-slate-200 px-3 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-1.5 shrink-0">
             <div id="board-page-buttons" class="flex flex-wrap items-center gap-1.5"></div>
-            <span class="text-xs font-bold text-slate-500">✅ 경기종료 터치 시 요약 접기 & 다음 R 자동 표시</span>
+            <span class="hidden sm:inline text-xs font-bold text-slate-500">✅ 경기종료 터치 시 요약 접기 & 다음 R 자동 표시</span>
         </div>
-        <div id="board-completed-summary-list" class="hidden bg-slate-100 border-b border-slate-300 px-4 sm:px-6 py-2 space-y-1.5 shrink-0 max-h-28 overflow-y-auto"></div>
-        <div id="ipad-board-grid" class="flex-1 overflow-y-auto p-3 sm:p-5 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-5 content-start"></div>
-        <div id="board-resting-footer" class="hidden bg-slate-800 border-t border-slate-700 px-4 sm:px-6 py-2.5 text-sm sm:text-lg font-black text-white flex flex-wrap items-center justify-center gap-2 shrink-0"></div>
+        <div id="board-completed-summary-list" class="hidden bg-slate-100 border-b border-slate-300 px-3 sm:px-6 py-2 space-y-1.5 shrink-0 max-h-28 overflow-y-auto"></div>
+        <div id="ipad-board-grid" class="flex-1 overflow-y-auto p-3 sm:p-5 grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 content-start"></div>
+        <div id="board-resting-footer" class="hidden bg-slate-800 border-t border-slate-700 px-3 sm:px-6 py-2 text-xs sm:text-lg font-black text-white flex flex-wrap items-center justify-center gap-2 shrink-0"></div>
     </div>
 
     <!-- 이미지 미리보기 모달 -->
@@ -3245,18 +3245,18 @@
             }
             const isBoardAllCompact = roundViewMode === 'all';
             const nameSizeCls = isBoardAllCompact
-                ? 'text-sm sm:text-base'
+                ? 'text-xs sm:text-base'
                 : (boardZoomLevel === 'xlarge'
-                    ? 'text-2xl sm:text-3xl'
-                    : (boardZoomLevel === 'large' ? 'text-xl sm:text-2xl' : 'text-base sm:text-lg'));
+                    ? 'text-lg sm:text-3xl'
+                    : (boardZoomLevel === 'large' ? 'text-base sm:text-2xl' : 'text-sm sm:text-lg'));
             const headerSizeCls = isBoardAllCompact
-                ? 'text-base sm:text-lg'
-                : (boardZoomLevel === 'xlarge' ? 'text-xl sm:text-2xl' : 'text-lg sm:text-xl');
+                ? 'text-sm sm:text-lg'
+                : (boardZoomLevel === 'xlarge' ? 'text-base sm:text-2xl' : 'text-base sm:text-xl');
             const gridColsCls = isBoardAllCompact
-                ? 'grid-cols-2 lg:grid-cols-4'
+                ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4'
                 : 'grid-cols-1 md:grid-cols-2';
 
-            grid.className = `flex-1 overflow-y-auto ${isBoardAllCompact ? 'p-2.5 sm:p-4 gap-2.5 sm:gap-3' : 'p-3 sm:p-5 gap-4 sm:gap-5'} grid ${gridColsCls} content-start`;
+            grid.className = `flex-1 overflow-y-auto ${isBoardAllCompact ? 'p-2.5 sm:p-4 gap-2.5 sm:gap-3' : 'p-2.5 sm:p-5 gap-3 sm:gap-5'} grid ${gridColsCls} content-start`;
             grid.innerHTML = '';
 
             const activeWaitingIndices = currentSchedule
@@ -3281,39 +3281,39 @@
                             ? 'border-2 border-slate-300 bg-slate-100 opacity-75'
                             : (isNextUp
                                 ? 'border-3 border-sky-500 bg-white shadow-md'
-                                : 'border-2 border-pink-300 bg-white shadow-md'))
+                                : 'border-2 border-slate-300 bg-white shadow-md'))
                 }`;
 
                 const courtsHtml = rd.courts.map((ct, cIdx) => {
                     const hasScore = ct.score1 !== '' && ct.score2 !== '' && ct.score1 !== undefined && ct.score2 !== null;
                     const cTheme = getCourtColorTheme(ct.courtNum);
                     const midBtn = hasScore
-                        ? `<button type="button" onclick="openQuickScoreModal(${rIdx}, ${cIdx}, 'regular')" class="px-3 py-1.5 rounded-xl bg-slate-800 text-white text-sm sm:text-base font-black shrink-0 btn-press">${ct.score1} : ${ct.score2}</button>`
-                        : `<button type="button" onclick="openQuickScoreModal(${rIdx}, ${cIdx}, 'regular')" class="px-2.5 py-1 rounded-xl ${cTheme.vsBg} text-xs sm:text-sm font-black shrink-0 btn-press">VS</button>`;
+                        ? `<button type="button" onclick="openQuickScoreModal(${rIdx}, ${cIdx}, 'regular')" class="px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-xl bg-slate-800 text-white text-xs sm:text-base font-black shrink-0 self-center btn-press">${ct.score1} : ${ct.score2}</button>`
+                        : `<button type="button" onclick="openQuickScoreModal(${rIdx}, ${cIdx}, 'regular')" class="px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-xl ${cTheme.vsBg} text-[11px] sm:text-sm font-black shrink-0 self-center btn-press">VS</button>`;
 
                     const renderBigPlayer = (teamNum, pIdx, pName) => {
                         const isSel = swapSelection && swapSelection.rIdx === rIdx && swapSelection.cIdx === cIdx &&
                             swapSelection.teamNum === teamNum && swapSelection.pIdx === pIdx && !swapSelection.isResting;
-                        return `<button type="button" onclick="handlePlayerSwap(${rIdx}, ${cIdx}, ${teamNum}, ${pIdx}, false)" class="px-2 py-1 rounded-xl font-black ${nameSizeCls} transition whitespace-nowrap ${
+                        return `<button type="button" onclick="handlePlayerSwap(${rIdx}, ${cIdx}, ${teamNum}, ${pIdx}, false)" class="px-1.5 sm:px-2 py-0.5 sm:py-1 rounded-xl font-black ${nameSizeCls} transition whitespace-nowrap ${
                             isSel ? 'bg-amber-300 text-slate-950 ring-2 ring-amber-500' : 'text-slate-900 hover:bg-slate-100'
                         }">${pName}</button>`;
                     };
 
                     return `
-                        <div class="relative overflow-hidden ${cTheme.box} ${isBoardAllCompact ? 'rounded-xl p-2 space-y-1' : 'rounded-2xl p-3 sm:p-3.5 space-y-2'} border">
-                            <span class="pointer-events-none select-none absolute right-3 -bottom-4 ${isBoardAllCompact ? 'text-4xl' : 'text-6xl'} font-black ${cTheme.watermark}">${ct.courtNum}</span>
+                        <div class="relative overflow-hidden ${cTheme.box} ${isBoardAllCompact ? 'rounded-xl p-2 space-y-1' : 'rounded-2xl p-2.5 sm:p-3.5 space-y-1.5 sm:space-y-2'} border">
+                            <span class="pointer-events-none select-none absolute right-3 -bottom-4 ${isBoardAllCompact ? 'text-4xl' : 'text-5xl sm:text-6xl'} font-black ${cTheme.watermark}">${ct.courtNum}</span>
                             <div class="relative flex items-center justify-between">
-                                <span class="${cTheme.badge} ${isBoardAllCompact ? 'text-[11px] px-2 py-0.5' : 'text-xs sm:text-sm px-2.5 py-1'} font-black rounded-lg shadow-2xs">🎾 ${ct.courtNum}코트</span>
-                                ${isBoardAllCompact ? '' : '<span class="text-[11px] font-bold text-slate-500">터치하여 자리 교체</span>'}
+                                <span class="${cTheme.badge} ${isBoardAllCompact ? 'text-[11px] px-2 py-0.5' : 'text-xs sm:text-sm px-2.5 py-0.5 sm:py-1'} font-black rounded-lg shadow-2xs">🎾 ${ct.courtNum}코트</span>
+                                ${isBoardAllCompact ? '' : '<span class="hidden sm:inline text-[11px] font-bold text-slate-500">터치하여 자리 교체</span>'}
                             </div>
-                            <div class="relative flex items-center justify-between ${isBoardAllCompact ? 'gap-1' : 'gap-2'}">
-                                <div class="flex-1 bg-white/95 border border-slate-200 rounded-xl ${isBoardAllCompact ? 'py-1 px-1' : 'py-2 px-2 border-2'} flex items-center justify-center gap-0.5 flex-wrap shadow-2xs">
+                            <div class="relative flex flex-col sm:flex-row items-stretch sm:items-center justify-between ${isBoardAllCompact ? 'gap-1' : 'gap-1.5 sm:gap-2'}">
+                                <div class="flex-1 bg-white/95 border border-slate-200 rounded-xl ${isBoardAllCompact ? 'py-1 px-1' : 'py-1.5 sm:py-2 px-2 sm:border-2'} flex items-center justify-center gap-0.5 whitespace-nowrap shadow-2xs">
                                     ${renderBigPlayer(1, 0, ct.team1[0])}
                                     <span class="text-slate-400 font-black">·</span>
                                     ${renderBigPlayer(1, 1, ct.team1[1])}
                                 </div>
                                 ${midBtn}
-                                <div class="flex-1 bg-white/95 border border-slate-200 rounded-xl ${isBoardAllCompact ? 'py-1 px-1' : 'py-2 px-2 border-2'} flex items-center justify-center gap-0.5 flex-wrap shadow-2xs">
+                                <div class="flex-1 bg-white/95 border border-slate-200 rounded-xl ${isBoardAllCompact ? 'py-1 px-1' : 'py-1.5 sm:py-2 px-2 sm:border-2'} flex items-center justify-center gap-0.5 whitespace-nowrap shadow-2xs">
                                     ${renderBigPlayer(2, 0, ct.team2[0])}
                                     <span class="text-slate-400 font-black">·</span>
                                     ${renderBigPlayer(2, 1, ct.team2[1])}
