@@ -260,8 +260,8 @@
                     <!-- 완료된 라운드 1줄 요약 바 목록 -->
                     <div id="completed-rounds-summary-list" class="hidden space-y-1.5 mb-3.5"></div>
 
-                    <!-- 라운드별 대진표 카드 (스마트 자동 전진 2R 배치) -->
-                    <div id="rounds-container" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+                    <!-- 라운드별 대진표 카드 (스마트 자동 전진 3R 배치) -->
+                    <div id="rounds-container" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
                 </div>
             </section>
         </div>
@@ -320,7 +320,6 @@
                         <button type="button" onclick="selectMembersByGroup('B')" class="text-xs font-extrabold bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 px-2.5 py-1.5 rounded-lg transition btn-press">🟡 B조만</button>
                         <button type="button" onclick="toggleAllAttendance(false)" class="text-xs font-extrabold bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 px-2.5 py-1.5 rounded-lg transition btn-press">전체해제</button>
                         <button type="button" onclick="switchTab('match')" class="text-xs font-black bg-court hover:bg-court-dark text-white px-3 py-1.5 rounded-lg shadow-2xs transition btn-press">대진표로 →</button>
-                    </div>
                         <button type="button" onclick="loadSampleMembers()" class="text-xs font-bold bg-pink-50 hover:bg-pink-100 text-court border border-court/30 px-2.5 py-1.5 rounded-lg transition btn-press">
                             🔄 기본 명단 16명 복원
                         </button>
@@ -1656,7 +1655,7 @@
 
             box.innerHTML = `
                 <button type="button" onclick="setRoundViewMode('smart')" class="${roundViewMode === 'smart' ? activeCls : inactiveCls}">
-                    ⚡ 진행·다음 2R 집중보기 ${doneCount > 0 ? `(종료 ${doneCount}R 요약)` : ''}
+                    ⚡ 진행·다음 3R 집중보기 ${doneCount > 0 ? `(종료 ${doneCount}R 요약)` : ''}
                 </button>
                 <button type="button" onclick="setRoundViewMode('all')" class="${roundViewMode === 'all' ? activeCls : inactiveCls}">
                     📋 전체 모두 펼치기 (${total}R)
@@ -1698,10 +1697,10 @@
             const completed = allEntries.filter(e => (roundStatusMap[e.rIdx] || 'waiting') === 'done');
             const activeQueue = allEntries.filter(e => (roundStatusMap[e.rIdx] || 'waiting') !== 'done');
             const expandedCards = completed.filter(e => expandedDoneRoundsSet.has(e.rIdx));
-            const nextTwoCards = activeQueue.slice(0, 2);
+            const nextThreeCards = activeQueue.slice(0, 3);
             return {
                 completedSummaries: completed,
-                visibleCards: [...expandedCards, ...nextTwoCards]
+                visibleCards: [...expandedCards, ...nextThreeCards]
             };
         }
 
@@ -1763,7 +1762,7 @@
             const isAllCompact = roundViewMode === 'all';
             container.className = isAllCompact
                 ? 'grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-2.5'
-                : 'grid grid-cols-1 md:grid-cols-2 gap-4';
+                : 'grid grid-cols-1 md:grid-cols-3 gap-3.5';
 
             if (visibleCards.length === 0 && completedSummaries.length > 0) {
                 container.innerHTML = `
