@@ -1762,7 +1762,7 @@
             const isAllCompact = roundViewMode === 'all';
             container.className = isAllCompact
                 ? 'grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-2.5'
-                : 'grid grid-cols-1 md:grid-cols-3 gap-3.5';
+                : 'grid grid-cols-1 md:grid-cols-2 gap-3.5';
 
             if (visibleCards.length === 0 && completedSummaries.length > 0) {
                 container.innerHTML = `
@@ -1840,14 +1840,14 @@
                                             ${hasScore ? '점수 수정' : '+ 점수입력'}
                                         </button>
                                     </div>
-                                    <div class="relative flex items-center justify-between gap-1.5">
-                                        <div class="flex-1 bg-white/95 border border-slate-200 rounded-xl py-2 px-1.5 flex items-center justify-center gap-0.5 flex-wrap shadow-2xs">
+                                    <div class="relative flex items-center justify-between gap-1">
+                                        <div class="flex-1 min-w-0 bg-white/95 border border-slate-200 rounded-xl py-2 px-1 flex items-center justify-center gap-0.5 whitespace-nowrap shadow-2xs">
                                             ${renderSwappablePlayer(rIdx, cIdx, 1, 0, ct.team1[0])}
                                             <span class="text-slate-400 font-bold text-xs">·</span>
                                             ${renderSwappablePlayer(rIdx, cIdx, 1, 1, ct.team1[1])}
                                         </div>
                                         ${centerScoreBtn}
-                                        <div class="flex-1 bg-white/95 border border-slate-200 rounded-xl py-2 px-1.5 flex items-center justify-center gap-0.5 flex-wrap shadow-2xs">
+                                        <div class="flex-1 min-w-0 bg-white/95 border border-slate-200 rounded-xl py-2 px-1 flex items-center justify-center gap-0.5 whitespace-nowrap shadow-2xs">
                                             ${renderSwappablePlayer(rIdx, cIdx, 2, 0, ct.team2[0])}
                                             <span class="text-slate-400 font-bold text-xs">·</span>
                                             ${renderSwappablePlayer(rIdx, cIdx, 2, 1, ct.team2[1])}
@@ -1931,9 +1931,9 @@
                 : (isSelected ? 'bg-amber-300 text-slate-950 ring-2 ring-amber-500' : 'text-slate-900 hover:bg-slate-100');
 
             if (compact) {
-                return `<button type="button" onclick="handlePlayerSwap(${rIdx}, ${cIdx}, ${teamNum}, ${pIdx}, ${isResting})" class="inline-flex items-center px-0.5 py-0.5 rounded text-[11px] font-extrabold transition ${baseStyle}">${name}</button>`;
+                return `<button type="button" onclick="handlePlayerSwap(${rIdx}, ${cIdx}, ${teamNum}, ${pIdx}, ${isResting})" class="inline-flex items-center px-0.5 py-0.5 rounded text-[11px] font-extrabold whitespace-nowrap transition ${baseStyle}">${name}</button>`;
             }
-            return `<button type="button" onclick="handlePlayerSwap(${rIdx}, ${cIdx}, ${teamNum}, ${pIdx}, ${isResting})" class="inline-flex items-center px-1.5 py-1 rounded-lg text-sm sm:text-base font-extrabold transition ${baseStyle}">${name}${renderGroupBadge(name)}</button>`;
+            return `<button type="button" onclick="handlePlayerSwap(${rIdx}, ${cIdx}, ${teamNum}, ${pIdx}, ${isResting})" class="inline-flex items-center px-1 py-1 rounded-lg text-xs sm:text-sm font-extrabold whitespace-nowrap transition ${baseStyle}">${name}${renderGroupBadge(name)}</button>`;
         }
 
         function handlePlayerSwap(rIdx, cIdx, teamNum, pIdx, isResting = false) {
