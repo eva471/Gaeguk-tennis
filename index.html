@@ -270,14 +270,16 @@
                         </select>
                     </div>
                     <div>
-                        <label class="block text-sm font-bold text-slate-700 mb-1.5">총 라운드 수</label>
+                        <label class="block text-sm font-bold text-slate-700 mb-1.5">총 라운드 수 (시간당 2R)</label>
                         <select id="round-count" onchange="onRoundCountChange()" class="w-full text-base font-bold border-2 border-slate-200 rounded-xl px-3 py-2.5 bg-white focus:outline-none focus:border-court">
                             <option value="1">1라운드</option>
-                            <option value="2">2라운드</option>
-                            <option value="3" selected>3라운드</option>
-                            <option value="4">4라운드</option>
+                            <option value="2">2라운드 (1시간)</option>
+                            <option value="3">3라운드</option>
+                            <option value="4" selected>4라운드 (2시간)</option>
                             <option value="5">5라운드</option>
-                            <option value="6">6라운드</option>
+                            <option value="6">6라운드 (3시간)</option>
+                            <option value="7">7라운드</option>
+                            <option value="8">8라운드 (4시간)</option>
                         </select>
                     </div>
                 </div>
@@ -643,12 +645,15 @@
                                 </select>
                             </div>
                             <div>
-                                <label class="block text-xs font-bold text-slate-600 mb-1">라운드 수</label>
+                                <label class="block text-xs font-bold text-slate-600 mb-1">라운드 수 (시간당 2R)</label>
                                 <select id="cb-round-count" class="w-full text-sm font-bold border-2 border-slate-200 rounded-xl px-2.5 py-2 bg-white">
-                                    <option value="2">2라운드</option>
-                                    <option value="3" selected>3라운드</option>
-                                    <option value="4">4라운드</option>
+                                    <option value="2">2라운드 (1시간)</option>
+                                    <option value="3">3라운드</option>
+                                    <option value="4" selected>4라운드 (2시간)</option>
                                     <option value="5">5라운드</option>
+                                    <option value="6">6라운드 (3시간)</option>
+                                    <option value="7">7라운드</option>
+                                    <option value="8">8라운드 (4시간)</option>
                                 </select>
                             </div>
                         </div>
@@ -748,9 +753,9 @@
             <button type="button" onclick="openScheduleImageModal()" class="w-full bg-court hover:bg-court-dark text-white font-black text-sm sm:text-base py-3.5 px-3 rounded-2xl shadow-sm transition btn-press flex items-center justify-center gap-1.5">
                 <span>🖼️ 대진표 이미지로 보기</span>
             </button>
-            <button type="button" onclick="copyForKakao()" class="w-full bg-[#FEE500] hover:bg-[#FDD835] text-[#191919] font-black text-sm sm:text-base py-3.5 px-3 rounded-2xl shadow-sm transition btn-press flex items-center justify-center gap-1.5">
+            <button type="button" onclick="shareScheduleImageDirect()" class="w-full bg-[#FEE500] hover:bg-[#FDD835] text-[#191919] font-black text-sm sm:text-base py-3.5 px-3 rounded-2xl shadow-sm transition btn-press flex items-center justify-center gap-1.5">
                 <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.48 3 2 6.58 2 11c0 2.83 1.89 5.31 4.71 6.72-.15.54-.56 2.01-.64 2.32-.1.38.14.37.3.27.12-.08 1.94-1.31 2.72-1.84.62.09 1.26.14 1.91.14 5.52 0 10-3.58 10-8s-4.48-8-10-8z"/></svg>
-                <span>카톡 텍스트 복사</span>
+                <span>카톡으로 바로 공유</span>
             </button>
         </div>
     </div>
@@ -1374,7 +1379,7 @@
 
         function getPlayerTimeTag(name) {
             if (injuredAttendees.has(name)) return '휴식·응원';
-            const totalRounds = parseInt(document.getElementById('round-count')?.value || '3', 10);
+            const totalRounds = parseInt(document.getElementById('round-count')?.value || '4', 10);
             const info = attendanceScheduleMap[name] || { startRound: 1, endRound: 99 };
             const s = info.startRound || 1;
             const e = info.endRound || 99;
@@ -1561,7 +1566,7 @@
         function renderLateEarlyPanel() {
             const list = document.getElementById('late-early-list');
             const badge = document.getElementById('late-early-badge');
-            const totalRounds = parseInt(document.getElementById('round-count')?.value || '3', 10);
+            const totalRounds = parseInt(document.getElementById('round-count')?.value || '4', 10);
 
             const allPool = getAllRosterPool();
             const attendees = allPool.filter(m => checkedAttendees.includes(m.name));
@@ -1952,13 +1957,48 @@
 
                 let shuffled;
                 if (mode === 'arrival' && r === 0) {
-                    shuffled = [...availablePlayers].sort((a, b) => a.arrivalOrder - b.arrivalOrder);
+                    shuffled = [...availablePlayers].sort((a, b) => {
+                        const aEarly = (attendanceScheduleMap[a.name]?.endRound || 99) < rounds ? 0 : 1;
+                        const bEarly = (attendanceScheduleMap[b.name]?.endRound || 99) < rounds ? 0 : 1;
+                        if (aEarly !== bEarly) return aEarly - bEarly;
+                        return a.arrivalOrder - b.arrivalOrder;
+                    });
                 } else {
                     shuffled = shuffle(availablePlayers);
                     shuffled.sort((a, b) => {
+                        const infoA = attendanceScheduleMap[a.name] || { startRound: 1, endRound: 99 };
+                        const infoB = attendanceScheduleMap[b.name] || { startRound: 1, endRound: 99 };
+                        const startA = infoA.startRound || 1;
+                        const startB = infoB.startRound || 1;
+                        const endA = Math.min(rounds, infoA.endRound || 99);
+                        const endB = Math.min(rounds, infoB.endRound || 99);
+
+                        const isEarlyA = endA < rounds;
+                        const isEarlyB = endB < rounds;
+                        const isLateA = startA > 1;
+                        const isLateB = startB > 1;
+                        const justJoinedA = (startA === roundNum && roundNum > 1);
+                        const justJoinedB = (startB === roundNum && roundNum > 1);
+
+                        // 1순위: 방금 합류한 늦참자는 합류 라운드 즉시 투입
+                        if (justJoinedA !== justJoinedB) return justJoinedA ? -1 : 1;
+
+                        // 2순위: 조퇴자(귀가 전) 및 늦참자(합류 후)는 머무는 시간 동안 최대한 안 쉬고 많이 배정
+                        const aAvailSpan = Math.max(1, endA - startA + 1);
+                        const bAvailSpan = Math.max(1, endB - startB + 1);
+                        const aRestedCount = (roundNum - startA) - playCount[a.name];
+                        const bRestedCount = (roundNum - startB) - playCount[b.name];
+
+                        const aTimeLimited = (isEarlyA || isLateA) && aRestedCount === 0 && playCount[a.name] < aAvailSpan;
+                        const bTimeLimited = (isEarlyB || isLateB) && bRestedCount === 0 && playCount[b.name] < bAvailSpan;
+                        if (aTimeLimited !== bTimeLimited) return aTimeLimited ? -1 : 1;
+
+                        // 3순위: 직전 라운드 휴식자 우선 (연속 휴식 방지)
                         const aRestedPrev = (lastRestRound[a.name] === r - 1) ? 0 : 1;
                         const bRestedPrev = (lastRestRound[b.name] === r - 1) ? 0 : 1;
                         if (aRestedPrev !== bRestedPrev) return aRestedPrev - bRestedPrev;
+
+                        // 4순위: 게스트 우선 배정 & 누적 게임 수 적은 순
                         const aGuestBoost = a.isGuest ? 0 : 1;
                         const bGuestBoost = b.isGuest ? 0 : 1;
                         if (aGuestBoost !== bGuestBoost && playCount[a.name] <= playCount[b.name]) {
@@ -3664,6 +3704,15 @@
             showToast('이미지가 저장되었습니다! 카톡방에서 사진 첨부로 보내주세요.');
         }
 
+        async function shareScheduleImageDirect() {
+            if (!currentSchedule || currentSchedule.length === 0) {
+                showToast('먼저 대진표를 생성해주세요.');
+                return;
+            }
+            renderScheduleToCanvas();
+            await shareScheduleImage();
+        }
+
         // 전역 핸들러 명시적 바인딩
         window.switchTab = switchTab;
         window.selectClub = selectClub;
@@ -3734,6 +3783,7 @@
         window.closeScheduleImageModal = closeScheduleImageModal;
         window.downloadScheduleImage = downloadScheduleImage;
         window.shareScheduleImage = shareScheduleImage;
+        window.shareScheduleImageDirect = shareScheduleImageDirect;
 
         // 즉시 및 로드 시 초기화 보장
         if (document.readyState === 'loading') {
