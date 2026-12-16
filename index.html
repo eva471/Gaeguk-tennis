@@ -206,17 +206,17 @@
                     <span>🎾 대진표 자동 생성하기</span>
                 </button>
             </section>
-
-            <!-- 3단계: 생성된 대진표 결과 -->
-            <section id="result-section" class="hidden space-y-4">
-                <div class="bg-white rounded-2xl shadow-xs border border-slate-200 p-4 sm:p-5">
-                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-                        <div>
-                            <h2 class="text-lg font-extrabold text-slate-900 flex items-center gap-1.5">
-                                <span class="bg-court text-white text-xs font-bold px-2 py-0.5 rounded-md">완성</span>
-                                오늘의 경기 대진표
-                            </h2>
-                            <p class="text-xs text-slate-500 mt-0.5">* 같은 라운드 내 코트 선수 또는 휴식자 두 명을 터치하면 자리 교체</p>
+                    <div class="relative flex flex-col sm:flex-row items-stretch sm:items-center justify-between ${isBoardAllCompact ? 'gap-1' : 'gap-1.5 sm:gap-2'}">
+                        <div class="flex-1 bg-white/95 border border-slate-200 rounded-xl ${isBoardAllCompact ? 'py-1 px-1' : 'py-1.5 sm:py-2 px-2 sm:border-2'} flex items-center justify-center gap-0.5 whitespace-nowrap shadow-2xs">
+                            ${renderBigPlayer(1, 0, ct.team1[0])}
+                            <span class="text-slate-400 font-black">·</span>
+                            ${renderBigPlayer(1, 1, ct.team1[1])}
+                        </div>
+                        <div class="self-center">${midBtn}</div>
+                        <div class="flex-1 bg-white/95 border border-slate-200 rounded-xl ${isBoardAllCompact ? 'py-1 px-1' : 'py-1.5 sm:py-2 px-2 sm:border-2'} flex items-center justify-center gap-0.5 whitespace-nowrap shadow-2xs">
+                            ${renderBigPlayer(2, 0, ct.team2[0])}
+                            <span class="text-slate-400 font-black">·</span>
+                            ${renderBigPlayer(2, 1, ct.team2[1])}
                         </div>
                     </div>
 
