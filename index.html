@@ -1567,6 +1567,7 @@
             const list = document.getElementById('late-early-list');
             const badge = document.getElementById('late-early-badge');
             const totalRounds = parseInt(document.getElementById('round-count')?.value || '4', 10);
+            const maxSelectableRounds = Math.max(8, totalRounds);
 
             const allPool = getAllRosterPool();
             const attendees = allPool.filter(m => checkedAttendees.includes(m.name));
@@ -1595,12 +1596,12 @@
                 const isCustom = isRestOnly || info.startRound > 1 || info.endRound < totalRounds;
 
                 let startOptions = '';
-                for (let r = 1; r <= totalRounds; r++) {
+                for (let r = 1; r <= maxSelectableRounds; r++) {
                     startOptions += `<option value="${r}" ${info.startRound === r ? 'selected' : ''}>${r === 1 ? '1R부터(정시)' : r + 'R합류(늦참)'}</option>`;
                 }
 
-                let endOptions = `<option value="99" ${!isRestOnly && info.endRound >= totalRounds ? 'selected' : ''}>끝까지(${totalRounds}R)</option>`;
-                for (let r = 1; r < totalRounds; r++) {
+                let endOptions = `<option value="99" ${!isRestOnly && info.endRound >= maxSelectableRounds ? 'selected' : ''}>끝까지(${totalRounds}R)</option>`;
+                for (let r = 1; r < maxSelectableRounds; r++) {
                     endOptions += `<option value="${r}" ${!isRestOnly && info.endRound === r ? 'selected' : ''}>${r}R까지(조퇴)</option>`;
                 }
                 endOptions += `<option value="0" ${isRestOnly ? 'selected' : ''}>☕ 경기 휴식(미출전)</option>`;
@@ -1630,12 +1631,17 @@
 
         function updatePlayerTime(name, type, val) {
             const num = parseInt(val, 10);
+            const roundSelect = document.getElementById('round-count');
+            const curTotal = parseInt(roundSelect?.value || '4', 10);
             if (!attendanceScheduleMap[name]) {
                 attendanceScheduleMap[name] = { startRound: 1, endRound: 99 };
             }
             if (type === 'start') {
                 injuredAttendees.delete(name);
                 attendanceScheduleMap[name].startRound = num;
+                if (roundSelect && num > curTotal && num <= 8) {
+                    roundSelect.value = String(num);
+                }
                 if (attendanceScheduleMap[name].endRound < num) {
                     attendanceScheduleMap[name].endRound = 99;
                 }
@@ -1647,6 +1653,9 @@
                 } else {
                     injuredAttendees.delete(name);
                     attendanceScheduleMap[name].endRound = num;
+                    if (roundSelect && num < 99 && num >= curTotal && num < 8) {
+                        roundSelect.value = String(num + 1);
+                    }
                     if (num < attendanceScheduleMap[name].startRound) {
                         attendanceScheduleMap[name].startRound = num;
                     }
