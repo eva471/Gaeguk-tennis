@@ -205,17 +205,17 @@
                 <div id="attendance-grid" class="flex flex-wrap gap-2 mb-3.5"></div>
 
                 <!-- 통합 게스트 빠른 추가 바 -->
-                <div class="bg-emerald-50/80 border border-emerald-200/90 rounded-xl p-3">
+                <div class="bg-emerald-50/80 border border-emerald-200/90 rounded-xl p-2.5 sm:p-3">
                     <div class="flex items-center justify-between mb-2">
                         <span class="text-xs sm:text-sm font-extrabold text-emerald-950">🎟️ 오늘 게스트 추가 <span class="text-[11px] font-medium text-emerald-800">(휴식 최소화 · 우선 배정)</span></span>
                     </div>
-                    <div class="flex gap-1.5">
-                        <input type="text" id="quick-guest-name" placeholder="게스트 성함 (예: 김손님)" class="min-w-0 flex-1 text-sm border border-emerald-300 rounded-lg px-2.5 py-2 bg-white focus:outline-none focus:border-emerald-600" onkeydown="if(event.key==='Enter') addTodayGuest()">
-                        <select id="quick-guest-group" class="text-xs sm:text-sm font-bold border border-emerald-300 rounded-lg px-2 py-2 bg-white focus:outline-none focus:border-emerald-600 shrink-0">
+                    <div class="flex items-center gap-1.5 w-full">
+                        <input type="text" id="quick-guest-name" placeholder="게스트 성함" class="w-0 min-w-0 flex-1 text-sm border border-emerald-300 rounded-lg px-2 py-2 bg-white focus:outline-none focus:border-emerald-600" onkeydown="if(event.key==='Enter') addTodayGuest()">
+                        <select id="quick-guest-group" class="text-xs font-bold border border-emerald-300 rounded-lg px-1.5 py-2 bg-white focus:outline-none focus:border-emerald-600 shrink-0">
                             <option value="A">A조급</option>
                             <option value="B">B조급</option>
                         </select>
-                        <button type="button" onclick="addTodayGuest()" class="bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-black px-3 py-2 rounded-lg whitespace-nowrap transition btn-press shrink-0">+ 게스트</button>
+                        <button type="button" onclick="addTodayGuest()" class="bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-black px-2.5 py-2 rounded-lg whitespace-nowrap transition btn-press shrink-0">+ 추가</button>
                     </div>
                 </div>
 
@@ -233,9 +233,9 @@
                     </button>
 
                     <div id="late-early-panel" class="hidden mt-2.5 bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-2.5">
-                        <div class="flex items-center justify-between">
-                            <span class="text-xs font-bold text-slate-600">참석자별 합류·귀가 라운드 선택</span>
-                            <button type="button" onclick="resetAllLateEarly()" class="text-xs font-bold text-slate-600 underline hover:text-slate-900">모두 정시(1R~끝)로 초기화</button>
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-xs font-bold text-slate-600">참석자별 합류·귀가 라운드 선택 <span class="text-[11px] font-medium text-slate-400">(1시간 ≈ 2R)</span></span>
+                            <button type="button" onclick="resetAllLateEarly()" class="text-xs font-bold text-slate-600 underline hover:text-slate-900 shrink-0">모두 정시로 초기화</button>
                         </div>
                         <div id="late-early-list" class="space-y-2 max-h-64 overflow-y-auto pr-0.5">
                             <!-- 선택된 참석자별 시작R / 종료R 드롭다운 -->
@@ -1922,40 +1922,72 @@
             attendees.forEach(m => {
                 const info = attendanceScheduleMap[m.name] || { startRound: 1, endRound: 99 };
                 const isRestOnly = injuredAttendees.has(m.name);
-                const isCustom = isRestOnly || info.startRound > 1 || info.endRound < totalRounds;
+                const isLate = !isRestOnly && info.startRound > 1;
+                const isEarly = !isRestOnly && info.endRound < maxSelectableRounds;
+                const isRegular = !isRestOnly && !isLate && !isEarly;
 
-                let startOptions = '';
-                for (let r = 1; r <= maxSelectableRounds; r++) {
-                    startOptions += `<option value="${r}" ${info.startRound === r ? 'selected' : ''}>${r === 1 ? '1R부터(정시)' : r + 'R합류(늦참)'}</option>`;
+                let subRoundChips = '';
+                if (isLate) {
+                    const chips = [];
+                    for (let r = 2; r <= maxSelectableRounds; r++) {
+                        const active = info.startRound === r;
+                        chips.push(`<button type="button" onclick="updatePlayerTime('${m.name}', 'start', ${r})" class="px-2 py-1 rounded-md text-[11px] font-black transition btn-press ${
+                            active ? 'bg-amber-500 text-white shadow-2xs' : 'bg-white border border-amber-200 text-amber-900 hover:bg-amber-100'
+                        }">${r}R합류</button>`);
+                    }
+                    subRoundChips = `<div class="w-full pt-2 mt-1.5 border-t border-amber-200/70 flex flex-wrap items-center gap-1"><span class="text-[11px] font-extrabold text-amber-800 mr-1">합류 R:</span>${chips.join('')}</div>`;
+                } else if (isEarly) {
+                    const chips = [];
+                    for (let r = 1; r < maxSelectableRounds; r++) {
+                        const active = info.endRound === r;
+                        chips.push(`<button type="button" onclick="updatePlayerTime('${m.name}', 'end', ${r})" class="px-2 py-1 rounded-md text-[11px] font-black transition btn-press ${
+                            active ? 'bg-sky-600 text-white shadow-2xs' : 'bg-white border border-sky-200 text-sky-900 hover:bg-sky-100'
+                        }">~${r}R</button>`);
+                    }
+                    subRoundChips = `<div class="w-full pt-2 mt-1.5 border-t border-sky-200/70 flex flex-wrap items-center gap-1"><span class="text-[11px] font-extrabold text-sky-800 mr-1">마지막 R:</span>${chips.join('')}</div>`;
                 }
 
-                let endOptions = `<option value="99" ${!isRestOnly && info.endRound >= maxSelectableRounds ? 'selected' : ''}>끝까지(8R)</option>`;
-                for (let r = 1; r < maxSelectableRounds; r++) {
-                    endOptions += `<option value="${r}" ${!isRestOnly && info.endRound === r ? 'selected' : ''}>${r}R까지(조퇴)</option>`;
-                }
-                endOptions += `<option value="0" ${isRestOnly ? 'selected' : ''}>☕ 경기 휴식(미출전)</option>`;
-
+                const btnBase = 'px-2 py-1 rounded-md text-[11px] font-extrabold transition btn-press';
                 const row = document.createElement('div');
-                row.className = `flex flex-wrap items-center justify-between gap-2 p-2 rounded-lg border ${
-                    isRestOnly ? 'bg-slate-100 border-slate-300' : (isCustom ? 'bg-amber-50 border-amber-300' : 'bg-white border-slate-200')
+                row.className = `flex flex-wrap items-center justify-between gap-1.5 p-2.5 rounded-xl border ${
+                    isRestOnly ? 'bg-slate-100 border-slate-300' : (isLate ? 'bg-amber-50/90 border-amber-300' : (isEarly ? 'bg-sky-50/80 border-sky-300' : 'bg-white border-slate-200'))
                 }`;
                 row.innerHTML = `
-                    <div class="flex items-center gap-1.5 min-w-[92px]">
+                    <div class="flex items-center gap-1.5">
                         <span class="text-sm font-extrabold text-slate-900">${m.name}</span>
-                        <span class="text-[11px] font-bold ${m.isGuest ? 'text-emerald-700' : (m.group === 'A' ? 'text-sky-600' : 'text-amber-600')}">${m.isGuest ? '게스트' : m.group}</span>
+                        <span class="text-[11px] font-bold ${m.isGuest ? 'text-emerald-700' : (m.group === 'A' ? 'text-sky-600' : 'text-amber-600')}">${m.isGuest ? '게' : m.group}</span>
                     </div>
-                    <div class="flex items-center gap-1.5 flex-1 justify-end">
-                        <select onchange="updatePlayerTime('${m.name}', 'start', this.value)" ${isRestOnly ? 'disabled' : ''} class="text-xs font-bold border border-slate-300 rounded-lg px-2 py-1.5 bg-white disabled:opacity-40">
-                            ${startOptions}
-                        </select>
-                        <span class="text-xs text-slate-400 font-bold">~</span>
-                        <select onchange="updatePlayerTime('${m.name}', 'end', this.value)" class="text-xs font-bold border border-slate-300 rounded-lg px-2 py-1.5 bg-white">
-                            ${endOptions}
-                        </select>
+                    <div class="inline-flex items-center gap-1 bg-slate-100 p-0.5 rounded-lg border border-slate-200/80">
+                        <button type="button" onclick="setPlayerScheduleMode('${m.name}', 'regular')" class="${btnBase} ${isRegular ? 'bg-court text-white shadow-2xs' : 'text-slate-600 hover:text-slate-900'}">정시</button>
+                        <button type="button" onclick="setPlayerScheduleMode('${m.name}', 'late')" class="${btnBase} ${isLate ? 'bg-amber-500 text-white shadow-2xs' : 'text-slate-600 hover:text-slate-900'}">늦참</button>
+                        <button type="button" onclick="setPlayerScheduleMode('${m.name}', 'early')" class="${btnBase} ${isEarly ? 'bg-sky-600 text-white shadow-2xs' : 'text-slate-600 hover:text-slate-900'}">조퇴</button>
+                        <button type="button" onclick="setPlayerScheduleMode('${m.name}', 'rest')" class="${btnBase} ${isRestOnly ? 'bg-slate-600 text-white shadow-2xs' : 'text-slate-600 hover:text-slate-900'}">휴식</button>
                     </div>
+                    ${subRoundChips}
                 `;
                 list.appendChild(row);
             });
+        }
+
+        function setPlayerScheduleMode(name, mode) {
+            if (!attendanceScheduleMap[name]) attendanceScheduleMap[name] = { startRound: 1, endRound: 99 };
+            if (mode === 'regular') {
+                injuredAttendees.delete(name);
+                attendanceScheduleMap[name] = { startRound: 1, endRound: 99 };
+            } else if (mode === 'late') {
+                injuredAttendees.delete(name);
+                const curStart = attendanceScheduleMap[name].startRound || 1;
+                attendanceScheduleMap[name] = { startRound: curStart > 1 ? curStart : 2, endRound: 99 };
+            } else if (mode === 'early') {
+                injuredAttendees.delete(name);
+                const curEnd = attendanceScheduleMap[name].endRound || 99;
+                attendanceScheduleMap[name] = { startRound: 1, endRound: curEnd < 99 ? curEnd : 4 };
+            } else if (mode === 'rest') {
+                injuredAttendees.add(name);
+                arrivalOrderList = arrivalOrderList.filter(n => n !== name);
+                showToast(`☕ [${name}]님 경기 휴식(미출전)으로 설정되었습니다.`);
+            }
+            renderAll();
         }
 
         function updatePlayerTime(name, type, val) {
@@ -1966,7 +1998,6 @@
                 attendanceScheduleMap[name] = { startRound: 1, endRound: 99 };
             }
             if (type === 'start') {
-                injuredAttendees.delete(name);
                 attendanceScheduleMap[name].startRound = num;
                 if (roundSelect && num > curTotal && num <= 8) {
                     roundSelect.value = String(num);
@@ -1975,19 +2006,12 @@
                     attendanceScheduleMap[name].endRound = 99;
                 }
             } else {
-                if (num === 0) {
-                    injuredAttendees.add(name);
-                    arrivalOrderList = arrivalOrderList.filter(n => n !== name);
-                    showToast(`☕ [${name}]님 경기 휴식(미출전)으로 설정되었습니다.`);
-                } else {
-                    injuredAttendees.delete(name);
-                    attendanceScheduleMap[name].endRound = num;
-                    if (roundSelect && num < 99 && num >= curTotal && num < 8) {
-                        roundSelect.value = String(num + 1);
-                    }
-                    if (num < attendanceScheduleMap[name].startRound) {
-                        attendanceScheduleMap[name].startRound = num;
-                    }
+                attendanceScheduleMap[name].endRound = num;
+                if (roundSelect && num < 99 && num >= curTotal && num < 8) {
+                    roundSelect.value = String(num + 1);
+                }
+                if (num < attendanceScheduleMap[name].startRound) {
+                    attendanceScheduleMap[name].startRound = num;
                 }
             }
             renderAll();
@@ -4338,6 +4362,7 @@
         window.toggleLateEarlyPanel = toggleLateEarlyPanel;
         window.onRoundCountChange = onRoundCountChange;
         window.resetAllLateEarly = resetAllLateEarly;
+        window.setPlayerScheduleMode = setPlayerScheduleMode;
         window.updatePlayerTime = updatePlayerTime;
         window.toggleMemberAttendanceFromList = toggleMemberAttendanceFromList;
         window.clearMemberSearch = clearMemberSearch;
