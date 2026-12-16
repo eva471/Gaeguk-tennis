@@ -749,14 +749,14 @@
     </main>
 
     <!-- 하단 고정 카톡 공유 버튼 바 -->
-    <div id="bottom-share-bar" class="hidden fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur-md border-t border-slate-200 p-2.5 sm:p-3 z-30 shadow-[0_-4px_12px_rgba(0,0,0,0.06)]">
-        <div class="max-w-xl mx-auto grid grid-cols-2 gap-2">
-            <button type="button" onclick="openScheduleImageModal()" class="w-full bg-court hover:bg-court-dark text-white font-black text-sm sm:text-base py-3.5 px-3 rounded-2xl shadow-sm transition btn-press flex items-center justify-center gap-1.5">
-                <span>🖼️ 대진표 이미지로 보기</span>
+    <div id="bottom-share-bar" class="hidden fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur-md border-t border-slate-200 p-2 sm:p-3 z-30 shadow-[0_-4px_12px_rgba(0,0,0,0.06)]">
+        <div class="max-w-xl mx-auto grid grid-cols-2 gap-1.5 sm:gap-2">
+            <button type="button" onclick="openScheduleImageModal()" class="w-full bg-court hover:bg-court-dark text-white font-black text-xs sm:text-base py-3 sm:py-3.5 px-2.5 sm:px-3 rounded-2xl shadow-sm transition btn-press flex items-center justify-center gap-1 whitespace-nowrap">
+                <span>🖼️ 이미지로 보기</span>
             </button>
-            <button type="button" onclick="shareScheduleImageDirect()" class="w-full bg-[#FEE500] hover:bg-[#FDD835] text-[#191919] font-black text-sm sm:text-base py-3.5 px-3 rounded-2xl shadow-sm transition btn-press flex items-center justify-center gap-1.5">
-                <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.48 3 2 6.58 2 11c0 2.83 1.89 5.31 4.71 6.72-.15.54-.56 2.01-.64 2.32-.1.38.14.37.3.27.12-.08 1.94-1.31 2.72-1.84.62.09 1.26.14 1.91.14 5.52 0 10-3.58 10-8s-4.48-8-10-8z"/></svg>
-                <span>카톡으로 바로 공유</span>
+            <button type="button" onclick="shareScheduleImageDirect()" class="w-full bg-[#FEE500] hover:bg-[#FDD835] text-[#191919] font-black text-xs sm:text-base py-3 sm:py-3.5 px-2.5 sm:px-3 rounded-2xl shadow-sm transition btn-press flex items-center justify-center gap-1 whitespace-nowrap">
+                <svg class="w-4 h-4 sm:w-5 sm:h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.48 3 2 6.58 2 11c0 2.83 1.89 5.31 4.71 6.72-.15.54-.56 2.01-.64 2.32-.1.38.14.37.3.27.12-.08 1.94-1.31 2.72-1.84.62.09 1.26.14 1.91.14 5.52 0 10-3.58 10-8s-4.48-8-10-8z"/></svg>
+                <span>카톡 바로 공유</span>
             </button>
         </div>
     </div>
@@ -2512,16 +2512,18 @@
                             : `<span class="text-xs font-black text-slate-400 px-0.5">VS</span>`;
 
                         courtsHtml += `
-                            <div class="bg-slate-50 rounded-xl p-3 border border-slate-200/80">
+                            <div class="bg-slate-50 rounded-xl p-2.5 sm:p-3 border border-slate-200/80">
                                 <div class="text-xs font-black text-court mb-1.5">🎾 ${ct.courtNum}코트</div>
-                                <div class="flex items-center justify-between gap-1.5">
-                                    <div class="flex-1 bg-white border border-slate-200 rounded-xl py-2 px-1.5 flex items-center justify-center gap-0.5 flex-wrap">
+                                <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-1.5">
+                                    <div class="flex-1 bg-white border border-slate-200 rounded-xl py-1.5 sm:py-2 px-2 flex items-center justify-center gap-1 whitespace-nowrap">
                                         ${renderSwappablePlayer(rIdx, cIdx, 1, 0, ct.team1[0])}
                                         <span class="text-slate-400 font-bold text-xs">·</span>
                                         ${renderSwappablePlayer(rIdx, cIdx, 1, 1, ct.team1[1])}
                                     </div>
-                                    ${centerHtml}
-                                    <div class="flex-1 bg-white border border-slate-200 rounded-xl py-2 px-1.5 flex items-center justify-center gap-0.5 flex-wrap">
+                                    <div class="flex items-center justify-center py-0.5 sm:py-0">
+                                        ${centerHtml}
+                                    </div>
+                                    <div class="flex-1 bg-white border border-slate-200 rounded-xl py-1.5 sm:py-2 px-2 flex items-center justify-center gap-1 whitespace-nowrap">
                                         ${renderSwappablePlayer(rIdx, cIdx, 2, 0, ct.team2[0])}
                                         <span class="text-slate-400 font-bold text-xs">·</span>
                                         ${renderSwappablePlayer(rIdx, cIdx, 2, 1, ct.team2[1])}
@@ -2697,7 +2699,7 @@
                     ? 'bg-amber-300 text-slate-950 ring-2 ring-amber-500'
                     : 'text-slate-900 hover:bg-slate-100');
 
-            return `<span class="inline-flex items-center rounded-lg ${baseStyle}"><button type="button" onclick="handlePlayerSwap(${rIdx}, ${cIdx}, ${teamNum}, ${pIdx}, ${isResting})" class="inline-flex items-center pl-1.5 pr-1 py-1 text-sm sm:text-base font-extrabold transition">${name}${renderGroupBadge(name)}</button><button type="button" onclick="openEditPlayerModal(${rIdx}, ${cIdx}, ${teamNum}, ${pIdx}, ${isResting})" title="이름 수정 또는 다른 선수로 교체" class="pr-1.5 pl-0.5 py-1 text-[11px] text-slate-400 hover:text-court">✏️</button></span>`;
+            return `<span class="inline-flex items-center rounded-lg whitespace-nowrap shrink-0 ${baseStyle}"><button type="button" onclick="handlePlayerSwap(${rIdx}, ${cIdx}, ${teamNum}, ${pIdx}, ${isResting})" class="inline-flex items-center pl-1.5 pr-0.5 py-1 text-sm sm:text-base font-extrabold transition whitespace-nowrap">${name}${renderGroupBadge(name)}</button><button type="button" onclick="openEditPlayerModal(${rIdx}, ${cIdx}, ${teamNum}, ${pIdx}, ${isResting})" title="이름 수정 또는 다른 선수로 교체" class="pr-1 pl-0.5 py-1 text-[10px] text-slate-400 hover:text-court">✏️</button></span>`;
         }
 
         function handlePlayerSwap(rIdx, cIdx, teamNum, pIdx, isResting = false) {
@@ -3745,12 +3747,12 @@
             ctx.closePath();
         }
 
-        function drawGaegukEmblemOnCanvas(ctx, cx, cy, radius) {
+        function drawGaegukEmblemOnCanvas(ctx, cx, cy, radius, alpha = 1) {
             ctx.save();
-            // 부드러운 입체 그림자
-            ctx.shadowColor = 'rgba(0, 0, 0, 0.28)';
-            ctx.shadowBlur = 14;
-            ctx.shadowOffsetY = 4;
+            ctx.globalAlpha = alpha;
+            ctx.shadowColor = alpha < 1 ? 'transparent' : 'rgba(0, 0, 0, 0.28)';
+            ctx.shadowBlur = alpha < 1 ? 0 : 14;
+            ctx.shadowOffsetY = alpha < 1 ? 0 : 4;
 
             ctx.beginPath();
             ctx.arc(cx, cy, radius, 0, Math.PI * 2);
@@ -3765,7 +3767,6 @@
             ctx.translate(cx, cy);
             ctx.scale(scaleRatio, scaleRatio);
 
-            // 바깥 이중 원형 테두리
             ctx.beginPath();
             ctx.arc(0, 0, 55, 0, Math.PI * 2);
             ctx.lineWidth = 2.6;
@@ -3778,7 +3779,6 @@
             ctx.strokeStyle = '#822456';
             ctx.stroke();
 
-            // 원형 곡선을 따라 그리는 헬퍼 함수
             const drawCurvedText = (chars, rText, startAngle, endAngle, isBottom, fontStr) => {
                 ctx.save();
                 ctx.fillStyle = '#822456';
@@ -3797,7 +3797,6 @@
                 ctx.restore();
             };
 
-            // 상단 곡선 '개|국|공|신'
             drawCurvedText(
                 ['개', '|', '국', '|', '공', '|', '신'],
                 39.5,
@@ -3807,7 +3806,6 @@
                 '900 13.5px "Noto Sans KR", sans-serif'
             );
 
-            // 하단 곡선 'SINCE 2025'
             drawCurvedText(
                 ['S', 'I', 'N', 'C', 'E', ' ', '2', '0', '2', '5'],
                 41.5,
@@ -3817,7 +3815,6 @@
                 '900 10.5px Inter, sans-serif'
             );
 
-            // 좌측 4잎 개나리 문양
             ctx.save();
             ctx.translate(-39.5, 0);
             ctx.fillStyle = '#822456';
@@ -3839,7 +3836,6 @@
             ctx.fill();
             ctx.restore();
 
-            // 우측 16잎 국화 문양
             ctx.save();
             ctx.translate(39.5, 0);
             ctx.fillStyle = '#822456';
@@ -3868,13 +3864,11 @@
             ctx.stroke();
             ctx.restore();
 
-            // 중앙 테니스공
             ctx.beginPath();
             ctx.arc(0, 0, 28, 0, Math.PI * 2);
             ctx.fillStyle = '#822456';
             ctx.fill();
 
-            // 테니스공 심(seam) 곡선
             ctx.save();
             ctx.beginPath();
             ctx.arc(0, 0, 27.5, 0, Math.PI * 2);
@@ -3891,7 +3885,6 @@
             ctx.stroke();
             ctx.restore();
 
-            // 중앙 '神' 한자
             ctx.fillStyle = '#FFFFFF';
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
@@ -3939,81 +3932,51 @@
             canvas.height = totalH * scale;
             ctx.scale(scale, scale);
 
-            // 부드러운 로즈/아이보리 그라데이션 배경
             const bgGrad = ctx.createLinearGradient(0, 0, 0, totalH);
             bgGrad.addColorStop(0, '#FDF7FA');
             bgGrad.addColorStop(1, '#F7EBF1');
             ctx.fillStyle = bgGrad;
             ctx.fillRect(0, 0, logicalW, totalH);
 
-            // 외곽 프레임 테두리
-            ctx.strokeStyle = '#E2C6D4';
-            ctx.lineWidth = 3;
-            ctx.strokeRect(1.5, 1.5, logicalW - 3, totalH - 3);
+            drawGaegukEmblemOnCanvas(ctx, logicalW / 2, headerH + (totalH - headerH) / 2, 215, 0.04);
 
-            // 배경 중앙 대형 클럽 엠블럼 은은한 워터마크
-            ctx.save();
-            ctx.globalAlpha = 0.055;
-            drawGaegukEmblemOnCanvas(ctx, logicalW / 2, headerH + (totalH - headerH) / 2, 215);
-            ctx.restore();
-
-            // 상단 럭셔리 버건디 그라데이션 헤더
-            const hdrGrad = ctx.createLinearGradient(0, 0, logicalW, headerH);
-            hdrGrad.addColorStop(0, '#5A1439');
-            hdrGrad.addColorStop(0.55, '#822456');
-            hdrGrad.addColorStop(1, '#9E2D69');
-            ctx.fillStyle = hdrGrad;
+            const headerGrad = ctx.createLinearGradient(0, 0, logicalW, headerH);
+            headerGrad.addColorStop(0, '#5C153B');
+            headerGrad.addColorStop(0.55, '#822456');
+            headerGrad.addColorStop(1, '#9E2D69');
+            ctx.fillStyle = headerGrad;
             ctx.fillRect(0, 0, logicalW, headerH);
 
-            // 헤더 우측 은은한 테니스 코트 장식 선
-            ctx.save();
-            ctx.strokeStyle = 'rgba(251, 207, 232, 0.16)';
-            ctx.lineWidth = 2;
-            ctx.strokeRect(logicalW - 145, 22, 118, headerH - 44);
+            ctx.fillStyle = '#E6C27A';
+            ctx.fillRect(0, headerH - 5, logicalW, 5);
+
             ctx.beginPath();
-            ctx.moveTo(logicalW - 86, 22);
-            ctx.lineTo(logicalW - 86, headerH - 22);
+            ctx.arc(82, headerH / 2, 54, 0, Math.PI * 2);
+            ctx.strokeStyle = 'rgba(230, 194, 122, 0.7)';
+            ctx.lineWidth = 2.5;
             ctx.stroke();
-            ctx.restore();
+            drawGaegukEmblemOnCanvas(ctx, 82, headerH / 2, 48, 1);
 
-            // 하단 이중 골드/핑크 포인트 라인
-            ctx.fillStyle = '#F9A8D4';
-            ctx.fillRect(0, headerH - 6, logicalW, 4);
-            ctx.fillStyle = 'rgba(255, 255, 255, 0.35)';
-            ctx.fillRect(0, headerH - 2, logicalW, 2);
-
-            // 좌측 대형 공식 엠블럼 + 외곽 링
-            ctx.save();
-            ctx.beginPath();
-            ctx.arc(98, headerH / 2 - 2, 65, 0, Math.PI * 2);
-            ctx.strokeStyle = 'rgba(249, 168, 212, 0.5)';
-            ctx.lineWidth = 2;
-            ctx.stroke();
-            ctx.restore();
-            drawGaegukEmblemOnCanvas(ctx, 98, headerH / 2 - 2, 59);
-
-            // 우측 타이틀 및 날짜 영역
-            const textCenterX = 472;
-            ctx.fillStyle = '#FBCFE8';
+            ctx.fillStyle = '#F5DFB0';
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
-            ctx.font = '800 15px "Inter", "Noto Sans KR", sans-serif';
-            ctx.fillText('OFFICIAL MATCH SCHEDULE · SINCE 2025', textCenterX, 34);
+            ctx.font = '800 14px Inter, "Noto Sans KR", sans-serif';
+            ctx.fillText('OFFICIAL MATCH SCHEDULE · SINCE 2025', logicalW / 2 + 24, 34);
 
             ctx.fillStyle = '#FFFFFF';
-            ctx.font = '900 39px "Noto Sans KR", sans-serif';
-            ctx.fillText(`${clubName} 테니스 대진표`, textCenterX, 74);
+            ctx.font = '900 38px "Noto Sans KR", sans-serif';
+            ctx.fillText(`${clubName} 테니스 대진표`, logicalW / 2 + 24, 78);
 
-            ctx.fillStyle = 'rgba(255, 255, 255, 0.17)';
-            drawRoundedRect(ctx, textCenterX - 185, 112, 370, 42, 21);
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.16)';
+            drawRoundedRect(ctx, logicalW / 2 - 146, 118, 340, 38, 19);
             ctx.fill();
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.35)';
             ctx.lineWidth = 1.2;
-            ctx.strokeStyle = 'rgba(249, 168, 212, 0.55)';
             ctx.stroke();
 
             ctx.fillStyle = '#FCE7F3';
-            ctx.font = '700 21px "Noto Sans KR", sans-serif';
-            ctx.fillText(`📅 ${dateLabel}`, textCenterX, 133);
+            ctx.font = '700 20px "Noto Sans KR", sans-serif';
+            ctx.fillText(`📅 ${dateLabel}`, logicalW / 2 + 24, 137);
 
             let curY = headerH + topPad;
             const cardX = 28;
@@ -4024,30 +3987,25 @@
                 const restBlockH = rd.resting.length > 0 ? (courtGap + restRowH) : 0;
                 const cardH = roundHeaderH + 18 + courtsBlockH + restBlockH + 20;
 
-                // 카드 입체 그림자
                 ctx.save();
-                ctx.shadowColor = 'rgba(130, 36, 86, 0.08)';
-                ctx.shadowBlur = 14;
-                ctx.shadowOffsetY = 5;
+                ctx.shadowColor = 'rgba(130, 36, 86, 0.12)';
+                ctx.shadowBlur = 16;
+                ctx.shadowOffsetY = 6;
                 ctx.fillStyle = '#FFFFFF';
                 drawRoundedRect(ctx, cardX, curY, cardW, cardH, 20);
                 ctx.fill();
                 ctx.restore();
 
                 ctx.lineWidth = 1.8;
-                ctx.strokeStyle = '#DFC4D2';
+                ctx.strokeStyle = '#E5C6D6';
                 drawRoundedRect(ctx, cardX, curY, cardW, cardH, 20);
                 ctx.stroke();
 
                 ctx.save();
                 drawRoundedRect(ctx, cardX, curY, cardW, cardH, 20);
                 ctx.clip();
-                const rHdrGrad = ctx.createLinearGradient(cardX, curY, cardX + cardW, curY);
-                rHdrGrad.addColorStop(0, '#F7E7F0');
-                rHdrGrad.addColorStop(1, '#FCF4F8');
-                ctx.fillStyle = rHdrGrad;
+                ctx.fillStyle = '#FAF2F6';
                 ctx.fillRect(cardX, curY, cardW, roundHeaderH);
-                // 좌측 세로 포인트 바
                 ctx.fillStyle = '#822456';
                 ctx.fillRect(cardX, curY, 8, roundHeaderH);
                 ctx.restore();
@@ -4055,11 +4013,11 @@
                 ctx.beginPath();
                 ctx.moveTo(cardX, curY + roundHeaderH);
                 ctx.lineTo(cardX + cardW, curY + roundHeaderH);
-                ctx.strokeStyle = '#DFC4D2';
+                ctx.strokeStyle = '#ECD3E0';
                 ctx.lineWidth = 1.5;
                 ctx.stroke();
 
-                ctx.fillStyle = '#822456';
+                ctx.fillStyle = '#5C153B';
                 ctx.textAlign = 'left';
                 ctx.font = '900 26px "Noto Sans KR", sans-serif';
                 ctx.fillText(`제 ${rd.roundNum} 라운드`, cardX + 26, curY + roundHeaderH / 2 + 1);
@@ -4068,17 +4026,17 @@
                     ? `⏰ ${rd.newlyJoined.join(', ')} 합류`
                     : `🎾 ${rd.courts.length}개 코트 진행`;
                 ctx.font = '800 17px "Noto Sans KR", sans-serif';
-                const badgeTextW = ctx.measureText(rightInfo).width + 26;
-                ctx.fillStyle = rd.newlyJoined && rd.newlyJoined.length > 0 ? '#FEF3C7' : '#FFFFFF';
-                drawRoundedRect(ctx, cardX + cardW - 20 - badgeTextW, curY + (roundHeaderH - 32) / 2, badgeTextW, 32, 16);
+                const pillW = ctx.measureText(rightInfo).width + 28;
+                drawRoundedRect(ctx, cardX + cardW - pillW - 20, curY + (roundHeaderH - 32) / 2, pillW, 32, 16);
+                ctx.fillStyle = '#FFFFFF';
                 ctx.fill();
-                ctx.strokeStyle = rd.newlyJoined && rd.newlyJoined.length > 0 ? '#F59E0B' : '#DFC4D2';
+                ctx.strokeStyle = '#E2BDD0';
                 ctx.lineWidth = 1.2;
                 ctx.stroke();
 
-                ctx.fillStyle = rd.newlyJoined && rd.newlyJoined.length > 0 ? '#92400E' : '#822456';
+                ctx.fillStyle = '#822456';
                 ctx.textAlign = 'center';
-                ctx.fillText(rightInfo, cardX + cardW - 20 - badgeTextW / 2, curY + roundHeaderH / 2 + 1);
+                ctx.fillText(rightInfo, cardX + cardW - pillW / 2 - 20, curY + roundHeaderH / 2 + 1);
 
                 let rowY = curY + roundHeaderH + 18;
                 const innerX = cardX + 18;
@@ -4089,24 +4047,21 @@
                     drawRoundedRect(ctx, innerX, rowY, innerW, courtRowH, 15);
                     ctx.fill();
                     ctx.lineWidth = 1.5;
-                    ctx.strokeStyle = '#EBD7E2';
+                    ctx.strokeStyle = '#EAD8E2';
                     ctx.stroke();
 
-                    const badgeW = 98;
-                    const badgeH = 46;
+                    const badgeW = 96;
+                    const badgeH = 44;
                     const badgeX = innerX + 14;
                     const badgeY = rowY + (courtRowH - badgeH) / 2;
 
-                    const cBadgeGrad = ctx.createLinearGradient(badgeX, badgeY, badgeX, badgeY + badgeH);
-                    cBadgeGrad.addColorStop(0, '#9E2D69');
-                    cBadgeGrad.addColorStop(1, '#701C49');
-                    ctx.fillStyle = cBadgeGrad;
+                    ctx.fillStyle = '#822456';
                     drawRoundedRect(ctx, badgeX, badgeY, badgeW, badgeH, 12);
                     ctx.fill();
 
                     ctx.fillStyle = '#FFFFFF';
                     ctx.textAlign = 'center';
-                    ctx.font = '900 22px "Noto Sans KR", sans-serif';
+                    ctx.font = '900 21px "Noto Sans KR", sans-serif';
                     ctx.fillText(`${ct.courtNum}코트`, badgeX + badgeW / 2, badgeY + badgeH / 2 + 1);
 
                     const matchAreaLeft = badgeX + badgeW + 14;
@@ -4114,35 +4069,25 @@
                     const matchCenterX = (matchAreaLeft + matchAreaRight) / 2;
                     const rowCenterY = rowY + courtRowH / 2 + 1;
 
-                    const hasScore = ct.score1 !== '' && ct.score2 !== '' && ct.score1 !== undefined && ct.score2 !== undefined;
+                    const hasScore = ct.score1 !== '' && ct.score2 !== '' && ct.score1 !== undefined && ct.score2 !== null;
+                    const midLabel = hasScore ? `${ct.score1} : ${ct.score2}` : 'VS';
+                    const midW = hasScore ? 84 : 54;
 
-                    if (hasScore) {
-                        ctx.fillStyle = '#0F766E';
-                        drawRoundedRect(ctx, matchCenterX - 40, rowCenterY - 19, 80, 38, 12);
-                        ctx.fill();
+                    ctx.fillStyle = hasScore ? '#059669' : '#F3E3EC';
+                    drawRoundedRect(ctx, matchCenterX - midW / 2, rowCenterY - 18, midW, 36, 18);
+                    ctx.fill();
 
-                        ctx.fillStyle = '#FFFFFF';
-                        ctx.textAlign = 'center';
-                        ctx.font = '900 21px "Inter", "Noto Sans KR", sans-serif';
-                        ctx.fillText(`${ct.score1} : ${ct.score2}`, matchCenterX, rowCenterY);
-                    } else {
-                        ctx.fillStyle = '#F3E4EC';
-                        drawRoundedRect(ctx, matchCenterX - 26, rowCenterY - 17, 52, 34, 17);
-                        ctx.fill();
+                    ctx.fillStyle = hasScore ? '#FFFFFF' : '#822456';
+                    ctx.textAlign = 'center';
+                    ctx.font = '900 18px "Inter", "Noto Sans KR", sans-serif';
+                    ctx.fillText(midLabel, matchCenterX, rowCenterY);
 
-                        ctx.fillStyle = '#822456';
-                        ctx.textAlign = 'center';
-                        ctx.font = '900 17px "Inter", "Noto Sans KR", sans-serif';
-                        ctx.fillText('VS', matchCenterX, rowCenterY);
-                    }
-
-                    const gapOffset = hasScore ? 46 : 34;
-                    const team1CenterX = (matchAreaLeft + (matchCenterX - gapOffset)) / 2;
-                    ctx.fillStyle = '#0F172A';
-                    ctx.font = '900 28px "Noto Sans KR", sans-serif';
+                    const team1CenterX = (matchAreaLeft + (matchCenterX - midW / 2 - 8)) / 2;
+                    ctx.fillStyle = '#1E1B24';
+                    ctx.font = '900 27px "Noto Sans KR", sans-serif';
                     ctx.fillText(`${fmtCanvasName(ct.team1[0])} · ${fmtCanvasName(ct.team1[1])}`, team1CenterX, rowCenterY);
 
-                    const team2CenterX = ((matchCenterX + gapOffset) + matchAreaRight) / 2;
+                    const team2CenterX = ((matchCenterX + midW / 2 + 8) + matchAreaRight) / 2;
                     ctx.fillText(`${fmtCanvasName(ct.team2[0])} · ${fmtCanvasName(ct.team2[1])}`, team2CenterX, rowCenterY);
 
                     rowY += courtRowH + courtGap;
@@ -4159,37 +4104,31 @@
                     ctx.fillStyle = '#92400E';
                     ctx.textAlign = 'left';
                     ctx.font = '800 21px "Noto Sans KR", sans-serif';
-                    ctx.fillText(`☕ 휴식 :  ${rd.resting.map(fmtCanvasName).join('  ·  ')}`, innerX + 20, rowY + restRowH / 2 + 1);
+                    ctx.fillText(`☕ 휴식 대기 :  ${rd.resting.map(fmtCanvasName).join('  ·  ')}`, innerX + 20, rowY + restRowH / 2 + 1);
                 }
 
                 curY += cardH + roundGap;
             });
 
-            // 하단 공식 푸터 바
-            ctx.fillStyle = 'rgba(130, 36, 86, 0.07)';
-            drawRoundedRect(ctx, 28, totalH - 50, logicalW - 56, 36, 18);
+            ctx.fillStyle = '#EFE0E8';
+            drawRoundedRect(ctx, 28, totalH - 52, logicalW - 56, 36, 18);
             ctx.fill();
-            ctx.fillStyle = '#822456';
+            ctx.fillStyle = '#5C153B';
             ctx.textAlign = 'center';
-            ctx.font = '800 18px "Noto Sans KR", sans-serif';
-            ctx.fillText(`즐겁고 안전한 테니스 되세요! 🎾 ${clubName} 테니스 클럽 (SINCE 2025)`, logicalW / 2, totalH - 32);
+            ctx.font = '800 17px "Noto Sans KR", sans-serif';
+            ctx.fillText(`즐겁고 안전한 테니스 되세요! 🎾 ${clubName} 테니스 클럽 (SINCE 2025)`, logicalW / 2, totalH - 34);
 
             latestScheduleDataUrl = canvas.toDataURL('image/png');
             document.getElementById('generated-schedule-img').src = latestScheduleDataUrl;
         }
 
         function openScheduleImageModal() {
-            if (!currentSchedule || currentSchedule.length === 0) {
-                showToast('먼저 대진표를 생성해주세요.');
-                return;
-            }
+            if (!currentSchedule || currentSchedule.length === 0) { showToast('먼저 대진표를 생성해주세요.'); return; }
             renderScheduleToCanvas();
             document.getElementById('image-preview-modal').classList.remove('hidden');
         }
 
-        function closeScheduleImageModal() {
-            document.getElementById('image-preview-modal').classList.add('hidden');
-        }
+        function closeScheduleImageModal() { document.getElementById('image-preview-modal').classList.add('hidden'); }
 
         function downloadScheduleImage() {
             if (!latestScheduleDataUrl) return;
@@ -4222,7 +4161,6 @@
             } catch (err) {
                 if (err && err.name === 'AbortError') return;
             }
-
             downloadScheduleImage();
             showToast('이미지가 저장되었습니다! 카톡방에서 사진 첨부로 보내주세요.');
         }
@@ -4236,29 +4174,30 @@
             await shareScheduleImage();
         }
 
-        // ==========================================
-        // 8. PWA 홈 화면 앱 설치 및 동적 엠블럼 아이콘 생성
-        // ==========================================
         let deferredInstallPrompt = null;
-        let appIconDataUrl = '';
-
         window.addEventListener('beforeinstallprompt', (e) => {
             e.preventDefault();
             deferredInstallPrompt = e;
-            const nativeBtn = document.getElementById('btn-native-pwa-install');
-            if (nativeBtn) nativeBtn.classList.remove('hidden');
+            const btn = document.getElementById('btn-native-pwa-install');
+            if (btn) btn.classList.remove('hidden');
         });
 
-        function setupPwaAppManifest() {
+        function generateClubAppIconDataUrl() {
+            const c = document.createElement('canvas');
+            c.width = 512;
+            c.height = 512;
+            const ctx = c.getContext('2d');
+            ctx.fillStyle = '#822456';
+            ctx.fillRect(0, 0, 512, 512);
+            drawGaegukEmblemOnCanvas(ctx, 256, 256, 210, 1);
+            return c.toDataURL('image/png');
+        }
+
+        function setupWebAppIconsAndManifest() {
             try {
-                const iconCanvas = document.createElement('canvas');
-                iconCanvas.width = 512;
-                iconCanvas.height = 512;
-                const ictx = iconCanvas.getContext('2d');
-                ictx.fillStyle = '#822456';
-                ictx.fillRect(0, 0, 512, 512);
-                drawGaegukEmblemOnCanvas(ictx, 256, 256, 210);
-                appIconDataUrl = iconCanvas.toDataURL('image/png');
+                const club = getActiveClub();
+                const clubName = club ? club.name : '개국공신';
+                const iconUrl = generateClubAppIconDataUrl();
 
                 let appleIcon = document.querySelector('link[rel="apple-touch-icon"]');
                 if (!appleIcon) {
@@ -4266,16 +4205,24 @@
                     appleIcon.rel = 'apple-touch-icon';
                     document.head.appendChild(appleIcon);
                 }
-                appleIcon.href = appIconDataUrl;
+                appleIcon.href = iconUrl;
+
+                let stdIcon = document.querySelector('link[rel="icon"]');
+                if (!stdIcon) {
+                    stdIcon = document.createElement('link');
+                    stdIcon.rel = 'icon';
+                    document.head.appendChild(stdIcon);
+                }
+                stdIcon.href = iconUrl;
 
                 const manifestObj = {
-                    name: '개국공신 테니스 대진표',
-                    short_name: '개국공신',
-                    start_url: window.location.href,
+                    name: `${clubName} 테니스 대진표`,
+                    short_name: `${clubName} 테니스`,
+                    start_url: location.href,
                     display: 'standalone',
                     background_color: '#822456',
                     theme_color: '#822456',
-                    icons: [{ src: appIconDataUrl, sizes: '512x512', type: 'image/png' }]
+                    icons: [{ src: iconUrl, sizes: '512x512', type: 'image/png' }]
                 };
                 const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
                 const manifestUrl = URL.createObjectURL(manifestBlob);
@@ -4289,31 +4236,31 @@
             } catch (e) {}
         }
 
-        function openInstallAppModal() {
-            if (!appIconDataUrl) setupPwaAppManifest();
-            // 안드로이드(Chrome/삼성인터넷)에서 브라우저 직접 설치 팝업이 가능하면 설명창 대신 즉시 설치 팝업 실행!
+        async function openInstallAppModal() {
             if (deferredInstallPrompt) {
-                triggerNativePwaInstall();
-                return;
+                try {
+                    deferredInstallPrompt.prompt();
+                    const { outcome } = await deferredInstallPrompt.userChoice;
+                    if (outcome === 'accepted') {
+                        deferredInstallPrompt = null;
+                        showToast('✅ 홈 화면에 앱이 추가되었습니다!');
+                        return;
+                    }
+                } catch (e) {}
             }
             const club = getActiveClub();
             const clubName = club ? club.name : '개국공신';
             const titleEl = document.getElementById('install-app-title');
-            const imgEl = document.getElementById('install-app-icon-preview');
-            const nativeBtn = document.getElementById('btn-native-pwa-install');
+            const previewImg = document.getElementById('install-app-icon-preview');
             if (titleEl) titleEl.textContent = `${clubName} 테니스 앱`;
-            if (imgEl && appIconDataUrl) imgEl.src = appIconDataUrl;
-            if (nativeBtn) nativeBtn.classList.toggle('hidden', !deferredInstallPrompt);
+            if (previewImg) previewImg.src = generateClubAppIconDataUrl();
+            const btn = document.getElementById('btn-native-pwa-install');
+            if (btn) btn.classList.toggle('hidden', !deferredInstallPrompt);
             document.getElementById('install-app-modal').classList.remove('hidden');
         }
 
         function copyCurrentPageUrl() {
-            const url = window.location.href;
-            if (url.startsWith('file:')) {
-                showToast('로컬 파일은 홈 화면 추가가 불가합니다. 인터넷 배포 주소(https://...)로 열어주세요!');
-                return;
-            }
-            copyToClipboard(url, '📋 현재 페이지 주소가 복사되었습니다! Safari 주소창에 붙여넣어 열어주세요.');
+            copyToClipboard(location.href, '📋 주소가 복사되었습니다! Safari 주소창에 붙여넣기 후 홈 화면에 추가하세요.');
         }
 
         function closeInstallAppModal() {
@@ -4325,104 +4272,16 @@
             deferredInstallPrompt.prompt();
             const { outcome } = await deferredInstallPrompt.userChoice;
             if (outcome === 'accepted') {
-                showToast('📲 홈 화면에 앱이 설치되었습니다!');
+                deferredInstallPrompt = null;
                 closeInstallAppModal();
+                showToast('✅ 홈 화면에 앱이 추가되었습니다!');
             }
-            deferredInstallPrompt = null;
         }
 
-        // 전역 핸들러 명시적 바인딩
-        window.openInstallAppModal = openInstallAppModal;
-        window.closeInstallAppModal = closeInstallAppModal;
-        window.copyCurrentPageUrl = copyCurrentPageUrl;
-        window.triggerNativePwaInstall = triggerNativePwaInstall;
-        window.openSaveLoadModal = openSaveLoadModal;
-        window.closeSaveLoadModal = closeSaveLoadModal;
-        window.saveNewHistorySlot = saveNewHistorySlot;
-        window.loadHistorySlot = loadHistorySlot;
-        window.deleteHistorySlot = deleteHistorySlot;
-        window.exportSessionJsonFile = exportSessionJsonFile;
-        window.importSessionJsonFile = importSessionJsonFile;
-        window.switchTab = switchTab;
-        window.selectClub = selectClub;
-        window.openAddClubModal = openAddClubModal;
-        window.closeAddClubModal = closeAddClubModal;
-        window.executeAddClub = executeAddClub;
-        window.renameCurrentClub = renameCurrentClub;
-        window.confirmDeleteCurrentClub = confirmDeleteCurrentClub;
-        window.cancelDeleteCurrentClub = cancelDeleteCurrentClub;
-        window.executeDeleteCurrentClub = executeDeleteCurrentClub;
-        window.loadSampleMembers = loadSampleMembers;
-        window.addTodayGuest = addTodayGuest;
-        window.removeTodayGuest = removeTodayGuest;
-        window.resetArrivalOrder = resetArrivalOrder;
-        window.resetTodaySession = resetTodaySession;
-        window.sendSelectedMembersToMatch = sendSelectedMembersToMatch;
-        window.toggleAllAttendance = toggleAllAttendance;
-        window.toggleLateEarlyPanel = toggleLateEarlyPanel;
-        window.onRoundCountChange = onRoundCountChange;
-        window.resetAllLateEarly = resetAllLateEarly;
-        window.setPlayerScheduleMode = setPlayerScheduleMode;
-        window.updatePlayerTime = updatePlayerTime;
-        window.toggleMemberAttendanceFromList = toggleMemberAttendanceFromList;
-        window.clearMemberSearch = clearMemberSearch;
-        window.toggleMemberSortMode = toggleMemberSortMode;
-        window.toggleInjuredStatus = toggleInjuredStatus;
-        window.addSingleMember = addSingleMember;
-        window.toggleMemberGroup = toggleMemberGroup;
-        window.removeMember = removeMember;
-        window.confirmClearAllMembers = confirmClearAllMembers;
-        window.cancelClearAllMembers = cancelClearAllMembers;
-        window.executeClearAllMembers = executeClearAllMembers;
-        window.exportMemberList = exportMemberList;
-        window.previewBulkMembers = previewBulkMembers;
-        window.toggleBulkPreviewItem = toggleBulkPreviewItem;
-        window.toggleAllBulkPreview = toggleAllBulkPreview;
-        window.applyBulkPreviewImport = applyBulkPreviewImport;
-        window.applyBulkPreviewRemove = applyBulkPreviewRemove;
-        window.bulkImportMembers = bulkImportMembers;
-        window.generateSchedule = generateSchedule;
-        window.toggleRoundLock = toggleRoundLock;
-        window.handlePlayerSwap = handlePlayerSwap;
-        window.openEditPlayerModal = openEditPlayerModal;
-        window.closeEditPlayerModal = closeEditPlayerModal;
-        window.applyCustomPlayerName = applyCustomPlayerName;
-        window.replacePlayerWithRoster = replacePlayerWithRoster;
-        window.openLateJoinModal = openLateJoinModal;
-        window.closeLateJoinModal = closeLateJoinModal;
-        window.selectUnattendedForLateJoin = selectUnattendedForLateJoin;
-        window.applyLateJoin = applyLateJoin;
-        window.setStandingsMode = setStandingsMode;
-        window.toggleStandingsPanel = toggleStandingsPanel;
-        window.toggleCbStandingsPanel = toggleCbStandingsPanel;
-        window.setCbStandingsMode = setCbStandingsMode;
-        window.setTournamentMode = setTournamentMode;
-        window.toggleCheongBaekPlayer = toggleCheongBaekPlayer;
-        window.autoBalanceCheongBaek = autoBalanceCheongBaek;
-        window.generateCheongBaekSchedule = generateCheongBaekSchedule;
-        window.resetCheongBaekScores = resetCheongBaekScores;
-        window.copyCheongBaekForKakao = copyCheongBaekForKakao;
-        window.openQuickScoreModal = openQuickScoreModal;
-        window.closeQuickScoreModal = closeQuickScoreModal;
-        window.applyQuickScorePreset = applyQuickScorePreset;
-        window.stepQuickScore = stepQuickScore;
-        window.clearQuickScore = clearQuickScore;
-        window.resetAllScores = resetAllScores;
-        window.copyStandingsForKakao = copyStandingsForKakao;
-        window.copyForKakao = copyForKakao;
-        window.openScheduleImageModal = openScheduleImageModal;
-        window.closeScheduleImageModal = closeScheduleImageModal;
-        window.downloadScheduleImage = downloadScheduleImage;
-        window.shareScheduleImage = shareScheduleImage;
-        window.shareScheduleImageDirect = shareScheduleImageDirect;
-
-        // 즉시 및 로드 시 초기화 보장
-        if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', () => { initMembers(); setupPwaAppManifest(); });
-        } else {
+        window.onload = function () {
             initMembers();
-            setupPwaAppManifest();
-        }
+            setupWebAppIconsAndManifest();
+        };
     </script>
 </body>
 </html>
