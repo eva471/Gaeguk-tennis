@@ -724,6 +724,7 @@
                     <option value="4" class="text-slate-900" selected>4코트</option>
                 </select>
                 <button type="button" onclick="toggleBrowserFullscreen()" class="hidden sm:inline-flex text-xs font-black bg-white/15 hover:bg-white/25 text-white border border-white/25 px-2.5 py-1.5 rounded-lg transition btn-press">⛶ 꽉찬화면</button>
+                <button type="button" onclick="toggleWakeLockManual()" id="live-wakelock-btn" class="text-xs font-black bg-white/15 hover:bg-white/25 text-white border border-white/25 px-2.5 py-1.5 rounded-lg transition btn-press">☀️ 화면꺼짐방지</button>
                 <button type="button" onclick="undoLastLiveFinish()" id="live-undo-btn" class="text-xs font-black bg-white/15 hover:bg-white/25 text-white border border-white/25 px-2.5 py-1.5 rounded-lg transition btn-press">↩ 되돌리기</button>
                 <button type="button" onclick="copyLiveHistoryForKakao()" class="text-xs font-black bg-[#FEE500] hover:bg-[#FDD835] text-[#191919] px-2.5 py-1.5 rounded-lg transition btn-press">📊 카톡복사</button>
                 <button type="button" onclick="openSlotArchiveModal()" class="text-xs font-black bg-amber-300 hover:bg-amber-400 text-slate-950 px-2.5 py-1.5 rounded-lg transition btn-press">💾 날짜저장</button>
@@ -3249,17 +3250,72 @@
         // ⚡ 실시간 코트 운영 모드 (B안)
         // ==========================================
         let liveZoomLevel = 'large';
+        let screenWakeLock = null;
+        let wakeLockManualEnabled = true;
 
-        function setLiveZoomLevel(level) {
-            liveZoomLevel = level;
-            const activeCls = 'px-1.5 sm:px-2 py-1 rounded text-[11px] font-black bg-white text-court transition';
-            const inactiveCls = 'px-1.5 sm:px-2 py-1 rounded text-[11px] font-bold text-white/80 hover:text-white transition';
-            ['normal', 'large', 'xlarge'].forEach(lv => {
-                const b = document.getElementById(`live-zoom-${lv}`);
-                if (b) b.className = lv === level ? activeCls : inactiveCls;
-            });
-            renderLiveCourtModal();
+        function updateWakeLockButtonUI(isActive) {
+            const btn = document.getElementById('live-wakelock-btn');
+            if (!btn) return;
+            if (isActive) {
+                btn.className = 'text-xs font-black bg-emerald-400 hover:bg-emerald-500 text-slate-950 border-2 border-emerald-200 px-2.5 py-1.5 rounded-lg shadow-sm transition btn-press flex items-center gap-1';
+                btn.innerHTML = '<span class="inline-block w-2 h-2 rounded-full bg-slate-950 animate-pulse"></span><span>☀️ 화면켜짐 ON</span>';
+            } else {
+                btn.className = 'text-xs font-black bg-white/15 hover:bg-white/25 text-white/90 border border-white/25 px-2.5 py-1.5 rounded-lg transition btn-press flex items-center gap-1';
+                btn.innerHTML = '<span>🌙 화면꺼짐방지 OFF</span>';
+            }
         }
+
+        async function requestScreenWakeLock(silent = false) {
+            if (!('wakeLock' in navigator)) {
+                updateWakeLockButtonUI(false);
+                if (!silent) showToast('이 브라우저는 자동 방지를 지원하지 않습니다. 아이패드 설정 → 자동 잠금을 [안 함]으로 변경해 주세요.');
+                return false;
+            }
+            try {
+                if (screenWakeLock) return true;
+                screenWakeLock = await navigator.wakeLock.request('screen');
+                screenWakeLock.addEventListener('release', () => {
+                    screenWakeLock = null;
+                    updateWakeLockButtonUI(false);
+                });
+                updateWakeLockButtonUI(true);
+                if (!silent) showToast('☀️ 화면 꺼짐 방지가 켜졌습니다! 실시간 코트 화면이 계속 유지됩니다.');
+                return true;
+            } catch (err) {
+                updateWakeLockButtonUI(false);
+                if (!silent) showToast('배터리 절약 모드 등에서는 화면 꺼짐 방지가 제한될 수 있습니다.');
+                return false;
+            }
+        }
+
+        async function releaseScreenWakeLock() {
+            try {
+                if (screenWakeLock) {
+                    await screenWakeLock.release();
+                    screenWakeLock = null;
+                }
+            } catch (e) {}
+            updateWakeLockButtonUI(false);
+        }
+
+        async function toggleWakeLockManual() {
+            if (screenWakeLock) {
+                wakeLockManualEnabled = false;
+                await releaseScreenWakeLock();
+                showToast('🌙 화면 꺼짐 방지를 해제했습니다.');
+            } else {
+                wakeLockManualEnabled = true;
+                await requestScreenWakeLock(false);
+            }
+        }
+
+        document.addEventListener('visibilitychange', () => {
+            const modal = document.getElementById('live-court-modal');
+            const isOpen = modal && !modal.classList.contains('hidden');
+            if (document.visibilityState === 'visible' && isOpen && wakeLockManualEnabled) {
+                requestScreenWakeLock(true);
+            }
+        });
 
         function startGuestVoiceInput(targetInputId) {
             const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -3440,11 +3496,13 @@
             renderLiveCourtModal();
             modal.classList.remove('hidden');
             startLiveTimerTick();
+            if (wakeLockManualEnabled) requestScreenWakeLock(true);
         }
 
         function closeLiveCourtModal() {
             document.getElementById('live-court-modal')?.classList.add('hidden');
             if (liveTimerInterval) { clearInterval(liveTimerInterval); liveTimerInterval = null; }
+            releaseScreenWakeLock();
             liveState.swapTarget = null;
         }
 
